@@ -108,21 +108,21 @@ with sync_playwright() as p:
     page = pg.locator('main[data-page=start]')
     ok('it is part of the page: no video player, nothing to type', ready and pg.locator('video').count() == 0 and page.locator('input, select').count() == 0)
     if ready:
-        pg.clock.run_for(2000)
+        pg.clock.run_for(1400)
         s = seen()
         ok('step 1 starts by itself: the offer letter', s['page'] == 'start' and s['step'] == 1 and 0 < s['done'][0] < 1 and '₹6,00,000' in s['letter'], s)
-        pg.clock.run_for(5500)
+        pg.clock.run_for(3600)
         s = seen()
         ok('the CTC is entered', s['step'] == 1 and 'Annual CTC' in s['ctc'] and '6,00,000' in s['ctc'] and not s['letter'], s)
-        pg.clock.run_for(12000)
-        s = seen()
-        ok('step 2: the monthly fixed pay is entered', s['step'] == 2 and s['done'][0] == 1 and f'{round(f / 12):,}' in s['pay'], s)
         pg.clock.run_for(8000)
         s = seen()
-        ok('step 3: the in-hand salary, as on the salary page', s['step'] == 3 and f'₹{bank:,}' in s['out'] and bank == 40819 and 'Employee PF' in s['sum'] and f'₹{round(f / 12) - bank:,}' in s['sum'], s)
-        pg.clock.run_for(3500)
+        ok('step 2: the monthly fixed pay is entered', s['step'] == 2 and s['done'][0] == 1 and f'{round(f / 12):,}' in s['pay'], s)
+        pg.clock.run_for(5300)
         s = seen()
-        ok('when it ends, the calculator opens by itself', s['page'] == 'ctc' and s['focus'] == 'H1' and pg.evaluate('scrollY') == 0, s)
+        ok('step 3: the in-hand salary, as on the salary page', s['step'] == 3 and f'₹{bank:,}' in s['out'] and bank == 40819 and 'Employee PF' in s['sum'] and f'₹{round(f / 12) - bank:,}' in s['sum'], s)
+        pg.clock.run_for(2400)
+        s = seen()
+        ok('after about 20 seconds the calculator opens by itself', s['page'] == 'ctc' and s['focus'] == 'H1' and pg.evaluate('scrollY') == 0, s)
         pg.clock.run_for(40000)
         ok('and stays open', seen()['page'] == 'ctc')
         put('ctcIn', '12 lakh')
@@ -145,7 +145,7 @@ with sync_playwright() as p:
         for w, h in [(320, 568), (360, 640), (375, 553), (412, 915), (740, 360), (768, 1000), (900, 700), (1280, 720), (1440, 900)]:
             pg = new(w, h, '', clock=True)
             bad = []
-            for ms in (2500, 5500, 11500, 7500):
+            for ms in (1700, 3700, 7700, 5000):
                 pg.clock.run_for(ms)
                 out = pg.evaluate("()=>{const s=document.getElementById('stage').getBoundingClientRect();return[...document.querySelectorAll('#set .a')].filter(e=>+getComputedStyle(e).opacity>.9).map(e=>[e.id,e.getBoundingClientRect()]).filter(([,r])=>r.left<s.left-1||r.right>s.right+1||r.top<s.top-1||r.bottom>s.bottom+1).map(([id])=>id)}")
                 bad += out + pg.evaluate(PROBE)['bad']
