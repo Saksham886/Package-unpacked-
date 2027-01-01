@@ -1,0 +1,63 @@
+<style>
+.duo{display:grid;gap:14px}@media(min-width:900px){.duo{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:start}}
+#less{margin-top:14px}.fields{display:grid;gap:14px;margin-top:14px}.fields label .hint{display:block}@media(min-width:560px){.fields{grid-template-columns:1fr 1fr;align-items:end}.fields .tick{grid-column:1/-1}}
+.bars{margin-top:14px;display:grid;gap:16px}.bars div{display:grid;grid-template-columns:1fr auto;gap:5px 12px;font-weight:600;color:var(--ink)}.bars output{font-size:19px;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.bars i{grid-column:1/-1;height:22px;border-radius:6px;background:var(--quiet)}.bars u{display:block;height:100%;border-radius:6px;background:var(--m-tax);transition:width .2s}.bars .dim u{opacity:.5}
+#verdict{margin-top:20px;font-size:21px;font-weight:800;line-height:1.3;letter-spacing:-.035em;color:var(--ink);text-wrap:balance}#verdictMore,#nps{margin-top:8px}
+</style>
+<main data-page="tax" hidden>
+<section class="pad">
+  <p class="badges"><span class="badge"><i></i>New regime is the default</span></p>
+  <h1><span id="taxA">Do you owe</span> <span class="mark" id="taxB">any income tax?</span></h1>
+  <p class="lead" id="taxSay"></p>
+  <div class="duo" style="margin-top:18px">
+    <div class="drop">
+      <label for="payTax">Your pay for the year<span class="hint" style="display:block">Fixed pay, bonus and stocks, before tax. Not your CTC.</span><input id="payTax" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 14,00,000"></label>
+      <details id="less"><summary class="btn q">Add rent, 80C, insurance or a loan</summary>
+      <div class="fields">
+        <label for="basicTax">Basic pay a month<span class="hint">If empty, we take half of your pay</span><input id="basicTax" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 50,000"></label>
+        <label for="rent">Rent you pay a month<input id="rent" type="text" inputmode="numeric" autocomplete="off" value="0"></label>
+        <label class="tick"><input type="checkbox" id="bigCity"><span>I live in Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune or Ahmedabad<small>Rent saves more tax in these eight cities</small></span></label>
+        <label for="save80C">80C savings a year<span class="hint">PPF, ELSS, life insurance. Your PF is already counted.</span><input id="save80C" type="text" inputmode="numeric" autocomplete="off" value="0"></label>
+        <label for="health">Health insurance a year<span class="hint">Counted up to ₹25,000</span><input id="health" type="text" inputmode="numeric" autocomplete="off" value="0"></label>
+        <label for="parents">Your parents' health insurance<span class="hint">Counted up to ₹50,000. If they're under 60, enter at most ₹25,000.</span><input id="parents" type="text" inputmode="numeric" autocomplete="off" value="0"></label>
+        <label for="allow">Leave travel and children's allowances<span class="hint">What your company pays and you can claim in a year</span><input id="allow" type="text" inputmode="numeric" autocomplete="off" value="0"></label>
+        <label for="homeLoan">Home loan interest a year<span class="hint">Counted up to ₹2 lakh</span><input id="homeLoan" type="text" inputmode="numeric" autocomplete="off" value="0"></label>
+        <label for="ownNps">Your own NPS a year<span class="hint">Counted up to ₹50,000</span><input id="ownNps" type="text" inputmode="numeric" autocomplete="off" value="0"></label>
+        <p class="hint" style="grid-column:1/-1">We take your HRA as half of basic pay in the eight big cities and 40% elsewhere.</p>
+      </div></details>
+    </div>
+    <div class="card">
+      <h3>Your income tax for the year</h3>
+      <p id="taxAsk" style="margin-top:6px"></p>
+      <div id="taxOut" hidden><div class="bars"><div id="rowNew">New regime<output id="tNew"></output><i><u id="barNew"></u></i></div><div id="rowOld">Old regime<output id="tOld"></output><i><u id="barOld"></u></i></div></div>
+      <p id="verdict" role="status"></p>
+      <p id="verdictMore"></p>
+      <p id="nps"></p>
+      <p class="hint" style="margin-top:14px">Tell HR which regime you want at the start of the year. You can still switch when you file, if you file on time.</p></div>
+    </div>
+  </div>
+</section>
+<section class="pad">
+  <h2>What lowers your tax in each regime</h2>
+  <div class="card" style="margin-top:16px"><table><thead><tr><th>What</th><th>New</th><th>Old</th></tr></thead><tbody id="cuts"></tbody></table></div>
+  <p class="hint" style="margin-top:12px">The new tax law changed the section numbers. You may still see the old numbers on forms.</p>
+</section>
+<section class="pad">
+  <h2>Tax-free money from your company</h2>
+  <div class="grid" style="align-items:start">
+    <div class="card"><h3>In both regimes</h3><ul class="lines" id="freeBoth"></ul></div>
+    <div class="card"><h3>Only in the old regime</h3><ul class="lines" id="freeOld"></ul></div>
+  </div>
+  <p class="hint" style="margin-top:12px">Advisers disagree about meal cards in the new regime, so ask HR how your payroll treats them. Some companies let you swap part of your special allowance for these. Your CTC stays the same, but less of it is taxed.</p>
+</section>
+<section class="pad">
+  <h2>When RSUs and ESOPs are taxed</h2>
+  <div class="card" style="margin-top:16px"><table><thead><tr><th>What happens</th><th>RSU</th><th>ESOP</th></tr></thead><tbody id="shareRows"></tbody></table></div>
+  <div class="grid">
+    <div class="card"><h3>The tax comes before the cash</h3><p style="margin-top:4px">You owe it even if you don't sell. Many companies sell some of your shares to pay it. In some startups, ESOP tax can wait for up to five years, or until you sell or leave.</p></div>
+    <div class="card"><h3>When you sell</h3><p style="margin-top:4px">Indian listed shares: 20% of the profit within 12 months, then 12.5%, with ₹1.25 lakh a year tax-free. Foreign and unlisted shares: 12.5% after 24 months, and your slab rate before that.</p></div>
+  </div>
+</section>
+<p class="go"><a class="btn p" href="#itr">Next: File ITR</a></p>
+</main>
+

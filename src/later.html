@@ -1,0 +1,72 @@
+<style>
+.set{display:grid;gap:14px 24px;margin-top:18px}@media(min-width:640px){.set{grid-template-columns:1fr 1fr;align-items:end}}
+.big{display:block;margin:4px 0 6px;font-size:clamp(32px,3.8vw,44px);font-weight:800;line-height:1.15;letter-spacing:-.05em}
+.split{display:flex;gap:2px;height:26px;margin:10px 0 12px}.split i{border-radius:5px;background:var(--m-pf)}.split i:nth-child(2){opacity:.62}.split i:nth-child(3){opacity:.34}
+.key li{display:flex;align-items:center;gap:10px}.key li::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--m-pf);flex:none}.key li:nth-child(2)::before{opacity:.62}.key li:nth-child(3)::before{opacity:.34}.key output{margin-left:auto;font-weight:700;font-variant-numeric:tabular-nums}
+.facts{margin-top:8px}.facts li{padding:10px 0;border-top:1.5px solid var(--line)}.facts li:last-child{padding-bottom:0}.facts b{display:block;font-weight:700}
+</style>
+<main data-page="later" hidden>
+<section class="pad">
+  <p class="badges"><span class="badge"><i></i>PF, gratuity and pension</span></p>
+  <h1>Money you get <span class="mark">later</span></h1>
+  <p class="lead">This part of your CTC is locked for now. The law works it out on your basic pay, or on half of your total pay if that's more.</p>
+  <div class="drop set">
+    <label for="basicLater">Basic pay a month in ₹<input id="basicLater" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 50,000"></label>
+    <label for="payLater">Fixed pay a month in ₹<input id="payLater" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 1,00,000"></label>
+    <label class="tick" style="align-self:end"><input type="checkbox" id="fixedTerm"><span>I'm on a fixed-term contract</span></label>
+    <div><label for="years">Working years: <output id="yearsOut">5</output></label><input id="years" type="range" min="1" max="35" value="5"></div>
+  </div>
+  <p class="share" id="laterAsk" style="margin-top:18px"></p>
+  <p id="laterWage" style="margin-top:14px;max-width:72ch" hidden></p>
+  <div class="grid" id="laterOut" style="margin-top:14px" hidden>
+    <div class="card"><h3 class="sq" style="--c:var(--m-pf)">PF savings</h3><output class="big" id="pfBig"></output><div id="pfParts"><div class="split" aria-hidden="true"><i id="b1"></i><i id="b2"></i><i id="b3"></i></div>
+      <ul class="key"><li>You put in<output id="k1"></output></li><li>Your company adds<output id="k2"></output></li><li>Interest at 8.25%<output id="k3"></output></li></ul></div></div>
+    <div class="card"><h3 class="sq" style="--c:var(--m-grat)">Gratuity</h3><output class="big" id="grBig"></output><p id="grSay"></p></div>
+    <div class="card"><h3 class="sq" style="--c:var(--m-pen)">Pension</h3><output class="big" id="pnBig"></output><p id="pnSay"></p></div>
+  </div>
+</section>
+<section class="pad">
+  <h2>When you can take it</h2>
+  <div class="grid" style="align-items:start">
+    <div class="card"><h3 class="sq" style="--c:var(--m-pf)">PF savings</h3><ul class="facts">
+      <li><b>Changing jobs</b>Move it to the new company with the same PF number (UAN). Taking it out stops it growing.</li>
+      <li><b>Lost your job</b>75% right away, and the rest after 12 months without work. A 2-month wait was approved on 19 November 2026, but it wasn't in force when we checked.</li>
+      <li><b>Still working</b>After 12 months of service, up to 75% for illness, study, a wedding, a home or an emergency.</li>
+      <li><b>Before 5 years</b>Money taken out before 5 years of total service can be taxed.</li></ul></div>
+    <div class="card"><h3 class="sq" style="--c:var(--m-grat)">Gratuity</h3><ul class="facts">
+      <li><b>When you leave</b>After 5 years in the same company, or 1 year on a fixed-term contract. There's no wait if a person dies or can't work any more.</li>
+      <li><b>How much</b>15 days of your last wages for each year, counting 26 working days in a month.</li>
+      <li><b>Tax</b>Nothing on the first ₹20 lakh.</li></ul></div>
+    <div class="card"><h3 class="sq" style="--c:var(--m-pen)">Pension</h3><ul class="facts">
+      <li><b>10 years of PF service</b>Years from all your jobs count together, as long as you move your PF each time.</li>
+      <li><b>From age 58</b>A monthly pension for life, taxed as income. From 50 you can take a smaller one.</li></ul></div>
+    <div class="card"><h3 class="sq" style="--c:var(--m-pen)">NPS</h3><ul class="facts">
+      <li><b>From age 60</b>In a private job you can take up to 80% in one payment. The rest buys a pension.</li>
+      <li><b>Tax</b>60% of the total is tax-free. The rest is taxed, and so is the pension.</li></ul></div>
+    <div class="card"><h3 class="sq" style="--c:var(--m-grat)">Leave you didn't use</h3><ul class="facts">
+      <li><b>When you leave</b>One day's pay for each day of earned leave left. Tax-free up to ₹25 lakh over your career, within a formula.</li></ul></div>
+    <div class="card"><h3 class="sq" style="--c:var(--m-pf)">Life cover with PF</h3><ul class="facts">
+      <li><b>If you die while in service</b>Your family gets ₹2.5 lakh to ₹7 lakh. This is called EDLI.</li></ul></div>
+  </div>
+</section>
+<section class="pad">
+  <h2>When you leave a job</h2>
+  <div class="grid" style="align-items:start">
+    <div class="card"><h3>You should get</h3><ul class="facts">
+      <li><b>Salary up to your last day</b>Within two working days.</li>
+      <li><b>Gratuity</b>Within 30 days, if you've finished the years.</li>
+      <li><b>Money for unused earned leave</b></li>
+      <li><b>Papers</b>Form 130, a relieving letter and your last payslip.</li></ul></div>
+    <div class="card"><h3>The company can take back</h3><ul class="facts">
+      <li><b>Pay for notice days you didn't work</b></li>
+      <li><b>Joining bonus or relocation money</b>If your letter says so.</li>
+      <li><b>Loans, advances and shares that have not vested</b></li></ul></div>
+    <div class="card"><h3>If the company lets you go</h3><ul class="facts">
+      <li><b>Notice pay</b>Pay for the notice they didn't give. Taxed.</li>
+      <li><b>Job-cut pay, for workers</b>At least 15 days' average pay for each year. Tax-free up to ₹5 lakh.</li></ul></div>
+  </div>
+  <div class="drop tip"><h3>First job with PF?</h3><p>The government's PM Viksit Bharat Rozgar Yojana pays you up to ₹15,000 if you join between 1 August 2025 and 31 July 2027 and earn up to ₹1 lakh a month. It comes in two parts, after 6 and 12 months. There's no form to fill, but the second part needs a short course on handling money.</p></div>
+</section>
+<p class="go"><a class="btn p" href="#tax">Next: Save tax</a></p>
+</main>
+

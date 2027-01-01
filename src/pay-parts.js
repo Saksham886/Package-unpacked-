@@ -1,0 +1,48 @@
+/* Every part of a CTC: name, what it is, tax in the new regime, tax in the old, then words that differ by regime. */
+const PARTS = [
+  ['month', 'Every month', "This is your monthly salary. By law it's due by the 7th of the next month.", [
+    ['Basic pay', 'The core of your salary. PF and gratuity start from it.', 'taxed'],
+    ['DA, dearness allowance', 'Extra for rising prices. Normal in government and bank jobs, rare in private offices.', 'taxed'],
+    ['HRA', 'Help with house rent.', 'taxed', 'part', '', 'Part of it is tax-free if you pay rent.'],
+    ['Special allowance', 'Whatever is left after basic pay and HRA. Also called flexi, other or balancing allowance.', 'taxed'],
+    ['Travel allowance', 'A flat amount for commuting.', 'taxed'],
+    ['City, medical, phone, food or fuel allowance', 'Flat cash, with no bills.', 'taxed'],
+    ['Shift, night, on-call and overtime pay', 'Pay for extra or odd hours.', 'taxed'],
+    ['Sales commission', 'A share of what you sell. Some companies pay it every quarter.', 'taxed'],
+    ['Bills paid back to you', 'Phone bills, official travel and meal cards, within the limits on the Save tax page.', 'free'],
+  ]],
+  ['once', 'In one payment', "It's in your CTC, but not in your monthly salary.", [
+    ['Variable pay or performance bonus', 'Every quarter, half-year or year, after results are known. You may get less than the full amount.', 'taxed'],
+    ['Joining bonus', 'Soon after you join. Some companies split it over two years, and most take it back if you leave early.', 'taxed'],
+    ['Retention bonus or long-term cash', "If you're still there on a set date.", 'taxed'],
+    ['Notice buyout', 'When the new company pays what your old one cuts for short notice.', 'taxed'],
+    ['Relocation money', 'When you move for the job. A flat amount is taxed. Real costs of a job transfer are tax-free.', 'part'],
+    ['Statutory bonus', 'By 30 November each year, if your wages are up to ₹21,000 a month. It is 8.33% to 20% of wages.', 'taxed'],
+    ['Festival, referral or 13th-month bonus', 'When the company gives it, often once a year.', 'taxed'],
+    ['LTA, leave travel money', "When you claim a trip, or in your salary if you don't.", 'taxed', 'part', '', 'The fare inside India is tax-free for 2 trips in 4 years.'],
+    ['Arrears', 'When a pay rise is backdated. It counts in the year you get it, and you can claim relief with Form 39.', 'taxed'],
+  ]],
+  ['shares', 'As shares', 'Taxed as salary when you get them, and again on the profit when you sell.', [
+    ['RSUs', 'Free shares that become yours on set dates, usually over four years. Taxed on their value that day.', 'taxed'],
+    ['ESOPs', 'A right to buy shares at a fixed price after a wait. Taxed when you buy, on market value minus your price.', 'taxed'],
+    ['ESPP', 'Shares sold to you at a discount. The discount is taxed.', 'taxed'],
+    ['Phantom stock or SARs', 'Cash linked to the share price, paid on a set date.', 'taxed'],
+  ]],
+  ['later', 'Later', 'Locked until you leave the job or retire.', [
+    ["Company's PF", 'Goes into your PF account every month.', 'free'],
+    ["Company's NPS", 'Goes into your NPS account every month, if your company offers it.', 'free', 'free', 'Up to 14% of basic pay and DA.', 'Up to 10% of basic pay and DA.'],
+    ['Gratuity', 'When you leave after 5 years, or after 1 year on a fixed-term contract. Tax-free up to ₹20 lakh.', 'free'],
+    ['Leave encashment', 'Tax-free up to ₹25 lakh when you leave. Taxed if you get it while you still work there.', 'part'],
+    ['Superannuation fund', 'At retirement, if the company has one. Not taxed when the company pays in.', 'free'],
+  ]],
+  ['never', 'Never as cash', 'The company spends this on you. It never reaches your bank.', [
+    ['Health insurance', 'The premium your company pays.', 'free'],
+    ['Group life and accident insurance', 'Normally not taxed.', 'free'],
+    ["Company's share of ESI", 'Medical cover for wages up to ₹21,000 a month.', 'free'],
+    ['Office cab or bus', 'Travel between home and office.', 'free'],
+    ['Training, laptop and phone for work', 'As long as the company owns the device.', 'free'],
+    ['Company car you also use yourself', '₹5,000 a month is taxed for an electric car or an engine up to 1.6 litres, and ₹7,000 for a bigger one. A driver adds ₹3,000.', 'part'],
+    ['Company house', 'A share of your salary is added as income and taxed.', 'part'],
+    ['Club membership or a holiday', 'When the company pays for it.', 'taxed'],
+  ]],
+];

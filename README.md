@@ -1,0 +1,83 @@
+<img src="logo.svg" width="72" alt="">
+
+# Package Unpacked
+
+A simple site that explains an Indian salary to employees: what reaches the bank, what stays locked for later, what goes in tax, and how to file an ITR.
+
+There's no login. What people type stays in their browser and isn't saved.
+
+## Pages
+
+| Page | What it answers |
+| --- | --- |
+| Your CTC | How much of my CTC reaches my bank each month? It asks for fixed or basic pay, because CTC alone can't tell. |
+| Compare offers | Which of two offers pays more every month, and over the first year? |
+| Pay parts | When is each part of a CTC paid, and is it taxed? |
+| Money later | How much PF, gratuity and pension will I get, and when can I take it? |
+| Save tax | Is the new or the old tax regime better for me? |
+| File ITR | Which form is mine, how do I file it, and by when? |
+
+## Open it
+
+Open `index.html` in a browser. There's nothing to install.
+
+To put it online with GitHub Pages, open the repo's **Settings**, then **Pages**. Choose **Deploy from a branch**, pick `main` and `/ (root)`, and save.
+
+## Change it
+
+Edit the files in `src/`, then run this to join them into `index.html`:
+
+```
+python3 build.py
+```
+
+Don't edit `index.html` by hand, because the next build replaces it.
+
+| File | What's in it |
+| --- | --- |
+| `src/head.html` | Colours, shared styles, logo and menu |
+| `src/ctc.html`, `compare.html`, `parts.html`, `later.html`, `tax.html`, `itr.html` | One file for each page |
+| `src/foot.html` | The note at the bottom of every page |
+| `src/calc.js` | Every sum: tax, PF, ESI, gratuity, pension and offers |
+| `src/lists.js`, `src/pay-parts.js` | The lists and tables on the pages |
+| `src/sources.js` | Links to where the rules come from |
+| `src/app.js` | What happens when someone types or taps |
+| `src/hot.html` | Only used when the page is open inside Claude |
+
+## Check it
+
+You need Node 20 or later for the sums.
+
+```
+node --test
+node tests/sweep.js
+```
+
+The first runs 64 checks on the sums. The second tries 10,770 offers and makes sure each one adds up to its CTC.
+
+For the pages, you need Python and Playwright:
+
+```
+pip install playwright
+playwright install chromium
+python3 tests/pages.py
+python3 tests/looks.py
+```
+
+`pages.py` uses every page at phone and laptop sizes. `looks.py` checks the colours, the logo and that all text is easy to read.
+
+## Update it every year
+
+The rules are for income from April 2026 to March 2027. They were checked on 1 January 2027. After each Budget, or when a rate changes, update these:
+
+- **Tax slabs, PF, ESI and gratuity:** `RULES` at the top of `src/calc.js`
+- **State professional tax:** `PROF_TAX` in `src/calc.js`
+- **Tax-free limits:** `src/lists.js`
+- **ITR forms and dates:** `FORMS` in `src/lists.js`, and `src/itr.html`
+- **The year and the date of the last check:** `src/ctc.html` and `src/foot.html`
+
+Then change the tests to match the new rules and run them.
+
+## Before anyone relies on it
+
+This is general information, not tax or legal advice. Most of the rules come from expert and news sites, and a CA hasn't checked them yet.

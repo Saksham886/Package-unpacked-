@@ -1,0 +1,115 @@
+<style>
+.hero{display:grid;gap:18px}.hero>*{display:contents}.intro{order:1}.ask{order:2}#answer{order:4}#rest{order:5}.restFirst #rest{order:3}#more{order:6}#picture{order:7}#nest{order:8}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:36px;align-items:start}.hero>*{display:grid;gap:18px}}
+.ask{display:grid;gap:22px;padding:18px 16px 20px}.ask h3{display:flex;align-items:center;gap:10px;margin-bottom:10px}.ask h3 i{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#fde047;border:1px solid rgb(0 0 0/.18);color:#111318;font-style:normal;font-weight:800;font-size:15px}.ask h3 label{font-weight:700}
+.money{display:flex;align-items:center;padding-left:14px;border:1.5px solid var(--edge);border-radius:12px;background:var(--card);color:var(--ink);font-size:26px;font-weight:800;box-shadow:0 3px 0 var(--shadow)}.money input[type=text]{height:54px;margin:0;padding:0 12px 0 6px;border:0;background:none;font-size:26px;font-weight:800;letter-spacing:-.04em}.money:focus-within{outline:3px solid var(--pri);outline-offset:3px}.money input:focus-visible{outline:0}::placeholder{color:var(--soft);opacity:.75;font-weight:500}
+.opts{display:grid;gap:8px}.opts .tick{font-weight:700}#payBox{margin-top:14px}
+.with{display:flex;gap:8px;margin-top:6px}.with input[type=text]{margin:0;flex:1}.seg{display:flex;flex:none;border:1.5px solid var(--edge);border-radius:10px;overflow:hidden;background:var(--card)}.seg label{position:relative;display:grid;place-items:center;padding:0 12px;min-height:47px;font-size:15px;cursor:pointer;color:var(--text)}.seg input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}.seg label:has(:checked){background:var(--mark);color:#111318;font-weight:700}.seg label:has(:focus-visible){outline:3px solid var(--pri);outline-offset:-3px}
+.pairs{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end;margin-top:14px}.pairs label{font-size:15.5px;line-height:1.35}.pairs+.tick{margin-top:12px}.btns{display:flex;flex-wrap:wrap;gap:10px}.btns .btn{flex:1 1 auto;padding:0 12px;white-space:nowrap}@media(min-width:600px){.btns .btn{flex:none;padding:0 20px}}.oops{margin-top:10px;font-weight:600;color:#ff9a90}
+details summary{list-style:none}details summary::-webkit-details-marker{display:none}.more{display:grid;gap:10px;margin-top:12px}.more fieldset{display:grid;gap:8px}.more legend{font-weight:600;padding:0 0 8px}
+select{display:block;width:100%;height:50px;margin-top:6px;padding:0 40px 0 14px;border:1.5px solid var(--edge);border-radius:10px;background:var(--card) linear-gradient(45deg,transparent 50%,var(--ink) 50%) calc(100% - 20px) 21px/7px 7px no-repeat;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(-45deg,transparent 50%,var(--ink) 50%);background-position:calc(100% - 21px) 21px,calc(100% - 15px) 21px;background-size:7px 7px;color:var(--ink);font:inherit;font-weight:700;letter-spacing:inherit;-webkit-appearance:none;appearance:none}
+#answer{display:grid;gap:14px;scroll-margin-top:76px}#picture{display:grid;gap:14px}
+.told{padding:16px 20px 18px;border:1.5px solid var(--edge);border-radius:16px;background:var(--pri);color:var(--onpri);box-shadow:0 4px 0 var(--shadow)}.told strong{display:block;font-size:clamp(42px,6vw,64px);font-weight:800;line-height:1.14;letter-spacing:-.055em}
+.share{font-size:clamp(19px,2vw,23px);line-height:1.35;font-weight:700;letter-spacing:-.03em;color:var(--ink);text-wrap:balance}.notes{display:grid;gap:6px}.notes li{padding-left:20px;position:relative;font-size:15px}.notes li::before{content:"";position:absolute;left:0;top:.5em;width:9px;height:9px;border-radius:3px;background:var(--mark);border:1px solid rgb(0 0 0/.25)}
+.map{padding:0;overflow:hidden}.map svg{display:block;width:100%;font-family:inherit}.map .n{font-weight:700;fill:var(--ink);letter-spacing:-.02em}.map .s{fill:var(--soft)}
+.nest h2{font-size:clamp(22px,2.4vw,27px);margin-bottom:10px}.n1,.n2,.n3{border:1.5px solid var(--edge);border-radius:18px;padding:16px}.n1{border-style:dashed;background:var(--drop)}.n2{margin-top:12px;border-radius:14px;background:var(--pri);color:var(--onpri);box-shadow:0 3px 0 var(--shadow)}.n3{margin-top:10px;border-radius:11px;padding:12px 14px;background:#fde047;border-color:#111318;color:#111318}.nest b{font-size:18px;font-weight:800;letter-spacing:-.03em;color:inherit}.n1>b{color:var(--ink)}.nest p{line-height:1.45}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chips span{padding:3px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:14px;font-weight:600}.n2 .chips span{background:none;border-color:currentColor;color:inherit}
+.lines{margin-top:8px}.lines li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 14px;padding:11px 0;border-top:1.5px solid var(--line);font-weight:600;color:var(--ink)}.lines output{font-variant-numeric:tabular-nums;font-weight:700}.lines small{grid-column:1/-1}.lines li:last-child{padding-bottom:0}.lines .sum{border-top-color:var(--edge);font-weight:800;font-size:17px;padding-bottom:0}.lines .sum output{font-weight:800}
+.tip{margin-top:14px}.tip p{margin-top:4px;max-width:78ch}
+</style>
+<main data-page="ctc">
+<section class="pad hero" id="hero">
+  <form id="ask" novalidate>
+    <div class="intro">
+      <p class="badges"><span class="badge"><i></i>No login, nothing sent</span><span class="badge alt">Rules for 2026-27</span></p>
+      <h1>Where does <span class="mark">your CTC</span> go?</h1>
+      <p class="lead">CTC alone can't tell you your pay. Answer two questions from your offer letter and see what reaches your bank.</p>
+    </div>
+    <div class="drop ask">
+      <div><h3><i>1</i><label for="ctcIn">What is your yearly CTC?</label></h3>
+        <div class="money"><span aria-hidden="true">₹</span><input id="ctcIn" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 36,00,000"></div></div>
+      <div><h3><i>2</i><span id="q2">What does your offer letter show?</span></h3>
+        <div class="opts" role="radiogroup" aria-labelledby="q2">
+          <label class="tick"><input type="radio" name="know" id="kFixed" value="fixed"><span>Fixed pay<small>Also called base pay. All the money paid to you every month: basic, HRA and allowances.</small></span></label>
+          <label class="tick"><input type="radio" name="know" id="kBasic" value="basic"><span>Only basic pay<small>The core part of your fixed pay. PF and gratuity start from it.</small></span></label>
+        </div>
+        <div id="payBox" hidden><label for="payIn" id="payLabel">Fixed pay in ₹</label>
+          <div class="with"><input id="payIn" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 14,00,000"><div class="seg" role="radiogroup" aria-label="Is that for a year or a month?"><label><input type="radio" name="unit" id="uYear" value="year" checked>a year</label><label><input type="radio" name="unit" id="uMonth" value="month">a month</label></div></div></div></div>
+      <div><div class="btns"><button class="btn p" type="submit">Show my pay</button><button class="btn q" id="example" type="button">Try an example</button></div>
+        <p class="oops" id="askNote" role="alert" hidden></p></div>
+    </div>
+    <div class="card" id="rest" hidden>
+      <h3 id="restHead"></h3><p id="gap"></p>
+      <div class="pairs">
+        <label for="basicOpt" id="basicBox"><span id="basicLabel">Basic pay a year</span><input id="basicOpt" type="text" inputmode="decimal" autocomplete="off"></label>
+        <label for="bonus">Bonus a year<input id="bonus" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <label for="joining">Joining bonus<input id="joining" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <label for="stocks">Stocks a year<input id="stocks" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <label for="npsIn">Company's NPS<input id="npsIn" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <label for="benefits">Insurance<input id="benefits" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+      </div>
+      <label class="tick" id="noneRow"><input type="checkbox" id="none"><span>There's nothing else. No bonus and no stocks.</span></label>
+      <p class="oops" id="restNote" role="alert" hidden></p>
+    </div>
+    <details id="more" hidden><summary class="btn q">PF, ESI and state tax settings</summary>
+      <div class="card more">
+        <fieldset><legend>PF is taken on</legend>
+          <label class="tick"><input type="radio" name="pf" id="pfLimit" value="limit" checked><span>Pay up to ₹25,000 a month<small>The legal limit, so at most ₹3,000 a month from you</small></span></label>
+          <label class="tick"><input type="radio" name="pf" id="pfFull" value="full"><span>All of my basic pay</span></label>
+          <label class="tick"><input type="radio" name="pf" id="pfNone" value="none"><span>I don't have PF</span></label>
+        </fieldset>
+        <label class="tick"><input type="checkbox" id="pfInFixed"><span>My fixed pay already includes the company's PF<small>Some letters count it inside fixed pay</small></span></label>
+        <label class="tick"><input type="checkbox" id="noEsi"><span>I don't have ESI<small>It only applies to wages up to ₹21,000 a month, in companies with 10 or more people</small></span></label>
+        <label for="state">State you work in<span class="hint" style="display:block">Some states take professional tax, at most ₹2,500 a year</span><select id="state"><option value="">No professional tax, or not sure</option></select></label>
+      </div>
+    </details>
+  </form>
+  <div>
+    <div id="answer" hidden>
+      <p class="badges" id="isExample" style="margin:0" hidden><span class="badge alt">Example numbers, not yours</span></p>
+      <div class="told" role="status">In your bank each month<strong id="rHand"></strong><p id="rFrom"></p></div>
+      <p class="share" id="rShare"></p>
+    </div>
+    <div id="picture" hidden>
+      <figure class="card map" id="mapBox"><svg id="map" role="img" aria-label="Map of where your CTC goes"></svg></figure>
+      <ul class="notes" id="rNotes"></ul>
+    </div>
+    <div class="nest" id="nest"><h2>CTC, fixed pay and basic pay</h2>
+      <div class="n1"><b>CTC</b><p>Everything the company says it spends on you in a year. It isn't your salary.</p>
+        <div class="n2"><b>Fixed pay</b><p>Also called base pay. This is what you're paid every month, before PF and tax.</p>
+          <div class="n3"><b>Basic pay</b><p>The core of your fixed pay. PF and gratuity start from it. If it's less than half of your pay, the law counts half.</p></div>
+          <div class="chips"><span>HRA</span><span>Other allowances</span></div></div>
+        <div class="chips"><span>Bonus</span><span>Joining bonus</span><span>Stocks</span><span>Company's PF</span><span>NPS</span><span>Gratuity</span><span>Insurance</span></div></div>
+      <p class="hint" style="margin-top:12px">Can't find either one? Look for "fixed pay", "base salary" or "basic" in the salary page of your offer letter, or ask HR.</p></div>
+  </div>
+</section>
+<section class="pad" id="lineByLine" hidden>
+  <h2>Your pay, line by line</h2>
+  <div class="grid" style="align-items:start">
+    <div class="card"><h3>Your fixed pay, each month</h3><ul class="lines">
+      <li>Basic pay<output id="vBasic"></output></li>
+      <li>HRA and other allowances<output id="vAllow"></output></li>
+      <li class="sum">Fixed pay<output id="vPay"></output></li></ul></div>
+    <div class="card"><h3>Taken out before you get it</h3><ul class="lines">
+      <li id="rowOwn">Your PF<output id="vOwn"></output><small id="sOwn"></small></li>
+      <li id="rowEsi">ESI<output id="vEsi"></output><small>0.75% of your wages, for medical care and sick pay.</small></li>
+      <li>Income tax<output id="vTax"></output><small>Your company pays it to the government for you. This is called TDS.</small></li>
+      <li id="rowPt">Professional tax<output id="vPt"></output><small id="sPt"></small></li>
+      <li class="sum">In your bank<output id="vHand"></output></li></ul></div>
+    <div class="card"><h3>In your CTC for the year, not in your monthly pay</h3><ul class="lines">
+      <li id="rowBonus">Bonus or variable pay<output id="vBonus"></output><small>Usually depends on targets, so don't plan your rent around it.</small></li>
+      <li id="rowJoin">Joining bonus<output id="vJoin"></output><small>Paid once. Many companies take it back if you leave early.</small></li>
+      <li id="rowStock">Stocks<output id="vStock"></output><small>Shares, not cash. Taxed as salary when you get them.</small></li>
+      <li id="rowBen">Insurance and benefits<output id="vBen"></output><small>Spent on you, but not paid to you.</small></li>
+      <li id="rowNps">Company's NPS<output id="vNps"></output><small>Locked in your NPS account until you retire.</small></li>
+      <li id="rowCo">Company's PF<output id="vCo"></output><small id="sCo"></small></li>
+      <li id="rowGr">Gratuity<output id="vGr"></output><small>A thank-you payment after 5 years in the same company, or 1 year on a fixed-term contract.</small></li>
+      <li id="rowCoEsi">Company's ESI<output id="vCoEsi"></output><small>3.25% of your wages, for your medical cover.</small></li>
+      <li id="rowGap">Not explained yet<output id="vGap"></output><small>Ask HR what it is.</small></li></ul></div>
+  </div>
+  <p class="drop tip" id="rExtra" hidden></p>
+  <div class="drop tip"><h3>Did your in-hand pay drop in September 2026?</h3><p>The PF limit rose from ₹15,000 to ₹25,000 of monthly wages on 17 September. As much as ₹1,200 more a month now goes into your own PF, and the company has to add the same.</p></div>
+</section>
+<p class="go"><a class="btn p" href="#compare">Next: Compare offers</a></p>
+</main>
+
