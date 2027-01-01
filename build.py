@@ -4,7 +4,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parent
-PAGES = ['ctc', 'compare', 'parts', 'later', 'tax', 'itr']  # in menu order
+PAGES = ['start', 'ctc', 'compare', 'parts', 'later', 'tax', 'itr']  # in menu order
 
 
 def read(name):

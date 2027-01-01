@@ -7,33 +7,34 @@
 <main data-page="parts" hidden>
 <section class="pad">
   <p class="badges"><span class="badge"><i></i><span id="partCount"></span></span></p>
-  <h1>Which <span class="mark">pay parts</span> are taxed?</h1>
-  <p class="lead">Each part of a CTC has its own pay day and its own tax rule. Pick when it comes.</p>
+  <h1>What's inside <span class="mark">your pay</span>?</h1>
+  <p class="lead">Each part has its own pay day and its own tax rule. Pick when it comes.</p>
   <div class="tools">
     <div class="filters" role="radiogroup" aria-label="When it comes" id="whenPills"></div>
-    <div class="seg" role="radiogroup" aria-label="Tax regime"><label><input type="radio" name="regime" id="regNew" value="new" checked>New regime</label><label><input type="radio" name="regime" id="regOld" value="old">Old regime</label></div>
+    <div class="seg" role="radiogroup" aria-label="Tax system"><label><input type="radio" name="regime" id="regNew" value="new" checked>New tax system</label><label><input type="radio" name="regime" id="regOld" value="old">Old tax system</label></div>
+    <p class="aka">HR calls these the new and old tax regime.</p>
   </div>
   <div id="partList" aria-live="polite"></div>
-  <p class="hint" style="margin-top:14px">"Taxed" means it's added to your salary and taxed at your slab rate. Company PF, NPS and superannuation together are tax-free up to ₹7.5 lakh a year.</p>
+  <p class="hint" style="margin-top:14px">"Taxed" means it's added to your salary, and tax is worked out on the total. What the company adds to your savings and retirement is tax-free up to ₹7.5 lakh a year.</p>
+</section>
+<section class="pad">
+  <h2>What the words in your letter mean</h2>
+  <ul class="card rows" id="words" style="margin-top:16px"></ul>
 </section>
 <section class="pad">
   <h2>What can be cut from your salary</h2>
   <div class="grid" style="align-items:start">
     <ul class="card rows" id="cutRows"></ul>
-    <div class="card"><h3>Where the PF money goes</h3><p>On wages of ₹25,000 a month or more, when the company uses the legal limit.</p><ul class="lines">
-      <li>You, into PF savings<output>₹3,000</output></li><li>Company, into PF savings<output>₹917</output></li><li>Company, into your pension<output>₹2,083</output></li><li>Company, life cover and charges<output>₹250</output></li></ul></div>
+    <div class="card"><h3>Where your savings go each month</h3><p>On wages of ₹25,000 a month or more, when the company uses the legal limit.</p><ul class="lines">
+      <li>You, into your savings<output>₹3,000</output></li><li>Company, into your savings<output>₹917</output></li><li>Company, into your pension<output>₹2,083</output></li><li>Company, life cover and charges<output>₹250</output></li></ul></div>
   </div>
   <p class="hint" style="margin-top:12px">All cuts together can't be more than half of your wages.</p>
 </section>
 <section class="pad">
-  <h2>Low basic pay and the 50% rule</h2>
-  <p class="lead">A company can keep basic pay low and pay the rest as allowances. But since 21 November 2025, at least half of your total pay counts as "wages", and PF, ESI and gratuity are worked out on wages.</p>
-  <p class="drop tip"><b>Example.</b> You earn ₹60,000 a month, with a basic pay of ₹18,000, and the company adds ₹3,000 to your PF. Half of ₹63,000 is ₹31,500, so that's your wages. Gratuity after 10 years is ₹1,81,731, not ₹1,03,846.</p>
+  <h2>If the main part of your pay is small</h2>
+  <p class="lead">Some companies keep basic pay low and pay the rest as extras. But since 21 November 2025, at least half of your total pay counts as "wages". Your savings, medical cover and thank-you money are worked out on wages.</p>
+  <p class="drop tip"><b>Example.</b> You earn ₹60,000 a month, and your basic pay is ₹18,000. The company adds ₹3,000 to your savings. Half of ₹63,000 is ₹31,500, so that's your wages. Your thank-you money after 10 years is ₹1,81,731, not ₹1,03,846.</p>
   <p class="hint" style="margin-top:12px">Performance bonus, ESOPs and bills paid back to you don't count. Special allowance isn't settled. Some experts say all of it counts as wages.</p>
-</section>
-<section class="pad">
-  <h2>Words on an offer letter</h2>
-  <ul class="card rows" id="words" style="margin-top:16px"></ul>
 </section>
 <p class="go"><a class="btn p" href="#later">Next: Money later</a></p>
 </main>

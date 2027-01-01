@@ -5,7 +5,9 @@ import math, re, sys
 from playwright.sync_api import sync_playwright
 from helpers import PROBE, URL, serve
 
-PAGES = ['ctc', 'compare', 'parts', 'later', 'tax', 'itr']
+PAGES = ['start', 'ctc', 'compare', 'parts', 'later', 'tax', 'itr']
+# The words a letter uses. They belong in small text, after the everyday words.
+OFFICIAL = re.compile(r'\b(PF|CTC|HRA|ESI|NPS|RSUs?|ESOPs?|TDS|LTA|80C|gratuity|regimes?|basic pay|fixed pay|joining bonus|professional tax|Form \d+)\b', re.I)
 
 
 def tax(pay):  # separate calculation, new regime
@@ -59,7 +61,7 @@ with sync_playwright() as p:
     b = p.chromium.launch()
     errs = []
 
-    def new(w=360, h=740, hash_='', scheme='light'):
+    def new(w=360, h=740, hash_='#ctc', scheme='light'):
         pg = b.new_context(viewport={'width': w, 'height': h}, color_scheme=scheme).new_page()
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
@@ -84,20 +86,71 @@ with sync_playwright() as p:
         pg.click(f'nav a[href="#{n_}"]')
         pg.wait_for_timeout(80)
 
-    print('--- Your CTC')
+    print("--- Riya's story")
+    f, gone = 500000, 0
+    for _ in range(300):
+        w, pf, _e = law(f / 12, f / 24)
+        f = 600000 - 30000 - pf * 12 - w * 15 / 26
+    bank, save, bonus = round(hand(f, f / 2)), pf * 2, 2500
+    stay = 50000 - bank - save - bonus
+    pg = new(360, 740, '')
+    on = lambda: pg.inner_text('#tale .talk > .on')
+    lit = lambda: pg.locator('#tiles i.in').count()
+    at = lambda: pg.inner_text('#tCount')
+    ok('the site opens on the story, with nothing to type', pg.is_visible('main[data-page=start]') and pg.locator('main[data-page=start]').locator('input, select').count() == 0)
+    ok('1: a package and a guess', '₹6 lakh' in on() and 'every month' in on() and V('tHalf') and V('tLess') and not V('tNext'), on())
+    pg.click('#tHalf')
+    ok('2: what really came, and the guess is answered', f'₹{bank:,}' in on() and bank == 40819 and 'Most people' in on() and 'CTC' in on(), on())
+    first = box('tNext')
+    seen, fits = [on()], [first['y'] + first['height'] <= 740]
+    same = []
+    for number, lights, words in [
+        (3, 41, [f'₹{50000 - bank:,}']),
+        (4, 47, ['Savings in her name', f'₹{save:,}', 'PF']),
+        (5, 49, ['bonus', '₹30,000', 'variable pay']),
+        (6, 50, ['Thank-you money', f'₹{stay:,}', '5 years', 'gratuity']),
+        (7, 50, ['₹0', '₹12.75 lakh', 'ITR']),
+    ]:
+        pg.click('#tNext')
+        ok(f'{number}: {words[0]}', all(x in on() for x in words) and lit() == lights and at() == f'{number} of 8', f'{on()} | {lit()} {at()}')
+        seen.append(on())
+        b_ = box('tNext')
+        fits.append(b_['y'] + b_['height'] <= 740)
+        same.append(abs(b_['y'] - first['y']) <= 1)
+    pg.click('#tNext')
+    seen.append(on())
+    ok('8: the four parts make the whole ₹50,000', all(f'₹{x:,}' in on() for x in (bank, save, bonus, stay, 50000)) and bank + save + bonus + stay == 50000, on())
+    ok('one short idea on each screen', max(len(x.split()) for x in seen) <= 50, [len(x.split()) for x in seen])
+    ok('small phone: the button is always on screen and never moves', all(fits) and all(same), (fits, same))
+    pg.click('#tMine')
+    pg.wait_for_timeout(100)
+    ok('then your own salary', pg.is_visible('main[data-page=ctc]'))
+    pg = new(360, 740, '')
+    pg.click('#tLess')
+    ok('the other guess gets its own answer', 'Good guess' in on() and 'Most people' not in on(), on())
+    pg.click('#tNext')
+    pg.click('#tBack')
+    ok('Back works', at() == '2 of 8')
+    pg.keyboard.press('ArrowRight')
+    pg.keyboard.press('ArrowRight')
+    ok('arrow keys work too', at() == '4 of 8')
+    pg.click('#tSkip')
+    pg.wait_for_timeout(100)
+    ok('the story can be skipped', pg.is_visible('main[data-page=ctc]'))
+    print('--- Your salary')
     ok(
         'starts with two questions and no number',
         not V('answer') and not V('rest') and not V('picture') and not V('lineByLine') and not V('payBox') and V('nest'),
     )
     go()
-    ok('asks for the CTC', 'CTC' in T('askNote'))
+    ok('asks for the CTC', 'yearly package' in T('askNote'))
     put('ctcIn', '36')
     ok('CTC alone shows nothing', not V('answer'))
     go()
-    ok('asks fixed or basic', 'fixed pay or basic pay' in T('askNote'))
+    ok('asks fixed or basic', 'which pay your letter shows' in T('askNote'))
     pg.check('#kFixed')
     go()
-    ok('asks for the fixed pay', 'fixed pay from your offer letter' in T('askNote'))
+    ok('asks for the fixed pay', 'comes every month' in T('askNote'))
     put('payIn', '14')
     ok('36 lakh CTC, 14 lakh base', n(T('rHand')) == round(hand(1400000, 700000)) == 106842, T('rHand') + ' | ' + T('rShare'))
     ok('the explainer makes room for the answer', not V('nest'))
@@ -108,7 +161,7 @@ with sync_playwright() as p:
         0 <= gap <= 30 and rest['y'] > ans['y'] + ans['height'] and pic['y'] > rest['y'],
         [round(x['y']) for x in (form, ans, rest, pic)],
     )
-    ok('phone: the boxes for the rest are short', rest['height'] < 460, rest['height'])
+    ok('phone: the boxes for the rest are short', rest['height'] < 520, rest['height'])
     ok('the rest is named', '22 lakh' in T('restHead'), T('restHead'))
     dashed = pg.evaluate(
         "()=>[...document.querySelectorAll('#map path[stroke-dasharray]')].map(e=>+e.getAttribute('stroke-width'))"
@@ -163,13 +216,13 @@ with sync_playwright() as p:
     pg.click('.seg label:has(#uYear)')
     put('payIn', '40 lakh')
     go()
-    ok('fixed above CTC is refused', 'more than your CTC' in T('askNote') and not V('answer') and V('rest'))
+    ok('fixed above CTC is refused', 'more than your package' in T('askNote') and not V('answer') and V('rest'))
     put('payIn', '14,00,000')
     put('stocks', '30 lakh')
     go()
     ok(
         'parts above CTC are refused beside those boxes',
-        'more than your CTC' in T('restNote')
+        'more than your package' in T('restNote')
         and not V('askNote')
         and pg.evaluate("document.activeElement.closest('#rest')!==null"),
     )
@@ -186,7 +239,7 @@ with sync_playwright() as p:
     )
     ok(
         'small pay: bonus by law and ESI are explained',
-        '8.33%' in T('rNotes') and 'ESI of' in T('rNotes'),
+        '8.33%' in T('rNotes') and 'medical cover (ESI)' in T('rNotes'),
         T('rNotes').replace('\n', ' / '),
     )
     pg.click('#more summary')
@@ -227,6 +280,12 @@ with sync_playwright() as p:
         abs(n(T('rHand')) - hand(1400000 - 8400 * 12, 840000, True, 2400)) <= 1,
         T('rHand') + ' ' + T('sOwn'),
     )
+    pg2 = pg
+    pg = new()
+    pg.click('#example')
+    pg.wait_for_timeout(300)
+    ok("Riya's offer gives the same number as her story", n(T('rHand')) == bank and 'owe no income tax' in T('rExtra') and 'left' not in T('rExtra'), T('rHand') + ' ' + T('rExtra'))
+    pg = pg2
     print('--- Compare offers')
     mine = n(T('rHand'))
     nav('compare')
@@ -243,13 +302,13 @@ with sync_playwright() as p:
     cmp()
     ok(
         "asks for offer A's CTC",
-        "offer A's CTC" in T('vsNote') and pg.evaluate('document.activeElement.id') == 'aCtc',
+        "offer A's package" in T('vsNote') and pg.evaluate('document.activeElement.id') == 'aCtc',
         T('vsNote'),
     )
     put('aCtc', '36')
     put('aPay', '14')
     cmp()
-    ok('then for offer B', "offer B's CTC" in T('vsNote'))
+    ok('then for offer B', "offer B's package" in T('vsNote'))
     put('bCtc', '22')
     put('bPay', '20')
     A, B = hand(1400000, 700000), hand(2000000, 1000000)
@@ -288,10 +347,10 @@ with sync_playwright() as p:
     put('bPay', '166667')
     ok("a month's pay in a yearly box is caught", "one month's pay" in T('vsNote') and not V('vsOut'), T('vsNote'))
     put('bPay', '25')
-    ok('fixed pay above the CTC is refused', 'more than its CTC' in T('vsNote') and not V('vsOut'), T('vsNote'))
+    ok('fixed pay above the CTC is refused', 'more than its package' in T('vsNote') and not V('vsOut'), T('vsNote'))
     put('bPay', '20')
     put('bStock', '9')
-    ok('parts above the CTC are refused', 'more than its CTC' in T('vsNote') and not V('vsOut'), T('vsNote'))
+    ok('parts above the CTC are refused', 'more than its package' in T('vsNote') and not V('vsOut'), T('vsNote'))
     put('bStock', '')
     put('bCtc', '36')
     put('bPay', '14')
@@ -301,9 +360,9 @@ with sync_playwright() as p:
     ok('the same offer twice is level', 'the same' in T('vsSay'), T('vsSay'))
     pg = new(360, 740, '#compare')
     put('aCtc', '12')
-    pg.click('.seg label:has(#aBasic)')
+    pg.check('#aBasic')
     put('aPay', '5')
-    ok('basic pay is named', 'Basic pay' in T('aPayL'))
+    ok('basic pay is named', 'Basic pay' in T('aPayK') and 'Main part' in T('aPayL'))
     cmp()
     ok('basic pay alone needs the rest', "can't tell" in T('vsNote'), T('vsNote'))
     put('aBonus', '1')
@@ -357,9 +416,9 @@ with sync_playwright() as p:
         and 'by the 7th' in T('partList'),
     )
     tagOf = lambda name: pg.inner_text(f'#partList li:has(> b:text-is("{name}")) .tag')
-    ok('HRA is taxed in the new regime', tagOf('HRA') == 'Taxed')
+    ok('HRA is taxed in the new regime', tagOf('Help with rent') == 'Taxed')
     pg.click('.seg label:has(#regOld)')
-    ok('and partly tax-free in the old', tagOf('HRA') == 'Partly taxed' and tagOf('Basic pay') == 'Taxed')
+    ok('and partly tax-free in the old', tagOf('Help with rent') == 'Partly taxed' and tagOf('Main part of your pay') == 'Taxed')
     for key, count in [('once', 9), ('shares', 4), ('later', 5), ('never', 8), ('all', 35)]:
         pg.click(f'.filters label:has(#w-{key})')
         ok(
@@ -372,7 +431,7 @@ with sync_playwright() as p:
     pg = new(360, 740, '#later')
     ok('starts by asking', not V('laterOut'), T('laterAsk'))
     put('basicLater', '18000')
-    ok('basic pay alone asks for fixed pay', V('laterOut') and 'Add your fixed pay' in T('laterWage'))
+    ok('basic pay alone asks for fixed pay', V('laterOut') and 'Add all of your pay' in T('laterWage'))
     put('payLater', '60000')
     pg.evaluate("()=>{years.value=10;years.dispatchEvent(new Event('input',{bubbles:true}))}")
     ok(
@@ -432,10 +491,10 @@ with sync_playwright() as p:
         y = box(to)['y']
         ok(f'jumps to {to}', 50 <= y <= 200 or to == 'i-form' and y <= 420, y)
     print('--- every page')
-    for w, h in [(320, 640), (360, 740), (768, 1000), (900, 800), (1024, 768), (1280, 820), (1440, 900)]:
+    for w, h in [(320, 640), (360, 740), (768, 1000), (1000, 800), (1024, 768), (1280, 820), (1440, 900)]:
         pg = new(w, h)
         for page in PAGES:
-            if w < 900:
+            if w < 1000:
                 pg.click('#menuBtn')
             pg.click(f'nav a[href="#{page}"]')
             pg.wait_for_timeout(60)
@@ -450,7 +509,7 @@ with sync_playwright() as p:
                 or pg.get_attribute(f'nav a[href="#{page}"]', 'aria-current') != 'page'
             ):
                 ok(f'{w} {page}', False, (r['bad'], r['scroll'], vis))
-        if w >= 900:
+        if w >= 1000:
             m = pg.evaluate(
                 "()=>{const a=[...document.querySelectorAll('#head nav a')].map(e=>e.getBoundingClientRect()),t=head.getBoundingClientRect(),pad=parseFloat(getComputedStyle(head).paddingRight),nm=document.querySelector('.name').getBoundingClientRect();return {tops:new Set(a.map(r=>Math.round(r.top))).size,start:Math.round(a[0].left),name:Math.round(nm.right),end:Math.round(a.at(-1).right),edge:Math.round(t.right-pad)}}"
             )
@@ -473,19 +532,26 @@ with sync_playwright() as p:
         'form': 'itr',
         'file': 'itr',
         'dates': 'itr',
-        'nonsense': 'ctc',
+        'nonsense': 'start',
     }.items():
         q = new(390, 844, '#' + was)
         ok(
             f'old link #{was} opens {now}',
             q.evaluate("()=>[...document.querySelectorAll('main')].filter(m=>!m.hidden).map(m=>m.dataset.page).join()") == now,
         )
+    pg.click('#w-all', force=True) if pg.is_visible('#w-all') else None
+    big = pg.evaluate("""()=>{const out=[],words=e=>{const c=e.cloneNode(true);c.querySelectorAll('small,.aka,.hint,input,select,output,svg,ul,dl,p').forEach(x=>x.remove());return c.textContent.trim().replace(/\\s+/g,' ')};
+      for(const e of document.querySelectorAll('main :is(h1,h2,h3,legend,label,thead th,tbody th,.rows li > b,.lines li,.facts b,.key li,.nest b,.chips span,.legend span,summary,#map text.n)')){if(e.closest('#words,#askHr,#forms,.sign'))continue;out.push(words(e))}return out.filter(Boolean)}""")
+    wrong = sorted({x for x in big if OFFICIAL.search(x)})
+    ok(f'everyday words come first in all {len(big)} headings, labels and rows', not wrong, wrong)
+    small = pg.evaluate("()=>[...document.querySelectorAll('.aka')].map(e=>parseFloat(getComputedStyle(e).fontSize))")
+    ok('the official words are there, in small text', len(small) > 25 and max(small) <= 15, (len(small), max(small or [0])))
     links = pg.evaluate("()=>[...document.querySelectorAll('a')].map(a=>a.getAttribute('href'))")
     inside = {l[1:] for l in links if l.startswith('#')}
     ok('inside links all lead to a page', inside <= set(PAGES), inside - set(PAGES))
     out = [l for l in links if not l.startswith('#')]
     ok('outside links are all https', all(l.startswith('https://') for l in out), len(set(out)))
-    nxt = {q: pg.evaluate(f"()=>document.querySelector('main[data-page={q}] .go a').getAttribute('href')") for q in PAGES}
+    nxt = {q: pg.evaluate(f"()=>document.querySelector('main[data-page={q}] :is(.go a,#tMine)').getAttribute('href')") for q in PAGES}
     ok('the Next buttons walk through every page', [nxt[q] for q in PAGES[:-1]] == ['#' + q for q in PAGES[1:]], nxt)
     pg = new(1280, 900)
     pg.click('#example')

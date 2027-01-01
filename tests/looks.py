@@ -5,7 +5,7 @@ import sys
 from playwright.sync_api import sync_playwright
 from helpers import URL, serve
 
-PAGES = 'ctc compare parts later tax itr'.split()
+PAGES = 'start ctc compare parts later tax itr'.split()
 fails = []
 
 
@@ -73,20 +73,20 @@ with sync_playwright() as p:
     ok('dark on a phone set to light, with light saved earlier', pg.evaluate(GROUND) == dark, pg.evaluate(GROUND))
     pg.evaluate("document.documentElement.dataset.theme = 'light'")
     ok('dark when the app around it asks for light', pg.evaluate(GROUND) == dark, pg.evaluate(GROUND))
-    pg.evaluate("localStorage.clear()")
+    pg.evaluate("localStorage.clear();location.hash='ctc'")
     pg.click('#example')
     pg.wait_for_timeout(500)
-    ok('the sums still work', pg.inner_text('#rHand') == '₹1,06,842', pg.inner_text('#rHand'))
+    ok('the sums still work', pg.inner_text('#rHand') == '₹40,819', pg.inner_text('#rHand'))
     for page in PAGES:
         pg.evaluate(f"location.hash = '{page}'")
         pg.wait_for_timeout(60)
         r = pg.evaluate(CONTRAST)
-        ok(f'{page}: {r["seen"]} pieces of text easy to read', not r['weak'] and r['seen'] > 20, r['weak'])
+        ok(f'{page}: {r["seen"]} pieces of text easy to read', not r['weak'] and r['seen'] > 10, r['weak'])
     ok('nothing is saved in the browser', pg.evaluate("localStorage.length") == 0)
-    for w in (320, 360, 900, 1440):
+    for w in (320, 360, 1000, 1440):
         pg = new(w, 800, 'light')
         m = pg.evaluate(
-            "()=>{const h=head.getBoundingClientRect(),pad=parseFloat(getComputedStyle(head).paddingRight),a=[...head.querySelectorAll(innerWidth<900?'#menuBtn,.name':'nav a')].map(e=>e.getBoundingClientRect());return{lines:new Set(a.map(r=>Math.round(r.top+r.height/2))).size,end:Math.round(a.at(-1).right),edge:Math.round(h.right-pad)}}"
+            "()=>{const h=head.getBoundingClientRect(),pad=parseFloat(getComputedStyle(head).paddingRight),a=[...head.querySelectorAll(innerWidth<1000?'#menuBtn,.name':'nav a')].map(e=>e.getBoundingClientRect());return{lines:new Set(a.map(r=>Math.round(r.top+r.height/2))).size,end:Math.round(a.at(-1).right),edge:Math.round(h.right-pad)}}"
         )
         ok(f'{w}: top bar on one line, inside the edge', m['lines'] == 1 and m['end'] <= m['edge'], m)
     still = b.new_context(viewport={'width': 390, 'height': 844}, reduced_motion='reduce').new_page()

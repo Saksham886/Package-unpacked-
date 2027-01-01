@@ -10,12 +10,36 @@ There's no login. What people type stays in their browser and isn't saved.
 
 | Page | What it answers |
 | --- | --- |
-| Your CTC | How much of my CTC reaches my bank each month? It asks for fixed or basic pay, because CTC alone can't tell. |
+| Start here | What happened to Riya's ₹6 lakh? A one-minute story with one idea on each screen and nothing to type. |
+| Your salary | How much of my package reaches my bank each month? It asks for the monthly or basic pay, because the package alone can't tell. |
 | Compare offers | Which of two offers pays more every month, and over the first year? |
-| Pay parts | When is each part of a CTC paid, and is it taxed? |
-| Money later | How much PF, gratuity and pension will I get, and when can I take it? |
-| Save tax | Is the new or the old tax regime better for me? |
-| File ITR | Which form is mine, how do I file it, and by when? |
+| Parts of pay | What does each part mean, when is it paid, and is it taxed? |
+| Money later | How much savings, thank-you money and pension will I get, and when can I take it? |
+| Save tax | Is the new or the old tax system better for me? |
+| Tax form (ITR) | Which form is mine, how do I send it, and by when? |
+
+## Words
+
+Everyday words come first and big. The word a letter uses comes second and small. Please keep to these, so that people see the same word on every page. `tests/pages.py` checks it.
+
+| We say | The letter says |
+| --- | --- |
+| Package | CTC, cost to company |
+| Pay that comes every month | Fixed pay, base pay, gross salary |
+| Main part of your pay | Basic pay |
+| Help with rent | HRA |
+| Savings in your name | PF |
+| Thank-you money | Gratuity |
+| Yearly bonus | Variable pay |
+| Welcome money | Joining bonus |
+| Company shares | RSU, ESOP |
+| Retirement savings | NPS |
+| Medical cover | ESI |
+| Health cover | Insurance |
+| Small state tax | Professional tax |
+| New and old tax system | New and old tax regime |
+| Tax form | ITR |
+| Salary and tax certificate | Form 130, earlier Form 16 |
 
 ## Open it
 
@@ -36,7 +60,7 @@ Don't edit `index.html` by hand, because the next build replaces it.
 | File | What's in it |
 | --- | --- |
 | `src/head.html` | Colours, shared styles, logo and menu |
-| `src/ctc.html`, `compare.html`, `parts.html`, `later.html`, `tax.html`, `itr.html` | One file for each page |
+| `src/start.html`, `ctc.html`, `compare.html`, `parts.html`, `later.html`, `tax.html`, `itr.html` | One file for each page |
 | `src/foot.html` | The note at the bottom of every page |
 | `src/calc.js` | Every sum: tax, PF, ESI, gratuity, pension and offers |
 | `src/lists.js`, `src/pay-parts.js` | The lists and tables on the pages |
