@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Package Unpacked</title>
-<meta name="claude:search" content="A salary reference for employees in India. It opens with a short animated overview of CTC, fixed pay and in-hand salary, then calculates monthly in-hand salary from two figures in an offer letter. Other pages compare two job offers, list every CTC component with its payment schedule and tax treatment, estimate PF, gratuity and pension, compare the old and new tax regimes, and cover ITR forms, filing steps and due dates. Dark design, no login. Also known as an in-hand salary calculator, CTC breakup tool, offer comparison and ITR guide.">
+<meta name="claude:search" content="A salary reference for employees in India. It opens with a short animated overview of where a CTC goes, from PF and gratuity to in-hand salary, then calculates monthly in-hand salary from two figures in an offer letter. Other pages compare two job offers, list every CTC component with its payment schedule and tax treatment, estimate PF, gratuity and pension, compare the old and new tax regimes, and cover ITR forms, filing steps and due dates. Dark design, no login. Also known as an in-hand salary calculator, CTC breakup tool, offer comparison and ITR guide.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Calculate your monthly in-hand salary from your CTC. Compare offers, CTC components, PF, gratuity, tax regimes and ITR filing for FY 2026-27. No login required.">
 <meta property="og:title" content="Package Unpacked">
@@ -52,41 +52,51 @@ input[type=range]{--p:0%;-webkit-appearance:none;appearance:none;display:block;w
   <nav id="nav" aria-label="Pages"><a class="pill" href="#start" style="--c:var(--mark)" aria-current="page">Overview</a><a class="pill" href="#ctc" style="--c:var(--blue)">In-hand salary</a><a class="pill" href="#compare" style="--c:var(--blue)">Compare offers</a><a class="pill" href="#parts" style="--c:var(--blue)">CTC components</a><a class="pill" href="#later" style="--c:var(--ok)">PF and gratuity</a><a class="pill" href="#tax" style="--c:var(--coral)">Tax regimes</a><a class="pill" href="#itr" style="--c:var(--coral)">ITR filing</a></nav>
 </header>
 <style>
-#begin{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:14px;height:min(100svh - 62px,700px);min-height:470px;padding-block:18px 14px}#begin h1{font-size:clamp(23px,6.9vw,40px);line-height:1.3}#begin .lead{display:none}
-.steps3{display:grid;grid-template-columns:auto auto auto;gap:0 12px;align-content:start}.steps3 li{display:contents}.steps3 button{grid-row:1;display:flex;align-items:center;min-height:44px;padding:0 0 4px;border:0;background:linear-gradient(90deg,var(--mark) calc(var(--p)*100%),var(--line) 0) 0 100%/100% 3px no-repeat;color:var(--soft);font-size:15.5px;font-weight:700;letter-spacing:-.03em;text-align:left;white-space:nowrap;cursor:pointer}.steps3 .on button{color:var(--ink)}.steps3 p{grid-area:2/1/3/4;width:0;min-width:100%;margin-top:10px;font-size:15.5px;line-height:1.45;visibility:hidden}.steps3 .on p{visibility:visible}
+#begin{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:14px;height:min(100svh - 62px,720px);min-height:470px;padding-block:18px 14px}#begin h1{font-size:clamp(23px,6.9vw,40px);line-height:1.3}
+.scenes{display:grid;grid-template-columns:repeat(6,1fr);gap:0 6px;align-content:start}.scenes li{display:contents}.scenes button{grid-row:1;height:44px;margin:-16px 0 -8px;padding:0;border:0;background:linear-gradient(var(--mark) 0 0) 0 50%/calc(var(--p)*100%) 4px no-repeat,linear-gradient(var(--line) 0 0) 0 50%/100% 4px no-repeat;cursor:pointer}.scenes p:not(.sr){grid-area:2/1/3/-1;color:var(--text);font-size:clamp(15.5px,2.25svh,17.5px);line-height:1.5;letter-spacing:-.02em;opacity:0;pointer-events:none}.scenes .say p:not(.sr){opacity:1}
 #skip{min-height:50px}.stage{position:relative;min-height:0}#set{position:absolute;left:0;top:0;width:440px;height:452px;transform-origin:0 0;color:var(--ink);font-size:20px;line-height:1.3;letter-spacing:-.025em}#set *{min-width:auto}#set .a{position:absolute;opacity:0}#set b{font-weight:700}
-.paper{left:14px;top:38px;width:412px;padding:24px 22px 30px;border-radius:16px;background:#f4f3ee;color:#3d4250}.paper>b{display:block;color:#111318;font-size:26px;letter-spacing:-.04em}.paper>span{display:block;margin:2px 0 14px;font-size:17px}.paper>i{display:block;height:9px;margin:14px 12px 0;border-radius:9px;background:#d9d6cc}
-.pay{display:flex;align-items:center;justify-content:space-between;height:50px;padding:0 12px;letter-spacing:-.03em}.paper .pay{position:relative;border-top:1.5px solid #dedbd1}.pay b{color:#111318}.paper .pay>*{position:relative}.paper .pay em{position:absolute;inset:1px 0 2px;border-radius:10px;background:var(--mark);transform-origin:0 50%}.strip{left:36px;width:368px;height:46px;border-radius:10px;background:var(--mark);color:#3d4250}
-.sheet{left:0;width:440px;padding:19px 20px 21px;border:1.5px dashed var(--edge);border-radius:20px;background:var(--drop)}.sheet>b{display:block;margin-bottom:12px}.blank{display:flex;align-items:center;flex:1;height:62px;padding:0 18px;border:1.5px solid var(--edge);border-radius:13px;background:var(--card);font-size:30px;font-weight:800;letter-spacing:-.04em}.blank i{margin-right:8px;font-style:normal}
-.pick1{display:flex;align-items:center;gap:13px;height:50px;margin-bottom:9px;padding:0 15px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-weight:600}.pick1::before{content:"";width:22px;height:22px;border:2px solid #667086;border-radius:50%}.pick1.on{border-color:var(--edge);background:var(--quiet)}.pick1.on::before{border:7px solid var(--pri)}
-.side2{display:flex;gap:10px;margin:14px 0}.side2 .blank{height:54px;font-size:25px}.unit{display:flex;overflow:hidden;border:1.5px solid var(--edge);border-radius:12px;background:var(--card);color:var(--text);font-size:17.5px}.unit span{display:grid;place-items:center;width:84px}.unit .on{background:var(--mark);color:#111318;font-weight:700}.press{display:grid;place-items:center;height:54px;border-radius:12px;background:var(--pri);color:var(--onpri);font-weight:700;box-shadow:0 4px 0 var(--shadow)}
-#sOut{left:0;top:30px;width:440px;padding:19px 24px 21px;border-radius:18px;background:var(--pri);color:var(--onpri);box-shadow:0 5px 0 var(--shadow)}#sOut strong{display:block;font-size:72px;font-weight:800;line-height:1.14;letter-spacing:-.055em}#sList{left:0;top:204px;width:440px;padding:6px 24px;border:1.5px solid var(--line);border-radius:18px;background:var(--card);color:var(--text)}#sList li{display:flex;justify-content:space-between;padding:11px 0;border-top:1.5px solid var(--line)}#sList li:first-child{border:0}#sList li:last-child{border-color:var(--edge);color:var(--ink);font-weight:700}#sList b{color:var(--ink)}
-#sChip{left:0;top:0;padding:3px 13px;border-radius:10px;background:var(--mark);color:#111318;font-size:25px;font-weight:800;letter-spacing:-.04em;white-space:nowrap;box-shadow:0 3px 14px rgb(0 0 0/.5)}#sTap,#sRing{left:0;top:0;width:54px;height:54px;border:3px solid #fff;border-radius:50%}#sTap{background:rgb(255 255 255/.28)}
-@media(min-width:900px),(min-width:560px) and (max-height:520px){#begin{grid-template:". stage" minmax(0,1fr) "h stage" auto "steps stage" auto "skip stage" auto ". stage" minmax(0,1fr)/minmax(0,1fr) minmax(0,1.12fr);gap:0 clamp(28px,7vw,96px);height:min(100svh - 62px,740px);min-height:290px;padding-block:clamp(12px,2.6vw,36px)}.bHead{grid-area:h}#begin h1{font-size:clamp(25px,4.6vw,56px);line-height:1.26}#begin .lead{display:block}.steps3{grid-area:steps;grid-template-columns:1fr;gap:16px;margin:clamp(10px,3.2svh,28px) 0}.steps3 li{display:block;padding-left:20px;background:linear-gradient(180deg,var(--mark) calc(var(--p)*100%),var(--line) 0) 0 0/3px 100% no-repeat}.steps3 button{min-height:28px;padding:0;background:none;font-size:19px}.steps3 p{width:auto;min-width:0;margin-top:2px;max-width:46ch;visibility:visible;color:var(--soft)}.steps3 .on p{color:var(--text)}#skip{grid-area:skip;justify-self:start;padding:0 26px}.stage{grid-area:stage}}
-@media(max-height:520px) and (min-width:560px){#begin{padding-block:8px}#begin h1{font-size:26px}#begin .lead,#begin .steps3 p{display:none}.steps3{gap:4px}.steps3 button{min-height:32px;font-size:16px}#skip{min-height:46px}}
+.paper{left:14px;width:412px;padding:22px 22px 26px;border-radius:16px;background:#f4f3ee;color:#3d4250}.paper>b{display:block;color:#111318;font-size:26px;letter-spacing:-.04em}.paper>span{display:block;margin:2px 0 12px;font-size:17px}.paper>i{display:block;height:9px;margin:15px 12px 0;border-radius:9px;background:#d9d6cc}
+.pay{position:relative;display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 12px;border-top:1.5px solid #dedbd1;letter-spacing:-.03em}.pay>*{position:relative}.pay b{color:#111318}.pay em{position:absolute;inset:1px 0 2px;border-radius:10px;background:var(--mark);transform-origin:0 50%}
+#sDivide{left:0;top:276px;width:440px;text-align:center}#sDivide span{display:block;color:var(--text);font-size:25px}#sDivide b{display:block;font-size:50px;font-weight:800;line-height:1.3;letter-spacing:-.05em}#sDivide b small{color:var(--text);font-size:25px;letter-spacing:-.03em}
+#sBox{left:0;top:0;width:300px;height:244px;transform-origin:0 0}#sBox svg{position:absolute;left:0;top:71px;width:300px;height:173px;overflow:visible;stroke-linejoin:round;stroke-width:.9}#sBox text{font-size:5px;font-weight:800;letter-spacing:-.02em;stroke:none;fill:#111318}
+#sIn{position:absolute;left:43px;top:8px;width:214px;height:150px;padding-top:15px;border-radius:14px;background:#f4f3ee;color:#111318;font-size:48px;font-weight:800!important;line-height:1.2;letter-spacing:-.05em;text-align:center}
+#sMonthly{left:95px;top:418px;width:250px;padding:3px 0;border:1.5px solid var(--line);border-radius:99px;background:var(--quiet);color:var(--text);font-size:17px;text-align:center}
+.slice{left:0;width:440px;height:74px;padding:9px 18px 0 56px;border:1.5px solid var(--line);border-radius:15px;background:var(--card);color:var(--text);font-size:17.5px;white-space:nowrap}.slice b{display:flex;justify-content:space-between;font-size:23px;line-height:1.28}.bit{left:20px;width:22px;height:22px;border-radius:6px}
+#sSlip{top:52px;padding-bottom:20px}#sSlip .pay:last-child{border-color:#8b8f99;color:#111318;font-size:23px;font-weight:700}#sChip{left:0;top:0;padding:3px 13px;border-radius:10px;background:var(--mark);color:#111318;font-size:25px;font-weight:800;letter-spacing:-.04em;white-space:nowrap;box-shadow:0 3px 14px rgb(0 0 0/.5)}
+#sOut{left:0;top:4px;width:440px;padding:17px 24px 18px;border-radius:18px;background:var(--pri);color:var(--onpri);box-shadow:0 5px 0 var(--shadow)}#sOut strong{display:block;font-size:70px;font-weight:800;line-height:1.14;letter-spacing:-.055em}
+#sRest{left:0;top:168px;width:440px}#sRest>b{display:block;margin-bottom:10px;font-size:23px}#sRest ul{display:grid;grid-template-columns:1fr 1fr;gap:10px}#sRest li{height:92px;padding:12px 16px;border:1.5px solid var(--line);border-radius:15px;background:var(--card);color:var(--text)}#sRest li span{display:flex;align-items:center;gap:10px;white-space:nowrap}#sRest li i{width:15px;height:15px;border-radius:5px}#sRest li b{display:block;font-size:27px;letter-spacing:-.045em}
+.sheet{left:0;width:440px;padding:20px 20px 24px;border:1.5px dashed var(--edge);border-radius:20px;background:var(--drop)}.sheet>b{display:block;margin-bottom:9px}.blank{display:flex;align-items:center;flex:1;height:58px;padding:0 18px;border:1.5px solid var(--edge);border-radius:13px;background:var(--card);font-size:28px;font-weight:800;letter-spacing:-.04em}.blank i{margin-right:8px;font-style:normal}
+.picks{display:flex;gap:10px;margin-bottom:10px}.picks div{display:flex;align-items:center;flex:1;gap:11px;height:50px;padding:0 13px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-weight:600;white-space:nowrap}.picks div::before{content:"";width:21px;height:21px;border:2px solid #667086;border-radius:50%}.picks .on{border-color:var(--edge);background:var(--quiet)}.picks .on::before{border:7px solid var(--pri)}
+.side2{display:flex;gap:10px;margin-bottom:16px}.side2 .blank{height:54px;font-size:26px}.unit{display:flex;overflow:hidden;border:1.5px solid var(--edge);border-radius:12px;background:var(--card);color:var(--text);font-size:17.5px}.unit span{display:grid;place-items:center;width:84px}.unit .on{background:var(--mark);color:#111318;font-weight:700}.press{display:grid;place-items:center;height:56px;border-radius:12px;background:var(--pri);color:var(--onpri);font-weight:700;box-shadow:0 4px 0 var(--shadow)}
+#sTap,#sRing{left:0;top:0;width:54px;height:54px;border:3px solid #fff;border-radius:50%}#sTap{background:rgb(255 255 255/.28)}
+@media(min-width:900px),(min-width:560px) and (max-height:520px){#begin{grid-template:". stage" minmax(0,1fr) "h stage" auto "words stage" auto "skip stage" auto ". stage" minmax(0,1fr)/minmax(0,1fr) minmax(0,1.12fr);gap:0 clamp(28px,7vw,96px);height:min(100svh - 62px,740px);min-height:290px;padding-block:clamp(12px,2.6vw,36px)}#begin h1{grid-area:h;font-size:clamp(25px,4.6vw,56px);line-height:1.26}.scenes{grid-area:words;margin:clamp(16px,4svh,34px) 0 clamp(14px,3.4svh,30px)}.scenes button{margin:-16px 0 0}.scenes p:not(.sr){max-width:34em;font-size:clamp(15.5px,1.7vw,22px)}#skip{grid-area:skip;justify-self:start;padding:0 26px}.stage{grid-area:stage}}
+@media(max-height:520px) and (min-width:560px){#begin{padding-block:8px}#begin h1{font-size:26px}.scenes{margin:10px 0}#skip{min-height:46px}}
 </style>
 <main data-page="start">
 <section class="pad" id="begin">
-  <div class="bHead"><h1>From CTC to <span class="mark">in-hand salary</span></h1><p class="lead">Two figures from your offer letter are enough to calculate your monthly take-home pay.</p></div>
-  <ol class="steps3" id="bSteps">
-    <li style="--p:0"><button type="button">Annual CTC</button><p>Cost to company: the total annual cost of employing you. It is not the amount you receive.</p></li>
-    <li style="--p:0"><button type="button">Fixed pay</button><p>The part of CTC paid every month, before deductions. Also called base pay or gross salary.</p></li>
-    <li style="--p:0"><button type="button">In-hand salary</button><p>Fixed pay less PF and tax. This amount is credited to your bank account every month.</p></li>
+  <h1>From CTC to <span class="mark">in-hand salary</span></h1>
+  <ol class="scenes" id="bSteps">
+    <li style="--p:0"><button type="button" aria-label="Part 1 of 6: the offer"></button><p><b>Annual CTC: <span data-eg="ctc"></span>.</b> Divided by 12, that is <b><span data-eg="whole"></span> a month</b>. The in-hand salary is lower. Here is why.</p></li>
+    <li style="--p:0"><button type="button" aria-label="Part 2 of 6: what CTC means"></button><p><b>CTC (cost to company)</b> is the total your employer spends on you. Some parts are not paid monthly.</p></li>
+    <li style="--p:0"><button type="button" aria-label="Part 3 of 6: parts that are not paid monthly"></button><p class="sr" id="sParts"></p></li>
+    <li style="--p:0"><button type="button" aria-label="Part 4 of 6: deductions"></button><p><b>Employee PF, <span data-eg="own"></span>,</b> is deducted and credited to your PF account. <b>Income tax is <span data-eg="tax"></span></b> at this level of pay under the new regime.</p></li>
+    <li style="--p:0"><button type="button" aria-label="Part 5 of 6: in-hand salary"></button><p><b>In-hand salary: <span data-eg="hand"></span> a month.</b> The other <span data-eg="other"></span> is your variable pay, PF, pension and gratuity.</p></li>
+    <li style="--p:0"><button type="button" aria-label="Part 6 of 6: your own figure"></button><p><b>To calculate yours,</b> enter your annual CTC and your fixed pay or basic pay.</p></li>
   </ol>
   <div class="stage" id="stage" aria-hidden="true"><div id="set">
-    <div class="a paper" id="sLetter"><b>Offer letter</b><span>Compensation details</span><p class="pay" id="sRow1"><em id="sMark1"></em><span>Annual CTC</span><b data-eg="ctc"></b></p><p class="pay" id="sRow2"><em id="sMark2"></em><span>Fixed pay</span><b data-eg="fixed"></b></p><p class="pay"><span>Basic pay</span><b data-eg="basic"></b></p><p class="pay"><span>Variable pay</span><b data-eg="bonus"></b></p><i></i><i style="width:55%"></i></div>
-    <p class="a pay strip" id="sStrip1" style="top:104px"><span>Annual CTC</span><b data-eg="ctc"></b></p>
-    <p class="a pay strip" id="sStrip2" style="top:12px"><span>Fixed pay</span><b data-eg="fixed"></b></p>
-    <div class="a sheet" id="sForm1" style="top:176px"><b>Annual CTC</b><div class="blank"><i>₹</i><span id="sVal1"></span></div></div>
-    <div class="a sheet" id="sForm2" style="top:78px"><b>Pay stated in your offer letter</b><div class="pick1" id="sFixed">Fixed pay</div><div class="pick1">Basic pay only</div><div class="side2"><div class="blank"><span id="sVal2"></span></div><div class="unit"><span id="sYear">Yearly</span><span id="sMonth">Monthly</span></div></div><div class="press" id="sGo">Calculate</div></div>
+    <div class="a paper" id="sLetter" style="top:6px"><b>Offer letter</b><span>Compensation details</span><p class="pay"><em id="sMark"></em><span>Annual CTC</span><b data-eg="ctc"></b></p><i></i><i style="width:80%"></i><i style="width:52%"></i></div>
+    <div class="a" id="sDivide"><span><span data-eg="ctc" style="display:inline"></span> ÷ 12</span> <b><span data-eg="whole" style="display:inline;color:inherit;font-size:inherit"></span> <small>a month</small></b></div>
+    <div class="a" id="sBox"><svg viewBox="0 13 32 18.5"><path d="M4.6 17.2 16 14.2l11.4 3L16 21z" fill="#6b5200" stroke="#6b5200"/></svg><b id="sIn"></b><svg viewBox="0 13 32 18.5"><path d="M4.7 18.5 16 22v8.9L5.9 27.7a1.7 1.7 0 0 1-1.2-1.6z" fill="#facc15" stroke="#facc15"/><path d="M27.3 18.5 16 22v8.9l10.1-3.2a1.7 1.7 0 0 0 1.2-1.6z" fill="#d19e00" stroke="#d19e00"/><path id="sFlapR" fill="#facc15" stroke="#facc15"/><path id="sFlapL" fill="#ffe27a" stroke="#ffe27a"/></svg></div>
+    <div class="a paper" id="sSlip"><b>Payslip</b><p class="pay" style="margin-top:12px"><span>Fixed pay</span><b id="sFixedPay"></b></p><p class="pay"><em id="sMarkPf"></em><span>Employee PF</span><b id="sPf"></b></p><p class="pay"><em id="sMarkTax"></em><span>Income tax</span><b id="sTax"></b></p><p class="pay"><span>In-hand salary</span><b id="sNet"></b></p></div>
     <div class="a" id="sOut">Monthly in-hand salary<strong id="sSum"></strong></div>
-    <ul class="a" id="sList"><li>Fixed pay<b id="sPay"></b></li><li>Employee PF<b id="sPf"></b></li><li>Income tax<b id="sTax"></b></li><li>In-hand salary<b id="sNet"></b></li></ul>
+    <div class="a" id="sRest"><b>The other <span data-eg="other"></span></b><ul id="sRestList"></ul></div>
+    <div class="a sheet" id="sForm" style="top:28px"><b>Annual CTC</b><div class="blank" style="margin-bottom:16px"><i>₹</i><span id="sVal1"></span></div><b>Pay stated in your offer letter</b><div class="picks"><div id="sFixed">Fixed pay</div><div>Basic pay only</div></div><div class="side2"><div class="blank"><span id="sVal2"></span></div><div class="unit"><span id="sYear">Yearly</span><span id="sMonth">Monthly</span></div></div><div class="press" id="sGo">Calculate</div></div>
+    <span class="a" id="sMonthly">All amounts are per month</span>
     <b class="a" id="sChip"></b><i class="a" id="sRing"></i><i class="a" id="sTap"></i>
   </div></div>
   <a class="btn" id="skip" href="#ctc">Skip intro</a>
 </section>
 </main>
-
 <style>
 .hero{display:grid;gap:18px}.hero>*{display:contents}.intro{order:1}.ask{order:2}#answer{order:4}#rest{order:5}.restFirst #rest{order:3}#more{order:6}#picture{order:7}#nest{order:8}
 @media(min-width:900px){.hero{grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);column-gap:36px;align-items:start}.hero>*{display:grid;gap:18px}}
@@ -992,59 +1002,92 @@ $('sources').innerHTML = [
     ['Kramavriddhi: first-job scheme', 'https://kramavriddhi.com/schemes/pm-viksit-bharat-rozgar-yojana/'],
   ]],
 ].map(([topic, rows]) => `<li><b>${topic}</b><ul>${rows.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul></li>`).join('');
-/* The intro on the first page: three steps with a sample offer. When it ends, the calculator opens.
+/* The intro on the first page. It follows one month of a sample CTC: what goes into it, what is not paid monthly, what is deducted, and what is left. When it ends, the calculator opens.
    draw(t) puts every piece where it belongs at t seconds, so any moment can be shown on its own. */
 const EXAMPLE = exampleOffer({ ctc: 600000, bonus: 30000 });   // also the sample figures on the In-hand salary page
-const SPEED = 1.5;                  // how much faster than the times below it plays. At 1.5 the intro takes 20 seconds
-const STEPS = [0, 9.4, 22.2, 30];   // when each step starts, and the end
-const REST = [3.6, 13, 29];         // a still picture of each step, for people who turn movement off
+const SCENES = [0, 4, 7, 14, 19, 23, 27];           // when each scene starts, and the end
+const LINES = [0, 1, 1, 3, 4, 5];                   // whose words are shown. Scene 3 keeps the line from scene 2, because its own words are on the three cards
+const REST = [3.4, 6.5, 13.4, 18.5, 22.4, 26.4];    // a still picture of each scene, for people who turn movement off
+const NOT_MONTHLY = [                                     // leave the box in scene 3, in this order
+  { color: '--m-once', name: 'Variable pay', year: EXAMPLE.bonus, when: 'paid once a year, based on performance' },
+  { color: '--m-pf', name: 'Employer PF', year: EXAMPLE.pfCompany, when: 'credited to your PF and pension accounts' },
+  { color: '--m-grat', name: 'Gratuity', year: EXAMPLE.gratuity, when: 'usually payable after 5 years of service' },
+];
+const OUT = [7.3, 9.4, 11.5];                       // when each of them leaves
 const still = matchMedia('(prefers-reduced-motion:reduce)'), steps = [...$('bSteps').children], stage = $('stage');
+const left = [EXAMPLE.ctc / 12];                    // what is in the box: at first, and after each part has left
+for (const p of NOT_MONTHLY) left.push(left.at(-1) - Math.round(p.year / 12));
 {
-  const { ctc, fixed, basic, bonus, pfOwn, tax, inHandMonth } = EXAMPLE, text = { ctc: `${inr(ctc)} a year`, fixed: `${month(fixed)} a month`, basic: `${month(basic)} a month`, bonus: `${inr(bonus)} a year` };
+  const { ctc, fixed, pfOwn, tax, inHandMonth } = EXAMPLE, hand = Math.round(inHandMonth);
+  const text = { ctc: inr(ctc), whole: month(ctc), own: month(pfOwn), tax: month(tax), hand: inr(hand), other: inr(left[0] - hand) };
   for (const e of document.querySelectorAll('[data-eg]')) e.textContent = text[e.dataset.eg];
-  put('sPay', month(fixed)); put('sPf', `\u2212 ${month(pfOwn)}`); put('sTax', month(tax)); put('sNet', inr(inHandMonth));
+  put('sParts', NOT_MONTHLY.map(p => `${p.name}, ${month(p.year)}: ${p.when}.`).join(' '));
+  $('sOut').insertAdjacentHTML('beforebegin', NOT_MONTHLY.map((p, i) => `<div class="a slice" id="sCard${i}" style="top:${i * 82}px"><b><span>${p.name}</span> <span>${month(p.year)}</span></b> ${p.when[0].toUpperCase() + p.when.slice(1)}</div><i class="a bit" id="sBit${i}" style="top:${i * 82 + 13}px;background:var(${p.color})"></i>`).join(''));
+  $('sRestList').innerHTML = [...NOT_MONTHLY, { color: '--m-pf', name: 'Employee PF', year: pfOwn }].map((p, i) => `<li id="sAside${i}"><span><i style="background:var(${p.color})"></i>${p.name}</span> <b>${month(p.year)}</b></li>`).join(' ');
+  put('sFixedPay', month(fixed)); put('sPf', `\u2212 ${month(pfOwn)}`); put('sTax', month(tax)); put('sNet', inr(hand));
 }
 const part = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
 const soft = x => x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2, land = x => 1 - (1 - x) ** 3, mix = (a, b, k) => a + (b - a) * k;
 const place = (id, o, x = 0, y = 0, s = 1) => { const e = $(id).style; e.opacity = o; e.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(3)})`; };
 /* Comes in from below at a and leaves upwards at b. */
-const visit = (id, t, a, b) => { const i = land(part(t, a, a + .6)), o = part(t, b, b + .3); place(id, i * (1 - o), 0, (1 - i) * 34 - o * 14); };
+const visit = (id, t, a, b) => { const i = land(part(t, a, a + .5)), o = part(t, b, b + .25); place(id, i * (1 - o), 0, (1 - i) * 30 - o * 14); };
+const write = (id, text) => { if ($(id).textContent !== text) put(id, text); };   // the same words again would make the phone lay out the page again
+const wipe = (id, t, a) => { $(id).style.transform = `scaleX(${land(part(t, a, a + .45))})`; };
 /* The middle of a piece when nothing has moved it. */
 const spot = id => { let e = $(id), x = e.offsetWidth / 2, y = e.offsetHeight / 2; for (; e.id !== 'set'; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return { x, y }; };
-/* The chosen line leaves the letter and waits above the form. */
-const lift = (strip, row, t, a, b) => { const k = soft(part(t, a, a + .7)); place(strip, t < a ? 0 : 1 - part(t, b, b + .3), 0, t < a ? 0 : mix(spot(row).y - spot(strip).y, 0, k)); };
-/* Its amount flies into the box. */
-const fly = (t, a, strip, box, amount) => {
-  if (t < a || t >= a + .9) return false;
-  put('sChip', amount);
-  const k = soft(part(t, a, a + .9)), w = $('sChip').offsetWidth / 2, h = $('sChip').offsetHeight / 2, from = spot(strip), to = spot(box);
-  place('sChip', 1, mix(from.x + 90, to.x - $(box).offsetWidth / 2 + 20 + w, k) - w, mix(from.y, to.y, k) - h - 30 * Math.sin(Math.PI * k));
-  return true;
+/* The flaps of the box, shut at 0 and open at 1. Each one turns on the front edge of the box, by way of straight up. */
+const flaps = k => {
+  const at = ([x, y], [u, v]) => `${mix(x, u, k).toFixed(2)} ${(mix(y, v, k) - 6.4 * Math.sin(Math.PI * k)).toFixed(2)}`;
+  $('sFlapL').setAttribute('d', `M4.4 17.3 16 21 ${at([21.7, 19.1], [12.8, 24.9])} ${at([10.3, 15.7], [1.1, 21.1])}z`);
+  $('sFlapR').setAttribute('d', `M27.6 17.3 16 21 ${at([10.3, 19.1], [19.2, 24.9])} ${at([21.7, 15.7], [30.9, 21.1])}z`);
 };
-const TAPS = [[15.4, 'sFixed', 100], [16.9, 'sMonth', 0], [20.3, 'sGo', 100]];   // when, what, and how far right of its middle
 const draw = t => {
-  const now = t < STEPS[1] ? 0 : t < STEPS[2] ? 1 : 2;
-  steps.forEach((e, i) => { e.classList.toggle('on', i === now); e.style.setProperty('--p', i < now ? 1 : i > now ? 0 : part(t, STEPS[i], STEPS[i + 1]).toFixed(3)); });
-  // 1. find the CTC in the letter and enter it. 2. the same with the fixed pay.
-  visit('sLetter', t, now ? 9.5 : .1, now ? 13.6 : 4.2);
-  $('sMark1').style.transform = `scaleX(${now ? 0 : land(part(t, 1.5, 2.1))})`; $('sMark2').style.transform = `scaleX(${land(part(t, 10.9, 11.5))})`;
-  lift('sStrip1', 'sRow1', t, 4.2, 9.1); lift('sStrip2', 'sRow2', t, 13.6, 21.9);
-  visit('sForm1', t, 4.4, 9.1); visit('sForm2', t, 13.8, 21.9);
-  const ctc = inr(EXAMPLE.ctc).slice(1), pay = month(EXAMPLE.fixed).slice(1);
-  if (!fly(t, 5.7, 'sStrip1', 'sVal1', ctc) && !fly(t, 17.7, 'sStrip2', 'sVal2', pay)) place('sChip', 0);
-  put('sVal1', t >= 6.6 ? ctc : ''); put('sVal2', t >= 18.6 ? pay : '');
-  $('sFixed').classList.toggle('on', t >= 15.45); $('sMonth').classList.toggle('on', t >= 16.95); $('sYear').classList.toggle('on', t < 16.95);
-  $('sGo').style.transform = `translateY(${(3 * Math.sin(Math.PI * part(t, 20.25, 20.6))).toFixed(2)}px)`;
-  // the finger that taps
-  const next = TAPS.findIndex(([a]) => t < a + .5);
-  if (t > 14.6 && t < 21 && next >= 0) {
-    const where = ([, id, right]) => ({ x: spot(id).x + right - 27, y: spot(id).y - 27 }), a = TAPS[next][0], to = where(TAPS[next]), from = next ? where(TAPS[next - 1]) : { x: 330, y: 390 }, k = soft(part(t, a - .8, a - .12)), x = mix(from.x, to.x, k), y = mix(from.y, to.y, k);
-    place('sTap', part(t, 14.6, 14.9), x, y, 1 - .25 * Math.sin(Math.PI * part(t, a - .12, a + .18)));
-    place('sRing', t < a ? 0 : .8 * (1 - part(t, a, a + .5)), x, y, 1 + part(t, a, a + .5));
-  } else { place('sTap', 0); place('sRing', 0); }
-  // 3. the result
-  visit('sOut', t, 22.3, 99); visit('sList', t, 24.1, 99);
-  put('sSum', inr(EXAMPLE.inHandMonth * land(part(t, 22.6, 23.8))));
+  const now = SCENES.filter(s => t >= s).length - 1;
+  steps.forEach((e, i) => { e.classList.toggle('on', i === now); e.classList.toggle('say', i === LINES[now]); e.style.setProperty('--p', part(t, SCENES[i], SCENES[i + 1]).toFixed(3)); });
+
+  // 1. The CTC is found in the offer letter and divided by 12.
+  visit('sLetter', t, -.3, 3.75); wipe('sMark', t, .5); visit('sDivide', t, 1.2, 3.75);
+
+  // 2. The box opens with a month of it inside. 3. Each part leaves the box for its own card, and the amount goes down.
+  const small = soft(part(t, 7, 7.5)), size = mix(1, .68, small), up = land(part(t, 4, 4.5)), gone = part(t, 13.75, 14);
+  place('sBox', up * (1 - gone), mix(70, 118, small), mix(104, 246, small) + (1 - up) * 90 + gone * 30, size);
+  flaps(soft(part(t, 4.5, 5.1)));
+  $('sIn').style.transform = `translateY(${mix(92, 0, land(part(t, 4.75, 5.3))).toFixed(1)}px)`; $('sIn').style.opacity = part(t, 4.75, 4.85);
+  let inside = left[0];
+  OUT.forEach((a, i) => {
+    const k = part(t, a, a + .65), e = land(k), home = { x: 31, y: i * 82 + 24 };
+    place(`sBit${i}`, part(t, a, a + .1) * (1 - gone), (220 - home.x) * (1 - soft(k)), (330 - home.y) * (1 - e) - gone * 14, 1 + .7 * Math.sin(Math.PI * k));
+    const c = land(part(t, a + .45, a + .8));
+    place(`sCard${i}`, c * (1 - gone), 0, (1 - c) * 20 - gone * 14);
+    inside = mix(inside, left[i + 1], land(part(t, a + .05, a + .6)));
+  });
+  write('sIn', inr(inside));
+  place('sMonthly', part(t, 5.2, 5.5) * (1 - part(t, 22.75, 23)));
+
+  // 4. What is left goes onto the payslip, and the deductions follow.
+  visit('sSlip', t, 13.85, 18.75);
+  const fly = part(t, 13.95, 14.65), from = { x: 220, y: 290 }, to = spot('sFixedPay');
+  write('sChip', inr(left[3]));
+  const w = $('sChip').offsetWidth / 2, h = $('sChip').offsetHeight / 2;
+  place('sChip', fly > 0 && fly < 1 ? 1 : 0, mix(from.x, to.x, soft(fly)) - w, mix(from.y, to.y, soft(fly)) - h - 24 * Math.sin(Math.PI * fly), mix(1.1, .8, fly));
+  const line = (id, a) => { const p = $(id).closest('p').style, k = land(part(t, a, a + .4)); p.opacity = k; p.transform = `translateX(${((1 - k) * 22).toFixed(1)}px)`; };
+  $('sFixedPay').style.opacity = part(t, 14.6, 14.66); line('sPf', 15); line('sTax', 16.3); line('sNet', 17.5);
+  wipe('sMarkPf', t, 15.2); $('sMarkPf').style.opacity = 1 - part(t, 16.2, 16.45); wipe('sMarkTax', t, 16.5); $('sMarkTax').style.opacity = 1 - part(t, 17.4, 17.65);
+
+  // 5. What reaches the bank, and the parts that do not.
+  visit('sOut', t, 18.95, 22.75); visit('sRest', t, 19.55, 22.75);
+  write('sSum', inr(Math.round(EXAMPLE.inHandMonth) * land(part(t, 18.95, 19.75))));
+  for (let i = 0; i < 4; i++) { const k = land(part(t, 19.7 + i * .15, 20.1 + i * .15)), e = $(`sAside${i}`).style; e.opacity = k; e.transform = `translateY(${((1 - k) * 18).toFixed(1)}px)`; }
+
+  // 6. The same figures go into the form.
+  visit('sForm', t, 22.95, 99);
+  const typed = (id, words, a) => write(id, words.slice(0, Math.round(words.length * part(t, a, a + .4))));
+  typed('sVal1', inr(EXAMPLE.ctc).slice(1), 23.5); typed('sVal2', month(EXAMPLE.fixed).slice(1), 24.5);
+  $('sFixed').classList.toggle('on', t >= 24.15); $('sMonth').classList.toggle('on', t >= 24.35); $('sYear').classList.toggle('on', t < 24.35);
+  const tap = 25.75, go = spot('sGo'), k = soft(part(t, tap - .8, tap - .1)), x = mix(350, go.x + 90, k) - 27, y = mix(470, go.y, k) - 27;
+  place('sTap', part(t, tap - .8, tap - .6) * (1 - part(t, tap + .5, tap + .75)), x, y, 1 - .25 * Math.sin(Math.PI * part(t, tap - .1, tap + .2)));
+  place('sRing', t < tap ? 0 : .8 * (1 - part(t, tap, tap + .5)), x, y, 1 + part(t, tap, tap + .5));
+  $('sGo').style.transform = `translateY(${(3 * Math.sin(Math.PI * part(t, tap - .05, tap + .3))).toFixed(2)}px)`;
 };
 
 /* The pieces are laid out on 440 by 452 and scaled to the room there is. */
@@ -1055,13 +1098,13 @@ const fit = () => {
 new ResizeObserver(fit).observe(stage);
 let frame = 0;
 const stopIntro = () => cancelAnimationFrame(frame);
-const playIntro = step => {
+const playIntro = scene => {
   stopIntro(); fit();
-  if (still.matches) return draw(REST[step]);
-  let t = STEPS[step], last = performance.now();
+  if (still.matches) return draw(REST[scene]);
+  let t = SCENES[scene], last = performance.now();
   const tick = now => {
-    t += SPEED * Math.min(.1, Math.max(0, now - last) / 1000); last = now;   // in a hidden tab it waits
-    if (t >= STEPS[3]) { location.hash = 'ctc'; return; }
+    t += Math.min(.1, Math.max(0, now - last) / 1000); last = now;   // in a hidden tab it waits
+    if (t >= SCENES[6]) { location.hash = 'ctc'; return; }
     draw(t); frame = requestAnimationFrame(tick);
   };
   draw(t); frame = requestAnimationFrame(tick);

@@ -10,7 +10,7 @@ There's no login. What people type stays in their browser and isn't saved. The V
 
 | Page | What it covers |
 | --- | --- |
-| Overview | An animated introduction in three steps: annual CTC, fixed pay, in-hand salary. It plays by itself, can be skipped, and opens the calculator when it ends. |
+| Overview | An animated introduction in six scenes. It follows ₹50,000, a month of a ₹6,00,000 CTC, to the ₹40,819 that reaches the bank: the offer, what CTC means, the parts not paid monthly, deductions, in-hand salary, and how to use the calculator. It plays by itself, can be skipped, and opens the calculator when it ends. |
 | In-hand salary | Monthly in-hand salary from the CTC and the fixed or basic pay. CTC alone isn't enough to work it out. **Watch demo** plays the introduction again. |
 | Compare offers | In-hand salary and first-year value of two offers, and questions for HR. |
 | CTC components | 35 components, when each is paid and how it is taxed. Also terms, deductions and the 50% wage rule. |
@@ -47,7 +47,7 @@ Don't edit `index.html` by hand, because the next build replaces it.
 | File | What's in it |
 | --- | --- |
 | `src/head.html` | Colours, shared styles, logo and menu |
-| `src/start.html`, `src/intro.js` | The introduction on the first page: what it shows, and when each piece moves |
+| `src/start.html`, `src/intro.js` | The introduction on the first page: its words, and when each piece moves. `SCENES` at the top of `intro.js` has the time of each scene |
 | `src/ctc.html`, `compare.html`, `parts.html`, `later.html`, `tax.html`, `itr.html` | One file for each of the other pages |
 | `src/foot.html` | The disclaimer at the bottom of every page |
 | `src/calc.js` | Every sum: tax, PF, ESI, gratuity, pension and offers |

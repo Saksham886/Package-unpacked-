@@ -99,59 +99,107 @@ with sync_playwright() as p:
         w, pf, _e = law(f / 12, f / 24)
         f = 600000 - 30000 - pf * 12 - w * 15 / 26
     bank = round(hand(f, f / 2))
-    seen = lambda: pg.evaluate("""()=>{const on=id=>{const e=document.getElementById(id);return e&&+getComputedStyle(e).opacity>.9?e.innerText.replace(/\\s+/g,' '):''},li=[...document.querySelectorAll('#bSteps li')];
+    # The words and times agreed with the site's owner. Scene 3 has its words on the three cards, and keeps the line above from scene 2.
+    SCRIPT = [
+        (0, 1, 'Annual CTC: ₹6,00,000. Divided by 12, that is ₹50,000 a month. The in-hand salary is lower. Here is why.'),
+        (4, 2, 'CTC (cost to company) is the total your employer spends on you. Some parts are not paid monthly.'),
+        (7, 2, 'Variable pay, ₹2,500: paid once a year, based on performance. Employer PF, ₹2,783: credited to your PF and pension accounts. Gratuity, ₹1,115: usually payable after 5 years of service.'),
+        (14, 4, 'Employee PF, ₹2,783, is deducted and credited to your PF account. Income tax is ₹0 at this level of pay under the new regime.'),
+        (19, 5, 'In-hand salary: ₹40,819 a month. The other ₹9,181 is your variable pay, PF, pension and gratuity.'),
+        (23, 6, 'To calculate yours, enter your annual CTC and your fixed pay or basic pay.'),
+    ]
+    END = 27
+    CARDS = ['Variable pay ₹2,500 Paid once a year, based on performance', 'Employer PF ₹2,783 Credited to your PF and pension accounts', 'Gratuity ₹1,115 Usually payable after 5 years of service']
+    seen = lambda: pg.evaluate("""()=>{const flat=e=>e.innerText.replace(/\\s+/g,' ').trim(),clear=e=>{for(;e&&e.id!=='begin';e=e.parentElement)if(+getComputedStyle(e).opacity<.9)return false;return true},on=id=>{const e=document.getElementById(id);return e&&clear(e)?flat(e):''},li=[...document.querySelectorAll('#bSteps li')];
       return{page:[...document.querySelectorAll('main')].filter(m=>!m.hidden).map(m=>m.dataset.page).join(),step:li.findIndex(e=>e.classList.contains('on'))+1,done:li.map(e=>+e.style.getPropertyValue('--p')),
-        letter:on('sLetter'),ctc:on('sForm1'),pay:on('sForm2'),out:on('sOut'),sum:on('sList'),focus:document.activeElement.id||document.activeElement.tagName}}""")
+        line:li.findIndex(e=>{const p=e.querySelector('p:not(.sr)');return p&&clear(p)})+1,cards:[...document.querySelectorAll('.slice')].filter(clear).map(flat),
+        letter:on('sLetter'),sum:on('sDivide'),box:on('sBox'),note:on('sIn'),month:on('sMonthly'),slip:on('sSlip'),out:on('sOut'),rest:on('sRest'),form:on('sForm'),focus:document.activeElement.id||document.activeElement.tagName}}""")
     low = lambda i: box(i)['y'] + box(i)['height']
+    clock = [0]
+
+    def start(w=360, h=740):  # opens the intro with the time at exactly 0
+        pg = new(w, h, '#ctc', clock=True)
+        pg.evaluate("location.hash='start'")
+        pg.wait_for_timeout(100)
+        clock[0] = 0
+        return pg
+
+    def at(s):
+        pg.clock.run_for(round(s * 1000) - clock[0])
+        clock[0] = round(s * 1000)
+        pg.wait_for_timeout(30)
+        return seen()
+
     pg = new(360, 740, '', clock=True)
-    ready = pg.locator('#bSteps li').count() == 3
     page = pg.locator('main[data-page=start]')
-    ok('it is part of the page: no video player, nothing to type', ready and pg.locator('video').count() == 0 and page.locator('input, select').count() == 0)
+    first = seen()
+    ok('the site opens on the intro, which starts by itself', first['page'] == 'start' and first['step'] == 1 and first['done'][0] > 0, first)
+    ready = pg.locator('#bSteps li').count() == 6 and pg.locator('#sSlip').count() == 1
+    ok('it is part of the page, in six scenes: no video player, nothing to type', ready and pg.locator('video').count() == 0 and page.locator('input, select').count() == 0)
     if ready:
-        pg.clock.run_for(1400)
-        s = seen()
-        ok('step 1 starts by itself: the offer letter', s['page'] == 'start' and s['step'] == 1 and 0 < s['done'][0] < 1 and '₹6,00,000' in s['letter'], s)
-        pg.clock.run_for(3600)
-        s = seen()
-        ok('the CTC is entered', s['step'] == 1 and 'Annual CTC' in s['ctc'] and '6,00,000' in s['ctc'] and not s['letter'], s)
-        pg.clock.run_for(8000)
-        s = seen()
-        ok('step 2: the monthly fixed pay is entered', s['step'] == 2 and s['done'][0] == 1 and f'{round(f / 12):,}' in s['pay'], s)
-        pg.clock.run_for(5300)
-        s = seen()
-        ok('step 3: the in-hand salary, as on the salary page', s['step'] == 3 and f'₹{bank:,}' in s['out'] and bank == 40819 and 'Employee PF' in s['sum'] and f'₹{round(f / 12) - bank:,}' in s['sum'], s)
-        pg.clock.run_for(2400)
-        s = seen()
-        ok('after about 20 seconds the calculator opens by itself', s['page'] == 'ctc' and s['focus'] == 'H1' and pg.evaluate('scrollY') == 0, s)
-        pg.clock.run_for(40000)
+        words = pg.evaluate("[...document.querySelectorAll('#bSteps li')].map(l=>l.querySelector('p').textContent.replace(/\\s+/g,' ').trim())")
+        ok('the words are the ones in the script', words == [w_ for _, _, w_ in SCRIPT], [w_ for w_, (_, _, x) in zip(words, SCRIPT) if w_ != x])
+        cash = [bonus_, pf_, grat_] = [2500, round(law(f / 12, f / 24)[1]), round((600000 - 30000 - f) / 12 - law(f / 12, f / 24)[1])]
+        ok('its amounts match a separate calculation, and add up', cash == [2500, 2783, 1115] and 50000 - sum(cash) == round(f / 12) == 43602 and 43602 - pf_ == bank == 40819 and 50000 - bank == 9181, (cash, round(f / 12), bank))
+        pg = start()
+        times = [(s, i) for i, (s, _, _) in enumerate(SCRIPT, 1)]
+        shown, lines = [], []
+        for s, i in times:
+            end = times[i][0] if i < 6 else END
+            for moment in (s + 0.06, end - 0.06):
+                v = at(moment)
+                shown.append((round(moment, 2), v['step'], i))
+                lines.append((round(moment, 2), v['line'], SCRIPT[i - 1][1]))
+        ok('each scene starts and ends when the script says', all(x == y for _, x, y in shown), [q for q in shown if q[1] != q[2]])
+        ok('each scene shows its own line', all(x == y for _, x, y in lines), [q for q in lines if q[1] != q[2]])
+        ok('the calculator opens by itself at the end', seen()['page'] == 'start' and at(END + 0.1)['page'] == 'ctc' and seen()['focus'] == 'H1' and pg.evaluate('scrollY') == 0, seen())
+        at(70)
         ok('and stays open', seen()['page'] == 'ctc')
         put('ctcIn', '12 lakh')
         pg.click('#watch')
         pg.wait_for_timeout(100)  # the browser changes the page just after the tap
         pg.clock.run_for(1500)
         s = seen()
-        ok('Watch demo plays it again from step 1', s['page'] == 'start' and s['step'] == 1 and s['done'][0] < 0.3, s)
-        pg.click('#bSteps li:nth-child(3) button')
-        pg.clock.run_for(4000)
+        ok('Watch demo plays it again from the start', s['page'] == 'start' and s['step'] == 1 and 0 < s['done'][0] < 0.5, s)
+        pg.click('#bSteps li:nth-child(5) button')
+        pg.clock.run_for(2500)
         s = seen()
-        ok('a tap on a step goes to it', s['step'] == 3 and f'₹{bank:,}' in s['out'], s)
+        ok('a tap on a bar goes to that scene', s['step'] == 5 and '₹40,819' in s['out'] and s['done'][3] == 1, s)
         pg.click('#skip')
         pg.wait_for_timeout(100)
         pg.clock.run_for(200)
         ok('Skip opens the calculator, with what was typed still there', seen()['page'] == 'ctc' and pg.input_value('#ctcIn') == '12,00,000')
-        labels = ['Annual CTC', 'Pay stated in your offer letter', 'Fixed pay', 'Basic pay only', 'Yearly', 'Monthly', 'Calculate', 'Monthly in-hand salary']
-        odd = pg.evaluate("ws=>ws.filter(w=>!document.getElementById('stage').textContent.includes(w)||!document.querySelector('main[data-page=ctc]').textContent.includes(w))", labels)
-        ok('it uses the same labels as the calculator', not odd, odd)
+
+        pg = start()
+        s = at(3.4)
+        ok('1. the offer letter, and the CTC divided by 12', 'Annual CTC ₹6,00,000' in s['letter'] and s['sum'] == '₹6,00,000 ÷ 12 ₹50,000 a month', (s['letter'], s['sum']))
+        s = at(6.5)
+        ok('2. the box opens with ₹50,000, and says the amounts are per month', s['note'] == '₹50,000' and s['month'] == 'All amounts are per month' and not s['letter'], s)
+        for moment, left, n_ in ((8.6, '₹47,500', 1), (10.8, '₹44,717', 2), (13.4, '₹43,602', 3)):
+            s = at(moment)
+            ok(f'3. {n_} of three parts out, {left} left in the box', s['cards'] == CARDS[:n_] and s['note'] == left, (s['cards'], s['note']))
+        s = at(18.5)
+        ok('4. the payslip', s['slip'] == 'Payslip Fixed pay ₹43,602 Employee PF − ₹2,783 Income tax ₹0 In-hand salary ₹40,819' and not s['box'] and not s['cards'], s['slip'])
+        s = at(22.4)
+        ok('5. the in-hand salary, with the other parts below it', s['out'] == 'Monthly in-hand salary ₹40,819' and s['rest'] == 'The other ₹9,181 Variable pay ₹2,500 Employer PF ₹2,783 Gratuity ₹1,115 Employee PF ₹2,783' and low('sOut') < box('sRest')['y'] + 1, (s['out'], s['rest']))
+        ok('per month is said as long as the amounts are', s['month'] == 'All amounts are per month')
+        s = at(26.4)
+        ok('6. the sample figures are in the form', '6,00,000' in s['form'] and '43,602' in s['form'] and not s['month'] and not s['out'], s['form'])
+        labels = ['Annual CTC', 'Pay stated in your offer letter', 'Fixed pay', 'Basic pay only', 'Yearly', 'Monthly', 'Calculate']
+        odd = pg.evaluate("ws=>ws.filter(w=>!document.getElementById('sForm').textContent.includes(w)||!document.querySelector('main[data-page=ctc]').textContent.includes(w))", labels)
+        ok('the form has the same labels as the calculator', not odd, odd)
         for w, h in [(320, 568), (360, 640), (375, 553), (412, 915), (740, 360), (768, 1000), (900, 700), (1280, 720), (1440, 900)]:
-            pg = new(w, h, '', clock=True)
+            pg = start(w, h)
             bad = []
-            for ms in (1700, 3700, 7700, 5000):
-                pg.clock.run_for(ms)
-                out = pg.evaluate("()=>{const s=document.getElementById('stage').getBoundingClientRect();return[...document.querySelectorAll('#set .a')].filter(e=>+getComputedStyle(e).opacity>.9).map(e=>[e.id,e.getBoundingClientRect()]).filter(([,r])=>r.left<s.left-1||r.right>s.right+1||r.top<s.top-1||r.bottom>s.bottom+1).map(([id])=>id)}")
-                bad += out + pg.evaluate(PROBE)['bad']
+            for moment in (1, 3.4, 5.6, 6.6, 8.6, 10.8, 13.4, 16, 18.5, 20.2, 22.4, 24.6, 26.4):
+                at(moment)
+                out = pg.evaluate("""()=>{const s=document.getElementById('stage').getBoundingClientRect(),clear=e=>{for(;e&&e.id!=='set';e=e.parentElement)if(+getComputedStyle(e).opacity<.9)return false;return true};
+                  return[...document.querySelectorAll('#set .a')].filter(clear).map(e=>[e.id||e.className,e.getBoundingClientRect()]).filter(([,r])=>r.left<s.left-1||r.right>s.right+1||r.top<s.top-1||r.bottom>s.bottom+1).map(([id])=>id)
+                    .concat([...document.querySelectorAll('#set .a *')].filter(e=>e.scrollWidth>e.clientWidth+1&&e.clientWidth&&getComputedStyle(e).display!=='inline').map(e=>'cut: '+e.textContent.slice(0,30)))}""")
+                bad += [f'{moment}s {x}' for x in out + pg.evaluate(PROBE)['bad']]
             parts = [pg.locator(q).bounding_box() for q in ('#begin h1', '#bSteps', '#stage', '#skip')]
             fits = all(r['y'] >= 0 and r['y'] + r['height'] <= h + 1 and r['x'] >= 0 and r['x'] + r['width'] <= w for r in parts)
-            ok(f'{w}x{h}: heading, steps, picture and Skip all fit on the first screen', fits and not bad and parts[2]['height'] >= min(200, h * 0.5), ([(round(r['y']), round(r['height'])) for r in parts], bad))
+            ok(f'{w}x{h}: heading, words, picture and Skip all fit on the first screen', fits and not bad and parts[2]['height'] >= min(200, h * 0.5), ([(round(r['y']), round(r['height'])) for r in parts], bad))
     pg = new()
     print('--- In-hand salary')
     ok(

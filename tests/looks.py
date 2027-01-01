@@ -102,8 +102,8 @@ with sync_playwright() as p:
         was = still.evaluate(look)
         still.wait_for_timeout(700)
         same = still.evaluate(look) == was
-        still.click('#bSteps li:nth-child(3) button')
-        ok('for them the intro is a still picture of each step, and never moves on by itself', same and still.evaluate("document.getElementById('sOut').style.opacity") == '1' and still.evaluate('location.hash') == '', was)
+        still.click('#bSteps li:nth-child(5) button')
+        ok('for them the intro is a still picture of each scene, and never moves on by itself', same and still.evaluate("document.getElementById('sOut').style.opacity") == '1' and still.evaluate('location.hash') == '', was)
     ok('no script errors', not errs, errs[:3])
     b.close()
 print('FAILS', len(fails))
