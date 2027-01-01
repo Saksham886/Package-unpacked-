@@ -90,58 +90,49 @@ with sync_playwright() as p:
         pg.click(f'nav a[href="#{n_}"]')
         pg.wait_for_timeout(80)
 
-    print("--- Riya's story")
-    f, gone = 500000, 0
+    print('--- Start here: the video')
+    f = 500000
     for _ in range(300):
         w, pf, _e = law(f / 12, f / 24)
         f = 600000 - 30000 - pf * 12 - w * 15 / 26
-    bank, save, bonus = round(hand(f, f / 2)), pf * 2, 2500
-    stay = 50000 - bank - save - bonus
-    riya = [f'₹{x:,}' for x in (600000 // 100000, round(f / 12), round(f / 24), bank)][1:]  # also shown in the how-to video
+    bank = round(hand(f, f / 2))
+    filmed = [f'₹{x:,}' for x in (round(f / 12), round(f / 24), bank)]  # the example offer, as the video shows it
+    state = lambda v: pg.evaluate("v=>{const e=document.getElementById(v);return{page:[...document.querySelectorAll('main')].filter(m=>!m.hidden).map(m=>m.dataset.page).join(),open:how.open,paused:e?.paused,at:e?.currentTime,long:e?.duration,size:[e?.videoWidth,e?.videoHeight],ready:e?.readyState,error:e?.error?.message,focus:document.activeElement.id||document.activeElement.tagName}}", v)
+    low = lambda i: box(i)['y'] + box(i)['height']
+    SCREENS = [(320, 568), (360, 640), (412, 915), (740, 360), (768, 1000), (1280, 720), (1440, 900)]
     pg = new(360, 740, '')
-    on = lambda: pg.inner_text('#tale .talk > .on')
-    lit = lambda: pg.locator('#tiles i.in').count()
-    at = lambda: pg.inner_text('#tCount')
-    ok('the site opens on the story, with nothing to type', pg.is_visible('main[data-page=start]') and pg.locator('main[data-page=start]').locator('input, select').count() == 0)
-    ok('1: a package and a guess', '₹6 lakh' in on() and 'every month' in on() and V('tHalf') and V('tLess') and not V('tNext'), on())
-    pg.click('#tHalf')
-    ok('2: what really came, and the guess is answered', f'₹{bank:,}' in on() and bank == 40819 and 'Most people' in on() and 'CTC' in on(), on())
-    first = box('tNext')
-    seen, fits = [on()], [first['y'] + first['height'] <= 740]
-    same = []
-    for number, lights, words in [
-        (3, 41, [f'₹{50000 - bank:,}']),
-        (4, 47, ['Savings in her name', f'₹{save:,}', 'PF']),
-        (5, 49, ['bonus', '₹30,000', 'variable pay']),
-        (6, 50, ['Thank-you money', f'₹{stay:,}', '5 years', 'gratuity']),
-        (7, 50, ['₹0', '₹12.75 lakh', 'ITR']),
-    ]:
-        pg.click('#tNext')
-        ok(f'{number}: {words[0]}', all(x in on() for x in words) and lit() == lights and at() == f'{number} of 8', f'{on()} | {lit()} {at()}')
-        seen.append(on())
-        b_ = box('tNext')
-        fits.append(b_['y'] + b_['height'] <= 740)
-        same.append(abs(b_['y'] - first['y']) <= 1)
-    pg.click('#tNext')
-    seen.append(on())
-    ok('8: the four parts make the whole ₹50,000', all(f'₹{x:,}' in on() for x in (bank, save, bonus, stay, 50000)) and bank + save + bonus + stay == 50000, on())
-    ok('one short idea on each screen', max(len(x.split()) for x in seen) <= 50, [len(x.split()) for x in seen])
-    ok('small phone: the button is always on screen and never moves', all(fits) and all(same), (fits, same))
-    pg.click('#tMine')
-    pg.wait_for_timeout(100)
-    ok('then your own salary', pg.is_visible('main[data-page=ctc]'))
-    pg = new(360, 740, '')
-    pg.click('#tLess')
-    ok('the other guess gets its own answer', 'Good guess' in on() and 'Most people' not in on(), on())
-    pg.click('#tNext')
-    pg.click('#tBack')
-    ok('Back works', at() == '2 of 8')
-    pg.keyboard.press('ArrowRight')
-    pg.keyboard.press('ArrowRight')
-    ok('arrow keys work too', at() == '4 of 8')
-    pg.click('#tSkip')
-    pg.wait_for_timeout(100)
-    ok('the story can be skipped', pg.is_visible('main[data-page=ctc]'))
+    pg.wait_for_timeout(1300)
+    s = state('intro')
+    plays = s['paused'] is False
+    ok('the site opens on the video, and it plays by itself', plays and s['page'] == 'start' and s['at'] > 0.3 and s['size'] == [1080, 1920] and not s['error'], s)
+    ok('there is nothing to type, and the story is gone', pg.locator('main[data-page=start]').locator('input, select').count() == 0 and 'Riya' not in pg.content())
+    if plays:
+        pg.click('#skip')
+        pg.wait_for_timeout(100)
+        s = state('intro')
+        ok('Skip opens the salary page and stops the video', s['page'] == 'ctc' and s['paused'], s)
+        pg.go_back()
+        pg.wait_for_timeout(300)
+        s = state('intro')
+        ok('coming back plays it again from the beginning', s['page'] == 'start' and not s['paused'] and s['at'] < 1, s)
+        pg.evaluate('intro.currentTime = intro.duration - 0.5')
+        pg.wait_for_timeout(1500)
+        s = state('intro')
+        ok('when it ends, the salary page opens by itself', s['page'] == 'ctc' and s['paused'] and s['focus'] == 'H1' and pg.evaluate('scrollY') == 0, s)
+        pg = new(360, 740, '')
+        pg.click('#intro', position={'x': 20, 'y': 20})  # a browser only allows full screen after a tap
+        pg.evaluate('intro.requestFullscreen()')
+        pg.wait_for_timeout(400)
+        full = pg.evaluate('document.fullscreenElement?.id')
+        pg.evaluate('intro.currentTime = intro.duration - 0.5; intro.play()')
+        pg.wait_for_timeout(1500)
+        ok('from full screen too', full == 'intro' and state('intro')['page'] == 'ctc' and pg.evaluate('document.fullscreenElement') is None, (full, state('intro')))
+        for w, h in SCREENS:
+            pg = new(w, h, '')
+            v, m = box('intro'), box('skip')
+            inside = all(r['x'] >= 0 and r['y'] >= 0 and r['x'] + r['width'] <= w and r['y'] + r['height'] <= h for r in (v, m))
+            ok(f'{w}x{h}: the whole video and the Skip button are on the first screen', inside and v['height'] > min(300, h * 0.7) and m['height'] >= 48 and not pg.evaluate(PROBE)['bad'], (v, m, pg.evaluate(PROBE)['bad']))
+    pg = new()
     print('--- Your salary')
     ok(
         'starts with two questions and no number',
@@ -289,50 +280,48 @@ with sync_playwright() as p:
     pg = new()
     pg.click('#example')
     pg.wait_for_timeout(300)
-    ok("Riya's offer gives the same number as her story", n(T('rHand')) == bank and 'owe no income tax' in T('rExtra') and 'left' not in T('rExtra'), T('rHand') + ' ' + T('rExtra'))
-    print('--- How-to video')
+    ok('the example gives the same number as the video', 'example' in T('example') and n(T('rHand')) == bank and 'owe no income tax' in T('rExtra') and 'left' not in T('rExtra'), T('rHand') + ' ' + T('rExtra'))
+    print('--- Watch demo: the video again')
     film, cover = ROOT / 'how-to.mp4', ROOT / 'how-to.jpg'
     size = [x.stat().st_size if x.exists() else 0 for x in (film, cover)]
     ok('the video and its cover are small enough for a phone', 0 < size[0] < 5e6 and 0 < size[1] < 1e5, size)
     told = film.read_bytes() if film.exists() else b''
-    ok("the video has Riya's numbers of today. If not, film it again: python3 video/render.py", all(x.encode() in told for x in riya), riya)
+    ok('the video has the right numbers. If not, film it again: python3 video/render.py', all(x.encode() in told for x in filmed), filmed)
     site, script = pg.content(), (ROOT / 'video' / 'film.html').read_text(encoding='utf8')
     same_words = ["What's your yearly package?", 'Which pay does your letter show?', 'Pay that comes every month', 'Only the main part of it', 'Show my pay', 'In your bank each month']
     ok('the video uses the same words as the page', all(x in site and x in script for x in same_words), [x for x in same_words if x not in site or x not in script])
     pg = new()
-    state = lambda: pg.evaluate("()=>({open:how.open,paused:film.paused,at:film.currentTime,long:film.duration,size:[film.videoWidth,film.videoHeight],ready:film.readyState,error:film.error?.message,focus:document.activeElement.id})")
-    low = lambda i: box(i)['y'] + box(i)['height']
     offered = V('watch') and low('watch') <= 740
-    ok('the page offers it on the first screen', offered and 'Watch how' in T('watch') and not state()['open'], offered and state())
+    ok('the page offers it on the first screen', offered and 'Watch demo' in T('watch') and not state('film')['open'], offered and state('film'))
     ok('nobody downloads it before the tap', not [x for x in fetched if 'how-to' in x], [x for x in fetched if 'how-to' in x])
     if offered:
         ok('phone: the first box is still on the first screen', low('ctcIn') <= 740, low('ctcIn'))
         pg.click('#watch')
         pg.wait_for_timeout(1500)
-        s = state()
+        s = state('film')
         ok('a tap opens it and it plays', s['open'] and not s['paused'] and s['at'] > 0.3 and s['size'] == [1080, 1920] and not s['error'], s)
         ok('the tap brings the video and its cover', {'how-to.mp4', 'how-to.jpg'} <= set(fetched))
         ok('the button says how long it is', f"{round(s['long'] or 0)} seconds" in T('watch'), (s['long'], T('watch')))
         ok('the steps are there in words too', all(x in T('howSteps') for x in ('CTC', 'fixed pay, base pay or gross salary', 'Show my pay', 'HR')), T('howSteps'))
         pg.click('#howMine')
         pg.wait_for_timeout(100)
-        s = state()
+        s = state('film')
         ok('"Now try mine" closes it, stops it and goes to the first box', not s['open'] and s['paused'] and s['focus'] == 'ctcIn', s)
         pg.click('#watch')
         pg.wait_for_timeout(300)
-        ok('it starts again from the beginning', state()['at'] < 1 and not state()['paused'], state())
+        ok('it starts again from the beginning', state('film')['at'] < 1 and not state('film')['paused'], state('film'))
         pg.keyboard.press('Escape')
         pg.wait_for_timeout(100)
-        ok('Escape closes it and goes back to the button', not state()['open'] and state()['paused'] and state()['focus'] == 'watch', state())
+        ok('Escape closes it and goes back to the button', not state('film')['open'] and state('film')['paused'] and state('film')['focus'] == 'watch', state('film'))
         nav('parts')
         nav('ctc')
         pg.click('#watch')
         pg.go_back()
         pg.wait_for_timeout(200)
-        ok('going back closes it, and the page still works', not state()['open'] and state()['paused'] and pg.is_visible('main[data-page=parts]'), state())
+        ok('going back closes it, and the page still works', not state('film')['open'] and state('film')['paused'] and pg.is_visible('main[data-page=parts]'), state('film'))
         nav('ctc')
         ok('and the menu too', pg.is_visible('main[data-page=ctc]'))
-        for w, h in [(320, 568), (360, 640), (412, 915), (740, 360), (768, 1000), (1280, 720), (1440, 900)]:
+        for w, h in SCREENS:
             pg = new(w, h)
             pg.click('#watch')
             pg.wait_for_timeout(250)
@@ -605,7 +594,7 @@ with sync_playwright() as p:
     ok('inside links all lead to a page', inside <= set(PAGES), inside - set(PAGES))
     out = [l for l in links if not l.startswith('#')]
     ok('outside links are all https', all(l.startswith('https://') for l in out), len(set(out)))
-    nxt = {q: pg.evaluate(f"()=>document.querySelector('main[data-page={q}] :is(.go a,#tMine)').getAttribute('href')") for q in PAGES}
+    nxt = {q: pg.evaluate(f"()=>document.querySelector('main[data-page={q}] :is(.go a,#skip)').getAttribute('href')") for q in PAGES}
     ok('the Next buttons walk through every page', [nxt[q] for q in PAGES[:-1]] == ['#' + q for q in PAGES[1:]], nxt)
     pg = new(1280, 900)
     pg.click('#example')

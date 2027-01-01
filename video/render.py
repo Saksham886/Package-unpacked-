@@ -8,10 +8,11 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / 'tests'))
 FPS, PARTS = 30, 2
+# Everyone who opens the site downloads the film, so it's kept near 2 MB.
 # Colours are converted from the pictures' JPEG range to the one video players expect.
 VIDEO = (
-    '-vf scale=in_color_matrix=bt601:out_color_matrix=bt709:in_range=pc:out_range=tv,format=yuv420p -c:v libx264 -preset slow -crf 23 '
-    '-tune animation -g 60 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart'
+    '-vf scale=in_color_matrix=bt601:out_color_matrix=bt709:in_range=pc:out_range=tv,format=yuv420p -c:v libx264 -preset slow -crf 25 '
+    '-tune animation -g 150 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart'
 ).split()
 
 
@@ -54,9 +55,9 @@ if __name__ == '__main__':
         page = open_film(p)
         total = round(page.evaluate('LENGTH') * FPS)
         told = page.evaluate('NUMBERS')
-        page.screenshot(type='jpeg', quality=80, path=ROOT / 'how-to.jpg')
-    # Parts are cut at whole keyframe groups, so they join without a seam.
-    cuts = [round(total * i / PARTS / 60) * 60 for i in range(PARTS)] + [total]
+        page.screenshot(type='jpeg', quality=60, path=ROOT / 'how-to.jpg')
+    # Every part starts with a full picture, so they join without a seam.
+    cuts = [total * i // PARTS for i in range(PARTS)] + [total]
     with ProcessPoolExecutor(PARTS) as pool:
         for line in pool.map(film, range(PARTS), cuts[:-1], cuts[1:]):
             print(line)

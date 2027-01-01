@@ -10,8 +10,8 @@ There's no login. What people type stays in their browser and isn't saved.
 
 | Page | What it answers |
 | --- | --- |
-| Start here | What happened to Riya's ₹6 lakh? A one-minute story with one idea on each screen and nothing to type. |
-| Your salary | How much of my package reaches my bank each month? It asks for the monthly or basic pay, because the package alone can't tell. A 45-second video shows what to do. |
+| Start here | What do I do here? A 45-second video shows it. It plays by itself and opens Your salary when it ends. People can skip it. |
+| Your salary | How much of my package reaches my bank each month? It asks for the monthly or basic pay, because the package alone can't tell. **Watch demo** plays the video again. |
 | Compare offers | Which of two offers pays more every month, and over the first year? |
 | Parts of pay | What does each part mean, when is it paid, and is it taxed? |
 | Money later | How much savings, thank-you money and pension will I get, and when can I take it? |
@@ -67,7 +67,7 @@ Don't edit `index.html` by hand, because the next build replaces it.
 | `src/sources.js` | Links to where the rules come from |
 | `src/app.js` | What happens when someone types or taps |
 | `src/hot.html` | Only used when the page is open inside Claude |
-| `how-to.mp4`, `how-to.jpg` | The video on the salary page, and its first picture. Keep both next to `index.html`. |
+| `how-to.mp4`, `how-to.jpg` | The video, and the picture shown while it loads. Keep both next to `index.html`. |
 | `video/` | What the video is made from |
 
 ## Check it
@@ -94,7 +94,7 @@ python3 tests/looks.py
 
 ## Film the video again
 
-The video shows Riya's numbers, which come from `src/calc.js`, and the same words as the salary page. If either changes, `tests/pages.py` asks you to film it again. You need Playwright, Pillow and ffmpeg.
+The video shows an example offer. Its numbers come from `src/calc.js`, and its words are the same as on the salary page. If either changes, `tests/pages.py` asks you to film it again. You need Playwright, Pillow and ffmpeg.
 
 ```
 python3 video/stills.py

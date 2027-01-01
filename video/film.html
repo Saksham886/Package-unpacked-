@@ -45,7 +45,7 @@ b,strong,h1,h2{color:#f4f3ee;font-weight:800}mark{white-space:nowrap;padding:0 .
 <script src="../src/calc.js"></script>
 <script>
 const $ = id => document.getElementById(id), LENGTH = 45;
-const r = exampleOffer({ ctc: 600000, bonus: 30000 }), month = r.fixed / 12;   // the same Riya as in the story
+const r = exampleOffer({ ctc: 600000, bonus: 30000 }), month = r.fixed / 12;   // the example on the salary page
 $('n1').textContent = `${inr(r.ctc)} a year`; $('n2').textContent = `${inr(month)} a month`; $('n3').textContent = `${inr(r.basic / 12)} a month`; $('n4').textContent = `${inr(r.bonus)} a year`;
 $('c1').textContent = inr(r.ctc).slice(1); $('c2').textContent = inr(month).slice(1);
 $('reply').textContent = `It's ${inr(month)} a month`; $('from').textContent = `That's ${inr(month)}, minus savings (PF)`; $('share').textContent = `₹${Math.round(r.fixed / r.ctc * 100)} of every ₹100 in the package is paid month by month.`;

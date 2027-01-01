@@ -81,7 +81,7 @@ with sync_playwright() as p:
         pg.evaluate(f"location.hash = '{page}'")
         pg.wait_for_timeout(60)
         r = pg.evaluate(CONTRAST)
-        ok(f'{page}: {r["seen"]} pieces of text easy to read', not r['weak'] and r['seen'] > 10, r['weak'])
+        ok(f'{page}: {r["seen"]} pieces of text easy to read', not r['weak'] and r['seen'] > 5, r['weak'])
     pg.evaluate("location.hash = 'ctc'")
     pg.click('#watch')
     pg.wait_for_timeout(300)
@@ -100,7 +100,8 @@ with sync_playwright() as p:
     still.goto(URL)
     ok(
         'no movement for people who turn it off',
-        still.locator('.out').count() == 3 and still.evaluate("document.getAnimations().length") == 0,
+        still.locator('.out').count() == 3 and still.evaluate("document.getAnimations().length") == 0
+        and still.evaluate("document.getElementById('intro')?.paused && intro.currentTime === 0 && intro.poster.endsWith('how-to.jpg')"),
     )
     ok('no script errors', not errs, errs[:3])
     b.close()

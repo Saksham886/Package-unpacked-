@@ -1,38 +1,4 @@
 
-/* Riya's story. One idea on each screen. Her numbers come from the same sums as the rest of the site. */
-const RIYA = exampleOffer({ ctc: 600000, bonus: 30000 }), SCREENS = 8;
-const riya = { bank: Math.round(RIYA.inHandMonth), save: Math.round((RIYA.pfOwn + RIYA.pfCompany) / 12), bonus: Math.round(RIYA.bonus / 12), year: RIYA.bonus };
-riya.gone = RIYA.ctc / 12 - riya.bank; riya.stay = riya.gone - riya.save - riya.bonus;
-for (const e of document.querySelectorAll('[data-riya]')) e.textContent = inr(riya[e.dataset.riya]);
-fillList('tDash', Array(SCREENS).fill('<i></i>'));
-/* 50 squares of ₹1,000 shared out between the four places. Whole squares first, then the biggest leftovers. */
-const places = [['var(--pri)', riya.bank], ['var(--ok)', riya.save], ['#2cc5d3', riya.bonus], ['var(--mark)', riya.stay]].map(([colour, v]) => ({ colour, n: Math.floor(v / 1000), left: v % 1000 }));
-for (const p of [...places].sort((a, b) => b.left - a.left).slice(0, 50 - places.reduce((n, p) => n + p.n, 0))) p.n++;
-fillList('tiles', places.flatMap(({ colour, n }, k) => Array.from({ length: n }, (_, i) => `<i data-k="${k}" style="--c:${colour};--i:${i}"></i>`)));
-const FOUND = [0, 0, 0, 1, 2, 3, 4, 4, 4];   // places found so far, by screen
-let at = 1;
-const showTale = n => {
-  at = Math.min(SCREENS, Math.max(1, n));
-  for (const e of document.querySelectorAll('#tale .talk > div')) e.classList.toggle('on', +e.dataset.n === at);
-  for (const e of document.querySelectorAll('#tale .pics > div')) e.classList.toggle('on', e.dataset.on.split(' ').includes(String(at)));
-  [...$('tDash').children].forEach((e, i) => e.classList.toggle('on', i < at));
-  const finding = at > 3 && at < 7;
-  $('tiles').classList.toggle('find', finding);
-  for (const e of $('tiles').children) { e.classList.toggle('in', +e.dataset.k < FOUND[at]); e.classList.toggle('now', finding && +e.dataset.k === FOUND[at] - 1); }
-  put('tCount', `${at} of ${SCREENS}`);
-  show('tGuess', at === 1); show('tStep', at > 1 && at < SCREENS); show('tEnd', at === SCREENS); show('tSkip', at < SCREENS);
-};
-const turn = n => { showTale(n); put('tSay', document.querySelector('#tale .talk > .on').innerText); };
-const guessed = half => { put('tReply', half ? "Most people guess ₹50,000, because that's ₹6 lakh divided by 12." : 'Good guess. ₹6 lakh divided by 12 is ₹50,000, but she got less.'); turn(2); $('tNext').focus({ preventScroll: true }); };
-$('tHalf').addEventListener('click', () => guessed(true)); $('tLess').addEventListener('click', () => guessed(false));
-$('tNext').addEventListener('click', () => { turn(at + 1); if (at === SCREENS) $('tMine').focus({ preventScroll: true }); });
-$('tBack').addEventListener('click', () => turn(at - 1)); $('tAgain').addEventListener('click', () => turn(1));
-document.addEventListener('keydown', e => {
-  if (document.querySelector('main[data-page=start]').hidden || e.altKey || e.ctrlKey || e.metaKey) return;
-  if (e.key === 'ArrowRight' && at > 1) turn(at + 1); else if (e.key === 'ArrowLeft') turn(at - 1);
-});
-showTale(1);
-
 /* Your salary. o holds the offer once there are enough answers, and nothing is worked out from the package alone. */
 let o = null, example = false;
 const answers = () => {
@@ -304,20 +270,23 @@ document.addEventListener('change', e => {
   if (t.closest('#ask')) tell(); else if (t.closest('#versus')) showCompare(); else { showLater(); showTax(); }
 });
 $('ask').addEventListener('submit', e => { e.preventDefault(); tell(true); if (o) $('answer').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
+const EXAMPLE = exampleOffer({ ctc: 600000, bonus: 30000 });   // the offer in the video
 $('example').addEventListener('click', () => {
-  for (const [id, v] of Object.entries({ ctcIn: plain(RIYA.ctc), payIn: plain(RIYA.fixed), basicOpt: '', bonus: plain(RIYA.bonus), joining: '', stocks: '', npsIn: '', benefits: '' })) $(id).value = v;
+  for (const [id, v] of Object.entries({ ctcIn: plain(EXAMPLE.ctc), payIn: plain(EXAMPLE.fixed), basicOpt: '', bonus: plain(EXAMPLE.bonus), joining: '', stocks: '', npsIn: '', benefits: '' })) $(id).value = v;
   $('kFixed').checked = $('uYear').checked = example = true;
   tell(); $('answer').scrollIntoView({ block: 'start', behavior: 'smooth' });
 });
 
-/* The how-to video. Nothing is downloaded until someone opens it. */
-const how = $('how'), film = $('film');
-$('watch').addEventListener('click', () => { film.poster = 'how-to.jpg'; how.showModal(); film.currentTime = 0; film.play().catch(() => {}); });
+/* The how-to video. The site opens on it. It plays by itself, and when it ends the salary page opens. Watch demo plays it again in a window. Nobody downloads it on the other pages. */
+const intro = $('intro'), how = $('how'), film = $('film'), still = matchMedia('(prefers-reduced-motion:reduce)');
+const fromStart = (v, play = true) => { v.poster = 'how-to.jpg'; v.currentTime = 0; if (play) v.play().catch(() => {}); };   // a phone that refuses shows its own play button
+intro.addEventListener('ended', () => { if (document.fullscreenElement) document.exitFullscreen(); else intro.webkitExitFullscreen?.(); location.hash = 'ctc'; });
+$('watch').addEventListener('click', () => { how.showModal(); fromStart(film); });
 $('howClose').addEventListener('click', () => how.close());
 $('howMine').addEventListener('click', () => { how.close(); $('ctcIn').focus(); });
 how.addEventListener('close', () => film.pause());
 
-/* Menu and pages. The site opens on Riya's story. The word after # in the address picks the page, and what was typed carries over. Links to the nine older pages still work. */
+/* Menu and pages. The site opens on the video. The word after # in the address picks the page, and what was typed carries over. Links to the nine older pages still work. */
 const OLD = { companies: 'compare', work: 'later', form: 'itr', file: 'itr', dates: 'itr' };
 const head = $('head'), setMenu = on => { head.classList.toggle('open', on); $('menuBtn').setAttribute('aria-expanded', on); };
 $('menuBtn').addEventListener('click', () => setMenu(!head.classList.contains('open')));
@@ -329,7 +298,8 @@ const showPage = e => {
   const want = location.hash.slice(1), page = pages.find(p => p.dataset.page === (OLD[want] ?? want)) || pages[0];
   for (const p of pages) p.hidden = p !== page;
   for (const a of links) if (a.hash === '#' + page.dataset.page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-  setMenu(false); how.close();   // going back with the video open must not leave the page locked
+  setMenu(false); how.close();   // going back with the window open must not leave the page locked
+  if (page.dataset.page === 'start') fromStart(intro, !still.matches); else intro.pause();
   if (!e) return;
   scrollTo(0, 0);
   const h = page.querySelector('h1'); h.tabIndex = -1; h.focus({ preventScroll: true });
