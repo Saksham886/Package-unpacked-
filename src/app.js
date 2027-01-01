@@ -290,6 +290,7 @@ const showPage = e => {
   for (const a of links) if (a.hash === '#' + page.dataset.page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   setMenu(false);
   if (page.dataset.page === 'start') playIntro(0); else stopIntro();
+  countVisit(page.dataset.page);
   if (!e) return;
   scrollTo(0, 0);
   const h = page.querySelector('h1'); h.tabIndex = -1; h.focus({ preventScroll: true });

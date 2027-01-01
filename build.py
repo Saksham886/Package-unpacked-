@@ -34,6 +34,8 @@ def build():
             '\n',
             read('intro.js').rstrip(),
             '\n\n',
+            read('visits.js').rstrip(),
+            '\n\n',
             read('app.js').rstrip(),
             '\n}\n</script>\n',
             read('hot.html').strip(),  # only matters inside Claude: keeps what you typed when the page updates

@@ -4,7 +4,7 @@
 
 A website that explains salary in India: in-hand pay, CTC components, PF and gratuity, tax regimes and ITR filing.
 
-There's no login. What people type stays in their browser and isn't saved.
+There's no login. What people type stays in their browser and isn't saved. The Vercel site counts which pages are opened, without cookies.
 
 ## Pages
 
@@ -28,6 +28,12 @@ Open `index.html` in a browser. There's nothing to install.
 
 To put it online with GitHub Pages, open the repo's **Settings**, then **Pages**. Choose **Deploy from a branch**, pick `main` and `/ (root)`, and save.
 
+The Vercel site copies `index.html` from this repo each time it's deployed. After a change here, deploy it again.
+
+## See the visitors
+
+Open the project on Vercel, then **Analytics**. Only visits to an address ending in `.vercel.app` are counted. If you add your own domain, add it to the first line of code in `src/visits.js`. People who block trackers aren't counted.
+
 ## Change it
 
 Edit the files in `src/`, then run this to join them into `index.html`:
@@ -48,6 +54,7 @@ Don't edit `index.html` by hand, because the next build replaces it.
 | `src/lists.js`, `src/pay-parts.js` | The lists and tables on the pages |
 | `src/sources.js` | Links to where the rules come from |
 | `src/app.js` | What happens when someone types or taps |
+| `src/visits.js` | The visitor counter. It's told which page was opened, never what was typed |
 | `src/hot.html` | Only used when the page is open inside Claude |
 
 The introduction is part of the page, not a video file. Its sample offer uses the same sums as the calculator, so its figures stay right when the rules change.
@@ -70,9 +77,10 @@ pip install playwright
 playwright install chromium
 python3 tests/pages.py
 python3 tests/looks.py
+python3 tests/visits.py
 ```
 
-`pages.py` plays the introduction and uses every page at phone and laptop sizes. `looks.py` checks the colours, the logo and that all text is easy to read.
+`pages.py` plays the introduction and uses every page at phone and laptop sizes. `looks.py` checks the colours, the logo and that all text is easy to read. `visits.py` checks that the counter gets the right page names and no figures.
 
 ## Update it every year
 
