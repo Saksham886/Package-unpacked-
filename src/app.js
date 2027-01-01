@@ -310,6 +310,13 @@ $('example').addEventListener('click', () => {
   tell(); $('answer').scrollIntoView({ block: 'start', behavior: 'smooth' });
 });
 
+/* The how-to video. Nothing is downloaded until someone opens it. */
+const how = $('how'), film = $('film');
+$('watch').addEventListener('click', () => { film.poster = 'how-to.jpg'; how.showModal(); film.currentTime = 0; film.play().catch(() => {}); });
+$('howClose').addEventListener('click', () => how.close());
+$('howMine').addEventListener('click', () => { how.close(); $('ctcIn').focus(); });
+how.addEventListener('close', () => film.pause());
+
 /* Menu and pages. The site opens on Riya's story. The word after # in the address picks the page, and what was typed carries over. Links to the nine older pages still work. */
 const OLD = { companies: 'compare', work: 'later', form: 'itr', file: 'itr', dates: 'itr' };
 const head = $('head'), setMenu = on => { head.classList.toggle('open', on); $('menuBtn').setAttribute('aria-expanded', on); };
@@ -322,7 +329,7 @@ const showPage = e => {
   const want = location.hash.slice(1), page = pages.find(p => p.dataset.page === (OLD[want] ?? want)) || pages[0];
   for (const p of pages) p.hidden = p !== page;
   for (const a of links) if (a.hash === '#' + page.dataset.page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-  setMenu(false);
+  setMenu(false); how.close();   // going back with the video open must not leave the page locked
   if (!e) return;
   scrollTo(0, 0);
   const h = page.querySelector('h1'); h.tabIndex = -1; h.focus({ preventScroll: true });

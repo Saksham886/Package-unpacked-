@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How to see your real salary</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&amp;display=swap">
+<style>
+/* The how-to video. draw(t) puts every piece where it belongs at t seconds, and render.py films it frame by frame. */
+*,*::before{box-sizing:border-box;margin:0;padding:0}html{background:#0d0f14}ul{list-style:none}
+body{position:relative;width:540px;height:960px;overflow:hidden;background:#0d0f14;color:#c6cbd6;font:500 23px/1.4 "Plus Jakarta Sans",sans-serif;letter-spacing:-.02em}
+b,strong,h1,h2{color:#f4f3ee;font-weight:800}mark{white-space:nowrap;padding:0 .18em;border-radius:.24em;background:#facc15;color:#111318}
+.at{position:absolute;opacity:0}
+.cap{left:36px;top:52px;width:468px}.cap i,.q i{display:grid;place-items:center;width:42px;height:42px;border-radius:13px;background:#fde047;color:#111318;font-style:normal;font-weight:800;font-size:23px}.cap i{margin-bottom:12px}.cap h1{font-size:41px;line-height:1.24;letter-spacing:-.05em}.cap p{margin-top:10px;font-size:25px;line-height:1.35;text-wrap:balance}
+#letter{left:50px;top:330px;width:440px;padding:26px 24px 30px;border-radius:18px;background:#f4f3ee;color:#3d4250}#letter h2{color:#111318;font-size:30px;letter-spacing:-.04em}#letter>p{margin-bottom:14px}
+#letter li{position:relative;display:flex;justify-content:space-between;padding:12px 10px;border-top:2px solid #dedbd1;color:#3d4250}#letter li b{position:relative;color:#111318}#letter li span{position:relative}#letter em{position:absolute;inset:3px -4px;border-radius:10px;background:#facc15;transform-origin:0 50%}#letter u{display:block;height:10px;margin-top:14px;border-radius:9px;background:#d9d6cc}
+.q{left:36px;width:468px;padding:20px 20px 22px;border:2px dashed #475269;border-radius:24px;background:#171b25}.q h2{display:flex;align-items:center;gap:12px;font-size:24px;letter-spacing:-.045em;white-space:nowrap}.q i{width:36px;height:36px;border-radius:11px;font-size:20px}.q small{display:block;margin:2px 0 12px 48px;font-size:19px;color:#959dae}
+.box{display:flex;align-items:center;height:76px;padding:0 20px;border:2px solid #475269;border-radius:16px;background:#151922;color:#f4f3ee;font-size:36px;font-weight:800;letter-spacing:-.04em;box-shadow:0 4px 0 #000}.box span{margin-left:8px;color:#667086;font-weight:500}
+.opt{position:relative;display:flex;align-items:center;gap:14px;height:60px;margin-top:10px;padding:0 18px;border:2px solid #2b3242;border-radius:15px;background:#151922;color:#f4f3ee;font-weight:700}.opt::before{content:"";width:25px;height:25px;border:2.5px solid #667086;border-radius:50%}.opt.on{border-color:#60a5fa;background:#1c2230}.opt.on::before{border:8px solid #60a5fa;background:#0d0f14}
+.row{display:flex;gap:10px;margin-top:14px}.row .box{flex:1;height:62px;font-size:28px;box-shadow:none}.seg{display:flex;overflow:hidden;height:62px;border:2px solid #475269;border-radius:16px;font-size:20px;font-weight:700}.seg span{display:grid;place-items:center;width:94px}.seg .on{background:#facc15;color:#111318}
+.go{display:grid;place-items:center;height:64px;margin-top:14px;border-radius:16px;background:#60a5fa;color:#0d0f14;font-size:25px;font-weight:800;box-shadow:0 5px 0 #000}
+.chip{left:0;top:0;padding:4px 14px;border-radius:12px;background:#facc15;color:#111318;font-size:28px;font-weight:800;white-space:nowrap}
+#tap{left:-34px;top:-34px;width:68px;height:68px;border:4px solid #fff;border-radius:50%;background:rgb(255 255 255/.3)}#ring{left:-34px;top:-34px;width:68px;height:68px;border:4px solid #fff;border-radius:50%}
+#answer{left:36px;top:372px;width:468px;padding:26px 28px 28px;border-radius:24px;background:#60a5fa;color:#0d0f14;font-size:25px;box-shadow:0 7px 0 #000}#answer strong{display:block;color:#0d0f14;font-size:92px;line-height:1.16;letter-spacing:-.06em}#share{left:36px;top:646px;width:468px;font-size:31px;line-height:1.32;font-weight:800;letter-spacing:-.04em;color:#f4f3ee}
+#say{left:36px;top:350px;width:468px}#say span{display:block;margin:0 6px 10px 0;text-align:right;color:#959dae}#reply{left:36px;top:646px;padding:20px 28px;border-radius:26px 26px 26px 8px;background:#60a5fa;color:#0d0f14;font-size:31px;font-weight:800;letter-spacing:-.035em}#say div{padding:24px 28px;border-radius:26px 26px 8px 26px;background:#1c2230;border:2px solid #475269;color:#f4f3ee;font-size:31px;line-height:1.36;font-weight:700;letter-spacing:-.035em}
+.mid{left:30px;width:480px;text-align:center}#logo{left:180px;top:200px;width:180px;height:180px;overflow:visible}
+</style>
+</head>
+<body>
+<svg class="at" id="logo" viewBox="0 0 32 32" stroke-linejoin="round" stroke-width=".9"></svg>
+<div class="at mid" id="t1" style="top:470px"><h1 style="font-size:58px;line-height:1.16;letter-spacing:-.055em">How to see your <mark>real salary</mark></h1></div>
+<div class="at mid" id="t2" style="top:640px;font-size:27px">Have your offer letter ready</div>
+<div class="at mid" id="name" style="top:390px;color:#f4f3ee;font-size:28px;font-weight:800;letter-spacing:-.04em">Package Unpacked</div>
+<div id="caps"></div>
+<div class="at" id="letter"><h2>Offer letter</h2><p>Dear Riya, here is your salary.</p><ul><li><em id="h1"></em><span>CTC</span><b id="n1"></b></li><li><em id="h2"></em><span>Fixed pay</span><b id="n2"></b></li><li><span>Basic pay</span><b id="n3"></b></li><li><span>Variable pay</span><b id="n4"></b></li></ul><u></u><u style="width:60%"></u></div>
+<div class="at q" id="q1" style="top:604px"><h2><i>1</i>What's your yearly package?</h2><small>Your letter calls it CTC</small><div class="box">₹<span id="f1">e.g. 6,00,000</span></div></div>
+<div class="at q" id="q2" style="top:548px"><h2><i>2</i>Which pay does your letter show?</h2><div class="opt" id="o1">Pay that comes every month</div><div class="opt">Only the main part of it</div><div class="row"><div class="box"><span id="f2" style="margin:0"></span></div><div class="seg"><span id="yr" class="on">a year</span><span id="mo">a month</span></div></div><div class="go" id="go">Show my pay</div></div>
+<div class="at chip" id="c1"></div><div class="at chip" id="c2"></div>
+<div class="at" id="answer">In your bank each month<strong id="sum"></strong><span id="from"></span></div>
+<div class="at" id="share"></div>
+<div class="at" id="say"><span>Send this to HR</span><div>Hi, could you please tell me my fixed pay for each month, before tax?</div></div>
+<div class="at" id="reply"></div>
+<div class="at mid" id="e1" style="top:480px"><h1 style="font-size:64px;letter-spacing:-.055em">Now try <mark>yours</mark></h1></div>
+<div class="at mid" id="e2" style="top:590px;font-size:27px">No login. Nothing you type is saved.</div>
+<div class="at" id="ring"></div><div class="at" id="tap"></div>
+<script src="../src/calc.js"></script>
+<script>
+const $ = id => document.getElementById(id), LENGTH = 45;
+const r = exampleOffer({ ctc: 600000, bonus: 30000 }), month = r.fixed / 12;   // the same Riya as in the story
+$('n1').textContent = `${inr(r.ctc)} a year`; $('n2').textContent = `${inr(month)} a month`; $('n3').textContent = `${inr(r.basic / 12)} a month`; $('n4').textContent = `${inr(r.bonus)} a year`;
+$('c1').textContent = inr(r.ctc).slice(1); $('c2').textContent = inr(month).slice(1);
+$('reply').textContent = `It's ${inr(month)} a month`; $('from').textContent = `That's ${inr(month)}, minus savings (PF)`; $('share').textContent = `₹${Math.round(r.fixed / r.ctc * 100)} of every ₹100 in the package is paid month by month.`;
+$('logo').innerHTML = `<path d="M4.6 17.2 16 14.2l11.4 3L16 21z" fill="#6b5200" stroke="#6b5200"/><g id="p1"><rect x="2.2" y="7.3" width="6.2" height="6.2" rx="1.9" fill="#4ade80" transform="rotate(-15 5.3 10.4)"/></g><g id="p2"><rect x="23.6" y="7.3" width="6.2" height="6.2" rx="1.9" fill="#ff6b5e" transform="rotate(15 26.7 10.4)"/></g><g id="p3"><circle cx="16" cy="6.2" r="5.8" fill="#60a5fa"/><path d="M13.4 3.1h5.2M13.4 5.3h5.2M13.4 3.1h1.5c3.1 0 3.1 4.4 0 4.4h-1.5l3.9 2.9" fill="none" stroke="#0d1a33" stroke-width="1.25" stroke-linecap="round"/></g><path d="M4.7 18.5 16 22v8.9L5.9 27.7a1.7 1.7 0 0 1-1.2-1.6z" fill="#facc15" stroke="#facc15"/><path d="M27.3 18.5 16 22v8.9l10.1-3.2a1.7 1.7 0 0 0 1.2-1.6z" fill="#d19e00" stroke="#d19e00"/><path d="M4.4 17.3 16 21l-3.2 3.9L1.1 21.1z" fill="#ffe27a" stroke="#ffe27a"/><path d="M27.6 17.3 16 21l3.2 3.9 11.7-3.8z" fill="#facc15" stroke="#facc15"/>`;
+
+/* Written into the video file too, so that tests/pages.py can tell when the rules have changed and it needs filming again. */
+const NUMBERS = `Riya's package is ${inr(r.ctc)} a year. Her letter shows ${inr(month)} a month, and the main part is ${inr(r.basic / 12)}. ${inr(r.inHandMonth)} a month reaches her bank.`;
+
+/* What the captions say, and when. */
+const CAPS = [
+  [3.7, 8, '', 'Open your <mark>offer letter</mark>', 'Find the page with your salary.'],
+  [8, 12.3, 1, 'Find the <mark>big yearly number</mark>', 'Your letter calls it CTC.'],
+  [12.3, 16.4, 1, 'Type it in the <mark>first box</mark>', 'That is your yearly package.'],
+  [16.4, 21.4, 2, 'Find the pay that <mark>comes every month</mark>', 'It can say fixed pay, base pay or gross salary.'],
+  [21.4, 27.4, 2, 'Choose it, then <mark>type the amount</mark>', 'Pick a year or a month, like your letter.'],
+  [27.4, 30.5, 3, 'Tap <mark>Show my pay</mark>', ''],
+  [30.5, 36.4, '', 'This is what <mark>reaches your bank</mark>', 'Every month, after your savings are taken out.'],
+  [36.4, 41.3, '', "Can't find a number? <mark>Ask HR</mark>", ''],
+];
+$('caps').innerHTML = CAPS.map(([, , n, big, small], i) => `<div class="at cap" id="cap${i}">${n ? `<i>${n}</i>` : ''}<h1>${big}</h1>${small ? `<p>${small}</p>` : ''}</div>`).join('');
+
+/* Movement. Everything is worked out from t, so any frame can be drawn on its own. */
+const part = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+const soft = x => x < .5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2, land = x => 1 - (1 - x) ** 3, spring = x => 1 + 2.3 * (x - 1) ** 3 + 1.3 * (x - 1) ** 2;
+let now = '';
+const set = (id, { x = 0, y = 0, s = 1, turn = 0, o = 1 }) => {
+  const e = $(id), at = `translate(${x.toFixed(2)}px,${y.toFixed(2)}px) rotate(${turn.toFixed(2)}deg) scale(${s.toFixed(4)})`;
+  e.style.transform = at; e.style.opacity = o.toFixed(3); now += o ? id + at + o.toFixed(3) : '';
+};
+/* Steps through [time, place] pairs, moving softly from each to the next. */
+const along = (t, keys, ease = soft) => {
+  let i = 0; while (i < keys.length - 2 && t >= keys[i + 1][0]) i++;
+  const [a, from] = keys[i], [b, to] = keys[i + 1], k = ease(part(t, a, b)), out = {};
+  for (const n of new Set([...Object.keys(from), ...Object.keys(to)])) { const d = { s: 1, o: 1 }[n] ?? 0; out[n] = (from[n] ?? d) + ((to[n] ?? d) - (from[n] ?? d)) * k; }
+  return out;
+};
+const inOut = (t, a, b, far = 26) => { const i = land(part(t, a, a + .45)), e = part(t, b - .25, b); return { y: (1 - i) * far - e * 12, o: i * (1 - e) }; };
+let fly1, fly2, spots;   // measured once the fonts are in
+const fly = (t, a, b, [from, to]) => {
+  if (t < a || t >= b) return { o: 0 };
+  const k = soft(part(t, a, b)), up = Math.min(from.y, to.y) - 90, mix = (p, q) => (1 - k) ** 2 * p + 2 * k * (1 - k) * (p === from.x ? (from.x + to.x) / 2 : up) + k * k * q;
+  return { x: mix(from.x, to.x), y: mix(from.y, to.y), s: 1 + .25 * Math.sin(Math.PI * k) };
+};
+const PRESS = [[22.5, 'o1'], [24.1, 'mo'], [28.6, 'go']];
+function draw(t) {
+  now = '';
+  // the opening and closing screens
+  const opening = t < 20, open = inOut(t, -1, 3.6), logo = opening ? { o: open.o } : { y: 8, s: spring(part(t, 41.3, 41.9)), o: part(t, 41.3, 41.4) };
+  set('logo', logo); set('t1', open); set('t2', open); set('e1', inOut(t, 41.4, 99)); set('e2', inOut(t, 41.8, 99)); set('name', opening ? { o: open.o } : { y: 8, o: part(t, 41.5, 41.9) });   // not at the bottom, where a phone draws its play controls
+  for (const [i, id] of ['p1', 'p2', 'p3'].entries()) {   // they hop at the start, and jump out of the box at the end
+    const k = opening ? 1 : spring(part(t, 41.8 + i * .1, 42.35 + i * .1)), hop = opening ? 3.4 * Math.sin(Math.PI * part(t, .3 + i * .14, .9 + i * .14)) : 0;
+    $(id).setAttribute('transform', `translate(16 ${(18.5 - hop).toFixed(3)}) scale(${k.toFixed(3)}) translate(-16 -18.5)`); if (t < 3.6 || t > 41) now += k.toFixed(3) + hop.toFixed(3);
+  }
+  CAPS.forEach(([a, b], i) => set('cap' + i, t >= a && t < b ? inOut(t, a, b) : { o: 0 }));
+  // the letter, and the marker on its two numbers
+  set('letter', t < 3.7 || t > 30.4 ? { o: 0 } : t < 8 ? along(t, [[3.8, { y: 660, turn: 5 }], [4.8, { turn: -2 }]], spring) : along(t, [[11, { turn: -2 }], [11.7, { y: -26, s: .96 }], [29.7, { y: -26, s: .96 }], [30.3, { y: -1000, s: .96 }]]));
+  for (const [id, a] of [['h1', 8.7], ['h2', 17.6]]) { const k = land(part(t, a, a + .6)); $(id).style.transform = `scaleX(${k.toFixed(3)})`; now += k.toFixed(3); }
+  const used = part(t, 16.5, 17.1); $('h1').style.opacity = (1 - .75 * used).toFixed(3); now += used.toFixed(3);   // the first number is done with
+  // the two questions
+  set('q1', t < 11.1 || t > 17 ? { o: 0 } : along(t, [[11.1, { y: 400 }], [11.9, {}], [16.4, {}], [17, { x: -560 }]]));
+  set('q2', t < 20.4 || t > 30.4 ? { o: 0 } : along(t, [[20.4, { y: 460 }], [21.2, {}], [29.7, {}], [30.3, { y: 460 }]]));
+  const typed1 = t >= 13.9, typed2 = t >= 26, picked = t >= 22.55, monthly = t >= 24.15;
+  $('f1').textContent = typed1 ? $('c1').textContent : 'e.g. 6,00,000'; $('f1').style.cssText = typed1 ? 'color:#f4f3ee;font-weight:800' : '';
+  $('f2').textContent = typed2 ? $('c2').textContent : ''; $('f2').style.cssText = 'margin:0;color:#f4f3ee;font-weight:800';
+  $('o1').className = picked ? 'opt on' : 'opt'; $('yr').className = monthly ? '' : 'on'; $('mo').className = monthly ? 'on' : '';
+  const push = Math.sin(Math.PI * part(t, 28.55, 28.9)) * 5; $('go').style.transform = `translateY(${push.toFixed(2)}px)`; $('go').style.boxShadow = `0 ${(5 - push).toFixed(2)}px 0 #000`;
+  now += [typed1, typed2, picked, monthly, push.toFixed(2)];
+  if (fly2) { set('c1', fly(t, 12.9, 13.9, fly1)); set('c2', fly(t, 25, 26, fly2)); } else { set('c1', { o: 0 }); set('c2', { o: 0 }); }
+  // the finger
+  if (spots && t > 21.5 && t < 29.4) {
+    const hit = PRESS.find(([a]) => t >= a - .12 && t < a + .5), a = hit ? hit[0] : 0;
+    const spot = along(t, [[21.6, { x: 470, y: 1010 }], [22.35, spots.o1], [23.2, spots.o1], [23.95, spots.mo], [24.5, spots.mo], [25.1, { x: 500, y: 1020 }], [27.6, { x: 500, y: 1020 }], [28.45, spots.go]]);
+    set('tap', { ...spot, s: 1 - .28 * (hit ? Math.sin(Math.PI * part(t, a - .12, a + .18)) : 0), o: 1 - part(t, 29.1, 29.35) });
+    set('ring', hit && t >= a ? { ...spot, s: 1 + 1.3 * land(part(t, a, a + .5)), o: .8 * (1 - part(t, a, a + .5)) } : { o: 0 });
+  } else { set('tap', { o: 0 }); set('ring', { o: 0 }); }
+  // the answer, then help
+  const pop = part(t, 30.5, 31.1), gone = part(t, 36.15, 36.4);
+  set('answer', t < 30.5 || t > 36.4 ? { o: 0 } : { s: .7 + .3 * spring(pop), o: land(part(t, 30.5, 30.75)) * (1 - gone) });
+  const sum = inr(r.inHandMonth * land(part(t, 30.9, 32.3))); $('sum').textContent = sum; now += t > 30.5 && t < 36.4 ? sum : '';
+  set('share', t < 36.4 ? inOut(t, 32.7, 36.4) : { o: 0 }); set('say', t > 36.4 && t < 41.3 ? inOut(t, 36.9, 41.3, 60) : { o: 0 }); set('reply', t > 38.6 && t < 41.3 ? inOut(t, 39, 41.3, 40) : { o: 0 });
+  return now;
+}
+/* Where the numbers fly from and to, and where the finger taps. */
+Promise.all([500, 700, 800].map(w => document.fonts.load(`${w} 30px "Plus Jakarta Sans"`, '₹a'))).then(() => {
+  const middle = (id, t, dx = 0) => { draw(t); const b = $(id).getBoundingClientRect(); return { x: b.left + b.width / 2 + dx, y: b.top + b.height / 2 }; }, chip = (id, p) => ({ x: p.x - $(id).offsetWidth / 2, y: p.y - $(id).offsetHeight / 2 });
+  fly1 = [chip('c1', middle('n1', 12.9, -34)), chip('c1', middle('f1', 12.9, -14))];
+  fly2 = [chip('c2', middle('n2', 25, -34)), (() => { draw(25); const b = $('f2').parentElement.getBoundingClientRect(); return { x: b.left + 8, y: b.top + b.height / 2 - $('c2').offsetHeight / 2 }; })()];
+  spots = { o1: middle('o1', 24, 90), mo: middle('mo', 24), go: middle('go', 24, 60) };
+  draw(0); window.ready = true;
+});
+</script>
+</body>
+</html>

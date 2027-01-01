@@ -82,6 +82,12 @@ with sync_playwright() as p:
         pg.wait_for_timeout(60)
         r = pg.evaluate(CONTRAST)
         ok(f'{page}: {r["seen"]} pieces of text easy to read', not r['weak'] and r['seen'] > 10, r['weak'])
+    pg.evaluate("location.hash = 'ctc'")
+    pg.click('#watch')
+    pg.wait_for_timeout(300)
+    r = pg.evaluate(CONTRAST)
+    ok('the how-to window: easy to read, on the same dark colour', not r['weak'] and pg.evaluate("getComputedStyle(how).backgroundColor") == 'rgb(13, 15, 20)', r['weak'])
+    pg.click('#howClose')
     ok('nothing is saved in the browser', pg.evaluate("localStorage.length") == 0)
     for w in (320, 360, 1000, 1440):
         pg = new(w, 800, 'light')

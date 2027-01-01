@@ -2,9 +2,11 @@
 Run: python3 tests/pages.py"""
 
 import math, re, sys
+from pathlib import Path
 from playwright.sync_api import sync_playwright
 from helpers import PROBE, URL, serve
 
+ROOT = Path(__file__).resolve().parent.parent
 PAGES = ['start', 'ctc', 'compare', 'parts', 'later', 'tax', 'itr']
 # The words a letter uses. They belong in small text, after the everyday words.
 OFFICIAL = re.compile(r'\b(PF|CTC|HRA|ESI|NPS|RSUs?|ESOPs?|TDS|LTA|80C|gratuity|regimes?|basic pay|fixed pay|joining bonus|professional tax|Form \d+)\b', re.I)
@@ -59,12 +61,14 @@ def kept(paid, fixed, basic):  # everything paid in the first year, after tax an
 
 with sync_playwright() as p:
     b = p.chromium.launch()
-    errs = []
+    errs, fetched = [], []
 
     def new(w=360, h=740, hash_='#ctc', scheme='light'):
         pg = b.new_context(viewport={'width': w, 'height': h}, color_scheme=scheme).new_page()
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
+        fetched.clear()
+        pg.on('request', lambda r: fetched.append(r.url.split('/')[-1]))
         pg.route('**/*', serve)
         pg.goto(URL + hash_)
         pg.wait_for_timeout(400)
@@ -93,6 +97,7 @@ with sync_playwright() as p:
         f = 600000 - 30000 - pf * 12 - w * 15 / 26
     bank, save, bonus = round(hand(f, f / 2)), pf * 2, 2500
     stay = 50000 - bank - save - bonus
+    riya = [f'₹{x:,}' for x in (600000 // 100000, round(f / 12), round(f / 24), bank)][1:]  # also shown in the how-to video
     pg = new(360, 740, '')
     on = lambda: pg.inner_text('#tale .talk > .on')
     lit = lambda: pg.locator('#tiles i.in').count()
@@ -285,6 +290,55 @@ with sync_playwright() as p:
     pg.click('#example')
     pg.wait_for_timeout(300)
     ok("Riya's offer gives the same number as her story", n(T('rHand')) == bank and 'owe no income tax' in T('rExtra') and 'left' not in T('rExtra'), T('rHand') + ' ' + T('rExtra'))
+    print('--- How-to video')
+    film, cover = ROOT / 'how-to.mp4', ROOT / 'how-to.jpg'
+    size = [x.stat().st_size if x.exists() else 0 for x in (film, cover)]
+    ok('the video and its cover are small enough for a phone', 0 < size[0] < 5e6 and 0 < size[1] < 1e5, size)
+    told = film.read_bytes() if film.exists() else b''
+    ok("the video has Riya's numbers of today. If not, film it again: python3 video/render.py", all(x.encode() in told for x in riya), riya)
+    site, script = pg.content(), (ROOT / 'video' / 'film.html').read_text(encoding='utf8')
+    same_words = ["What's your yearly package?", 'Which pay does your letter show?', 'Pay that comes every month', 'Only the main part of it', 'Show my pay', 'In your bank each month']
+    ok('the video uses the same words as the page', all(x in site and x in script for x in same_words), [x for x in same_words if x not in site or x not in script])
+    pg = new()
+    state = lambda: pg.evaluate("()=>({open:how.open,paused:film.paused,at:film.currentTime,long:film.duration,size:[film.videoWidth,film.videoHeight],ready:film.readyState,error:film.error?.message,focus:document.activeElement.id})")
+    low = lambda i: box(i)['y'] + box(i)['height']
+    offered = V('watch') and low('watch') <= 740
+    ok('the page offers it on the first screen', offered and 'Watch how' in T('watch') and not state()['open'], offered and state())
+    ok('nobody downloads it before the tap', not [x for x in fetched if 'how-to' in x], [x for x in fetched if 'how-to' in x])
+    if offered:
+        ok('phone: the first box is still on the first screen', low('ctcIn') <= 740, low('ctcIn'))
+        pg.click('#watch')
+        pg.wait_for_timeout(1500)
+        s = state()
+        ok('a tap opens it and it plays', s['open'] and not s['paused'] and s['at'] > 0.3 and s['size'] == [1080, 1920] and not s['error'], s)
+        ok('the tap brings the video and its cover', {'how-to.mp4', 'how-to.jpg'} <= set(fetched))
+        ok('the button says how long it is', f"{round(s['long'] or 0)} seconds" in T('watch'), (s['long'], T('watch')))
+        ok('the steps are there in words too', all(x in T('howSteps') for x in ('CTC', 'fixed pay, base pay or gross salary', 'Show my pay', 'HR')), T('howSteps'))
+        pg.click('#howMine')
+        pg.wait_for_timeout(100)
+        s = state()
+        ok('"Now try mine" closes it, stops it and goes to the first box', not s['open'] and s['paused'] and s['focus'] == 'ctcIn', s)
+        pg.click('#watch')
+        pg.wait_for_timeout(300)
+        ok('it starts again from the beginning', state()['at'] < 1 and not state()['paused'], state())
+        pg.keyboard.press('Escape')
+        pg.wait_for_timeout(100)
+        ok('Escape closes it and goes back to the button', not state()['open'] and state()['paused'] and state()['focus'] == 'watch', state())
+        nav('parts')
+        nav('ctc')
+        pg.click('#watch')
+        pg.go_back()
+        pg.wait_for_timeout(200)
+        ok('going back closes it, and the page still works', not state()['open'] and state()['paused'] and pg.is_visible('main[data-page=parts]'), state())
+        nav('ctc')
+        ok('and the menu too', pg.is_visible('main[data-page=ctc]'))
+        for w, h in [(320, 568), (360, 640), (412, 915), (740, 360), (768, 1000), (1280, 720), (1440, 900)]:
+            pg = new(w, h)
+            pg.click('#watch')
+            pg.wait_for_timeout(250)
+            v, m = box('film'), box('howMine')
+            inside = all(r['x'] >= 0 and r['y'] >= 0 and r['x'] + r['width'] <= w and r['y'] + r['height'] <= h for r in (v, m))
+            ok(f'{w}x{h}: the whole video and the button under it are on the screen', inside and v['height'] > min(300, h * 0.7) and not pg.evaluate(PROBE)['bad'], (v, m, pg.evaluate(PROBE)['bad']))
     pg = pg2
     print('--- Compare offers')
     mine = n(T('rHand'))

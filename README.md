@@ -11,7 +11,7 @@ There's no login. What people type stays in their browser and isn't saved.
 | Page | What it answers |
 | --- | --- |
 | Start here | What happened to Riya's ₹6 lakh? A one-minute story with one idea on each screen and nothing to type. |
-| Your salary | How much of my package reaches my bank each month? It asks for the monthly or basic pay, because the package alone can't tell. |
+| Your salary | How much of my package reaches my bank each month? It asks for the monthly or basic pay, because the package alone can't tell. A 45-second video shows what to do. |
 | Compare offers | Which of two offers pays more every month, and over the first year? |
 | Parts of pay | What does each part mean, when is it paid, and is it taxed? |
 | Money later | How much savings, thank-you money and pension will I get, and when can I take it? |
@@ -67,6 +67,8 @@ Don't edit `index.html` by hand, because the next build replaces it.
 | `src/sources.js` | Links to where the rules come from |
 | `src/app.js` | What happens when someone types or taps |
 | `src/hot.html` | Only used when the page is open inside Claude |
+| `how-to.mp4`, `how-to.jpg` | The video on the salary page, and its first picture. Keep both next to `index.html`. |
+| `video/` | What the video is made from |
 
 ## Check it
 
@@ -90,6 +92,17 @@ python3 tests/looks.py
 
 `pages.py` uses every page at phone and laptop sizes. `looks.py` checks the colours, the logo and that all text is easy to read.
 
+## Film the video again
+
+The video shows Riya's numbers, which come from `src/calc.js`, and the same words as the salary page. If either changes, `tests/pages.py` asks you to film it again. You need Playwright, Pillow and ffmpeg.
+
+```
+python3 video/stills.py
+python3 video/render.py
+```
+
+The first draws twelve moments in `video/stills.png` so you can look before you film. The second makes `how-to.mp4` and `how-to.jpg` in about a minute. Captions, movement and timing are all in `video/film.html`.
+
 ## Update it every year
 
 The rules are for income from April 2026 to March 2027. They were checked on 1 January 2027. After each Budget, or when a rate changes, update these:
@@ -100,7 +113,7 @@ The rules are for income from April 2026 to March 2027. They were checked on 1 J
 - **ITR forms and dates:** `FORMS` in `src/lists.js`, and `src/itr.html`
 - **The year and the date of the last check:** `src/ctc.html` and `src/foot.html`
 
-Then change the tests to match the new rules and run them.
+Then film the video again, change the tests to match the new rules, and run them.
 
 ## Before anyone relies on it
 
