@@ -127,6 +127,7 @@ with sync_playwright() as p:
         ok('and stays open', seen()['page'] == 'ctc')
         put('ctcIn', '12 lakh')
         pg.click('#watch')
+        pg.wait_for_timeout(100)  # the browser changes the page just after the tap
         pg.clock.run_for(1500)
         s = seen()
         ok('Watch demo plays it again from step 1', s['page'] == 'start' and s['step'] == 1 and s['done'][0] < 0.3, s)
@@ -135,6 +136,7 @@ with sync_playwright() as p:
         s = seen()
         ok('a tap on a step goes to it', s['step'] == 3 and f'₹{bank:,}' in s['out'], s)
         pg.click('#skip')
+        pg.wait_for_timeout(100)
         pg.clock.run_for(200)
         ok('Skip opens the calculator, with what was typed still there', seen()['page'] == 'ctc' and pg.input_value('#ctcIn') == '12,00,000')
         labels = ['Annual CTC', 'Pay stated in your offer letter', 'Fixed pay', 'Basic pay only', 'Yearly', 'Monthly', 'Calculate', 'Monthly in-hand salary']
