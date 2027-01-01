@@ -65,6 +65,10 @@ with sync_playwright() as p:
         )
         == '0,0,1,0,0,1,0,0,1',
     )
+    shared = pg.evaluate(
+        "()=>[document.querySelector('link[rel=icon]')?.href.slice(0,18),document.querySelector('meta[name=description]')?.content.length>60,document.querySelector('meta[property=\"og:title\"]')?.content]"
+    )
+    ok('has a tab icon, and a title and description for sharing', shared == ['data:image/svg+xml', True, 'Package Unpacked'], shared)
     ok('no theme button', pg.locator('#theme').count() == 0 and pg.get_by_text('Theme', exact=True).count() == 0)
     ok('dark on a phone set to light, with light saved earlier', pg.evaluate(GROUND) == dark, pg.evaluate(GROUND))
     pg.evaluate("document.documentElement.dataset.theme = 'light'")

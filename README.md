@@ -80,4 +80,4 @@ Then change the tests to match the new rules and run them.
 
 ## Before anyone relies on it
 
-This is general information, not tax or legal advice. Most of the rules come from expert and news sites, and a CA hasn't checked them yet.
+This is general information, not tax or legal advice. Most of the rules come from expert and news sites, so check them again every year.
