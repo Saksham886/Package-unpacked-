@@ -9,69 +9,69 @@
 </style>
 <main data-page="itr" hidden>
 <section class="pad">
-  <p class="badges"><span class="badge"><i></i>Free on the government site</span></p>
-  <h1>Send your <span class="mark">tax form</span> yourself</h1>
-  <p class="lead">Once a year, you tell the government what you earned and the tax you paid. The form is called an ITR, or income tax return. You send it on <a href="https://www.incometax.gov.in">incometax.gov.in</a>.</p>
-  <div class="jump"><button class="pill" type="button" data-to="i-form">Pick your form</button><button class="pill" type="button" data-to="i-steps">Send it</button><button class="pill" type="button" data-to="i-dates">Dates</button></div>
+  <p class="badges"><span class="badge"><i></i>Free on the official portal</span></p>
+  <h1>How to <span class="mark">file your ITR</span></h1>
+  <p class="lead">An income tax return (ITR) reports your annual income and the tax paid on it. It is filed on <a href="https://www.incometax.gov.in">incometax.gov.in</a>.</p>
+  <div class="jump"><button class="pill" type="button" data-to="i-form">Choose a form</button><button class="pill" type="button" data-to="i-steps">Filing steps</button><button class="pill" type="button" data-to="i-dates">Due dates</button></div>
 </section>
 <section class="pad" id="i-form">
-  <h2>Which form is yours?</h2>
-  <p class="lead">Tick what was true for you this year. Most employees tick nothing.</p>
+  <h2>Which ITR form applies?</h2>
+  <p class="lead">Select everything that applies to you this year. Most salaried employees select nothing.</p>
   <div class="pick">
-    <div class="sign" role="status">Your form<strong id="formName">ITR-1</strong><p id="formSay"></p><p id="formBy" style="font-weight:700;margin-top:2px"></p></div>
-    <fieldset class="ticks" aria-label="What was true for you this year">
-      <label class="tick"><input type="checkbox" id="f-shares"><span>I sold shares, funds, property, gold or crypto<small>Skip this for long-term gains up to ₹1.25 lakh on listed shares or equity funds</small></span></label>
-      <label class="tick"><input type="checkbox" id="f-foreign"><span>I have foreign shares, accounts or income<small>Stock from a foreign parent company counts</small></span></label>
-      <label class="tick"><input type="checkbox" id="f-bigIncome"><span>My total income is above ₹50 lakh</span></label>
-      <label class="tick"><input type="checkbox" id="f-houses"><span>I have income from more than two houses</span></label>
-      <label class="tick"><input type="checkbox" id="f-director"><span>I'm a director, or I hold unlisted shares</span></label>
-      <label class="tick"><input type="checkbox" id="f-esopWait"><span>My startup put off the tax on my shares<small>ESOPs</small></span></label>
-      <label class="tick"><input type="checkbox" id="f-losses"><span>I have losses to carry forward</span></label>
-      <label class="tick"><input type="checkbox" id="f-winnings"><span>I won money from a lottery or betting</span></label>
-      <label class="tick"><input type="checkbox" id="f-nri"><span>I lived outside India for most of the year</span></label>
-      <label class="tick"><input type="checkbox" id="f-business"><span>I also earn from freelancing or a business</span></label>
-      <label class="tick sub" id="subRow" hidden><input type="checkbox" id="f-presumptive"><span>I use the simple scheme, where a fixed share of what I receive counts as profit<small>Sections 44AD and 44ADA in the old numbering</small></span></label>
+    <div class="sign" role="status">Applicable form<strong id="formName">ITR-1</strong><p id="formSay"></p><p id="formBy" style="font-weight:700;margin-top:2px"></p></div>
+    <fieldset class="ticks" aria-label="What applies to you this year">
+      <label class="tick"><input type="checkbox" id="f-shares"><span>Sale of shares, mutual funds, property, gold or crypto<small>Exclude long-term gains up to ₹1.25 lakh on listed shares or equity funds</small></span></label>
+      <label class="tick"><input type="checkbox" id="f-foreign"><span>Foreign shares, accounts or income<small>Includes stock of a foreign parent company</small></span></label>
+      <label class="tick"><input type="checkbox" id="f-bigIncome"><span>Total income above ₹50 lakh</span></label>
+      <label class="tick"><input type="checkbox" id="f-houses"><span>Income from more than two house properties</span></label>
+      <label class="tick"><input type="checkbox" id="f-director"><span>Company directorship or unlisted shares</span></label>
+      <label class="tick"><input type="checkbox" id="f-esopWait"><span>ESOP tax deferred by a startup</span></label>
+      <label class="tick"><input type="checkbox" id="f-losses"><span>Losses to carry forward</span></label>
+      <label class="tick"><input type="checkbox" id="f-winnings"><span>Lottery or betting winnings</span></label>
+      <label class="tick"><input type="checkbox" id="f-nri"><span>Residence outside India for most of the year</span></label>
+      <label class="tick"><input type="checkbox" id="f-business"><span>Freelance or business income</span></label>
+      <label class="tick sub" id="subRow" hidden><input type="checkbox" id="f-presumptive"><span>Presumptive taxation scheme<small>A fixed share of receipts is treated as profit. Earlier sections 44AD and 44ADA</small></span></label>
     </fieldset>
   </div>
-  <h3 style="margin-top:24px">How the four forms differ</h3>
+  <h3 style="margin-top:24px">Comparison of ITR forms</h3>
   <ul class="card rows" id="forms" style="margin-top:10px"></ul>
-  <p class="hint" style="margin-top:12px">These conditions come from the latest forms, for income up to March 2026. We found no new forms for this year's income on 1 January 2027.</p>
+  <p class="hint" style="margin-top:12px">Based on the latest forms, for income up to March 2026. No forms for FY 2026-27 were found as of 1 January 2027.</p>
 </section>
 <section class="pad" id="i-steps">
-  <h2>Send it in seven steps</h2>
+  <h2>Filing in seven steps</h2>
   <div class="filing">
     <ol class="steps">
-      <li class="card"><div><h3>Get your salary and tax certificate</h3><p>HR gives it to you. It's called Form 130, the new name for Form 16.</p></div></li>
-      <li class="card"><div><h3>Check what the tax department has</h3><p>Log in and open Form 168, the new name for Form 26AS. If the tax there doesn't match your certificate, ask HR to fix it first.</p></div></li>
-      <li class="card"><div><h3>Start your return</h3><p>Choose Tax Year 2026-27, pick online filing, then your form.</p></div></li>
-      <li class="card"><div><h3>Check the numbers already filled in</h3><p>Add what's missing, such as savings and FD interest or pay from an earlier job.</p></div></li>
-      <li class="card"><div><h3>Compare the two tax systems</h3><p>The site works out your tax both ways. Choose the lower one.</p></div></li>
-      <li class="card"><div><h3>Pay, or claim your refund</h3><p>If tax is due, pay it on the same site. If too much was cut, the extra comes back to your bank account.</p></div></li>
-      <li class="card"><div><h3>Submit, then e-verify within 30 days</h3><p>Use the OTP sent to your Aadhaar-linked phone. Until then, your return doesn't count as filed.</p></div></li>
+      <li class="card"><div><h3>Obtain Form 130</h3><p>Issued by your employer. It shows your salary and the tax deducted, and replaces Form 16.</p></div></li>
+      <li class="card"><div><h3>Verify Form 168</h3><p>It replaces Form 26AS on the portal. If the tax credits do not match Form 130, ask HR to correct them first.</p></div></li>
+      <li class="card"><div><h3>Start the return</h3><p>Select Tax Year 2026-27, online filing and the applicable form.</p></div></li>
+      <li class="card"><div><h3>Review the pre-filled data</h3><p>Add missing income, such as savings and FD interest or salary from an earlier employer.</p></div></li>
+      <li class="card"><div><h3>Compare the two regimes</h3><p>The portal calculates tax under both. Select the lower one.</p></div></li>
+      <li class="card"><div><h3>Pay the balance or claim a refund</h3><p>Pay any tax due on the portal. Excess tax is refunded to your bank account.</p></div></li>
+      <li class="card"><div><h3>Submit and e-verify within 30 days</h3><p>Use the OTP sent to your Aadhaar-linked mobile number. The return does not count as filed until it is verified.</p></div></li>
     </ol>
     <aside>
-      <div class="card"><h3>Keep these ready</h3><p style="margin-top:4px">PAN linked to Aadhaar, the salary and tax certificate from every company, interest certificates, and your bank account number with IFSC code. For the old tax system, also rent receipts and proofs of insurance, investments and a home loan.</p></div>
-      <div class="drop tip"><h3>Keep your OTP to yourself</h3><p>The tax department doesn't ask for your OTP, password or card details by phone, SMS or email. Anyone who does is trying to cheat you.</p></div>
+      <div class="card"><h3>Documents required</h3><p style="margin-top:4px">PAN linked to Aadhaar, Form 130 from every employer, interest certificates, and bank account number with IFSC. For the old regime, also rent receipts and proof of insurance, investments and home loan.</p></div>
+      <div class="drop tip"><h3>Protect your OTP</h3><p>The Income Tax Department does not ask for an OTP, password or card details by phone, SMS or email. Treat any such request as fraud.</p></div>
     </aside>
   </div>
 </section>
 <section class="pad" id="i-dates">
-  <h2>Dates for April 2026 to March 2027</h2>
+  <h2>Due dates for FY 2026-27</h2>
   <ol class="card when">
-    <li><span class="chip">31 Mar 2027</span>Last day to invest if you use the old tax system</li>
-    <li><span class="chip">15 Jun 2027</span>Your company gives you the certificate (Form 130)</li>
-    <li><span class="chip">31 Jul 2027</span>Last date for ITR-1 and ITR-2</li>
-    <li><span class="chip">31 Aug 2027</span>Last date for ITR-3 and ITR-4 without an audit</li>
-    <li><span class="chip">31 Dec 2027</span>Last date to file late or claim a refund</li>
-    <li><span class="chip">31 Mar 2028</span>Last date to correct a return, with a fee after 31 December</li>
+    <li><span class="chip">31 Mar 2027</span>Last date to invest for old regime deductions</li>
+    <li><span class="chip">15 Jun 2027</span>Form 130 issued by employers</li>
+    <li><span class="chip">31 Jul 2027</span>Due date for ITR-1 and ITR-2</li>
+    <li><span class="chip">31 Aug 2027</span>Due date for ITR-3 and ITR-4 without audit</li>
+    <li><span class="chip">31 Dec 2027</span>Last date for a belated return or refund claim</li>
+    <li><span class="chip">31 Mar 2028</span>Last date for a revised return, with a fee after 31 December</li>
   </ol>
-  <p class="hint" style="margin-top:12px">The government sometimes moves these dates, so check before you file. Late filing for April 2025 to March 2026 closed on 31 December 2026. If you did file, you can correct that return until 31 March 2027, for a fee.</p>
+  <p class="hint" style="margin-top:12px">Due dates may be extended, so confirm them before filing. Belated filing for FY 2025-26 closed on 31 December 2026. Returns already filed can be revised until 31 March 2027, for a fee.</p>
   <div class="grid">
-    <div class="card"><h3>Zero tax still means a return</h3><p style="margin-top:4px">Once your income crosses ₹4 lakh you must file, even if your tax is ₹0.</p></div>
-    <div class="card"><h3>Filing late costs you</h3><p style="margin-top:4px">₹1,000 if your income is up to ₹5 lakh and ₹5,000 above that, plus 1% a month on unpaid tax. You also can't choose the old tax system for that year.</p></div>
-    <div class="card"><h3>Two jobs in one year</h3><p style="margin-top:4px">Tell your new company about your earlier pay. Otherwise both give you the full tax-free limit, and you owe the difference when you file.</p></div>
+    <div class="card"><h3>Filing applies even at zero tax</h3><p style="margin-top:4px">A return is mandatory once income exceeds ₹4 lakh, even if no tax is payable.</p></div>
+    <div class="card"><h3>Late filing</h3><p style="margin-top:4px">The fee is ₹1,000 for income up to ₹5 lakh and ₹5,000 above that, plus 1% a month on unpaid tax. The old regime is not available for a late return.</p></div>
+    <div class="card"><h3>Two employers in one year</h3><p style="margin-top:4px">Declare earlier income to the new employer. Otherwise both apply the full exemption limit, and the shortfall is payable at filing.</p></div>
   </div>
 </section>
-<p class="go"><a class="btn" href="#ctc">Back to your CTC</a></p>
+<p class="go"><a class="btn" href="#ctc">Back to In-hand salary</a></p>
 </main>
 

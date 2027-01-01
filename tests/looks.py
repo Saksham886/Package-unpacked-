@@ -82,12 +82,6 @@ with sync_playwright() as p:
         pg.wait_for_timeout(60)
         r = pg.evaluate(CONTRAST)
         ok(f'{page}: {r["seen"]} pieces of text easy to read', not r['weak'] and r['seen'] > 5, r['weak'])
-    pg.evaluate("location.hash = 'ctc'")
-    pg.click('#watch')
-    pg.wait_for_timeout(300)
-    r = pg.evaluate(CONTRAST)
-    ok('the how-to window: easy to read, on the same dark colour', not r['weak'] and pg.evaluate("getComputedStyle(how).backgroundColor") == 'rgb(13, 15, 20)', r['weak'])
-    pg.click('#howClose')
     ok('nothing is saved in the browser', pg.evaluate("localStorage.length") == 0)
     for w in (320, 360, 1000, 1440):
         pg = new(w, 800, 'light')
@@ -101,8 +95,15 @@ with sync_playwright() as p:
     ok(
         'no movement for people who turn it off',
         still.locator('.out').count() == 3 and still.evaluate("document.getAnimations().length") == 0
-        and still.evaluate("document.getElementById('intro')?.paused && intro.currentTime === 0 && intro.poster.endsWith('how-to.jpg')"),
+        and still.locator('#sLetter').count() == 1,
     )
+    if still.locator('#sLetter').count():
+        look = "()=>[document.getElementById('sLetter').style.cssText,document.getElementById('sOut').style.opacity,location.hash].join()"
+        was = still.evaluate(look)
+        still.wait_for_timeout(700)
+        same = still.evaluate(look) == was
+        still.click('#bSteps li:nth-child(3) button')
+        ok('for them the intro is a still picture of each step, and never moves on by itself', same and still.evaluate("document.getElementById('sOut').style.opacity") == '1' and still.evaluate('location.hash') == '', was)
     ok('no script errors', not errs, errs[:3])
     b.close()
 print('FAILS', len(fails))

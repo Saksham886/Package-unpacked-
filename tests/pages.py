@@ -8,8 +8,9 @@ from helpers import PROBE, URL, serve
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ['start', 'ctc', 'compare', 'parts', 'later', 'tax', 'itr']
-# The words a letter uses. They belong in small text, after the everyday words.
-OFFICIAL = re.compile(r'\b(PF|CTC|HRA|ESI|NPS|RSUs?|ESOPs?|TDS|LTA|80C|gratuity|regimes?|basic pay|fixed pay|joining bonus|professional tax|Form \d+)\b', re.I)
+# Everyday nicknames for payroll terms, and words that make the introduction sound like a video. The site uses neither.
+NICKNAMES = re.compile(r"package(?! unpacked)|thank-you money|welcome money|help with rent|savings in your name|main part|comes every month|small state tax|tax system|health cover|company shares|no sound|seconds", re.I)
+SHORTENED = re.compile(r"\b\w+(n['’]t|['’](re|ll|ve|m))\b|\b(it|that|there|what|here|where)['’]s\b", re.I)
 
 
 def tax(pay):  # separate calculation, new regime
@@ -61,17 +62,19 @@ def kept(paid, fixed, basic):  # everything paid in the first year, after tax an
 
 with sync_playwright() as p:
     b = p.chromium.launch()
-    errs, fetched = [], []
+    errs = []
 
-    def new(w=360, h=740, hash_='#ctc', scheme='light'):
+    def new(w=360, h=740, hash_='#ctc', scheme='light', clock=False):
         pg = b.new_context(viewport={'width': w, 'height': h}, color_scheme=scheme).new_page()
+        if clock:  # then the test moves the time forward, not the wall clock
+            pg.clock.install(time=0)
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' else None)
-        fetched.clear()
-        pg.on('request', lambda r: fetched.append(r.url.split('/')[-1]))
         pg.route('**/*', serve)
         pg.goto(URL + hash_)
         pg.wait_for_timeout(400)
+        if clock:
+            pg.clock.pause_at(1000)
         return pg
 
     pg = new()
@@ -90,63 +93,78 @@ with sync_playwright() as p:
         pg.click(f'nav a[href="#{n_}"]')
         pg.wait_for_timeout(80)
 
-    print('--- Start here: the video')
+    print('--- Overview: the intro')
     f = 500000
     for _ in range(300):
         w, pf, _e = law(f / 12, f / 24)
         f = 600000 - 30000 - pf * 12 - w * 15 / 26
     bank = round(hand(f, f / 2))
-    filmed = [f'₹{x:,}' for x in (round(f / 12), round(f / 24), bank)]  # the example offer, as the video shows it
-    state = lambda v: pg.evaluate("v=>{const e=document.getElementById(v);return{page:[...document.querySelectorAll('main')].filter(m=>!m.hidden).map(m=>m.dataset.page).join(),open:how.open,paused:e?.paused,at:e?.currentTime,long:e?.duration,size:[e?.videoWidth,e?.videoHeight],ready:e?.readyState,error:e?.error?.message,focus:document.activeElement.id||document.activeElement.tagName}}", v)
+    seen = lambda: pg.evaluate("""()=>{const on=id=>{const e=document.getElementById(id);return e&&+getComputedStyle(e).opacity>.9?e.innerText.replace(/\\s+/g,' '):''},li=[...document.querySelectorAll('#bSteps li')];
+      return{page:[...document.querySelectorAll('main')].filter(m=>!m.hidden).map(m=>m.dataset.page).join(),step:li.findIndex(e=>e.classList.contains('on'))+1,done:li.map(e=>+e.style.getPropertyValue('--p')),
+        letter:on('sLetter'),ctc:on('sForm1'),pay:on('sForm2'),out:on('sOut'),sum:on('sList'),focus:document.activeElement.id||document.activeElement.tagName}}""")
     low = lambda i: box(i)['y'] + box(i)['height']
-    SCREENS = [(320, 568), (360, 640), (412, 915), (740, 360), (768, 1000), (1280, 720), (1440, 900)]
-    pg = new(360, 740, '')
-    pg.wait_for_timeout(1300)
-    s = state('intro')
-    plays = s['paused'] is False
-    ok('the site opens on the video, and it plays by itself', plays and s['page'] == 'start' and s['at'] > 0.3 and s['size'] == [1080, 1920] and not s['error'], s)
-    ok('there is nothing to type, and the story is gone', pg.locator('main[data-page=start]').locator('input, select').count() == 0 and 'Riya' not in pg.content())
-    if plays:
+    pg = new(360, 740, '', clock=True)
+    ready = pg.locator('#bSteps li').count() == 3
+    page = pg.locator('main[data-page=start]')
+    ok('it is part of the page: no video player, nothing to type', ready and pg.locator('video').count() == 0 and page.locator('input, select').count() == 0)
+    if ready:
+        pg.clock.run_for(2000)
+        s = seen()
+        ok('step 1 starts by itself: the offer letter', s['page'] == 'start' and s['step'] == 1 and 0 < s['done'][0] < 1 and '₹6,00,000' in s['letter'], s)
+        pg.clock.run_for(5500)
+        s = seen()
+        ok('the CTC is entered', s['step'] == 1 and 'Annual CTC' in s['ctc'] and '6,00,000' in s['ctc'] and not s['letter'], s)
+        pg.clock.run_for(12000)
+        s = seen()
+        ok('step 2: the monthly fixed pay is entered', s['step'] == 2 and s['done'][0] == 1 and f'{round(f / 12):,}' in s['pay'], s)
+        pg.clock.run_for(8000)
+        s = seen()
+        ok('step 3: the in-hand salary, as on the salary page', s['step'] == 3 and f'₹{bank:,}' in s['out'] and bank == 40819 and 'Employee PF' in s['sum'] and f'₹{round(f / 12) - bank:,}' in s['sum'], s)
+        pg.clock.run_for(3500)
+        s = seen()
+        ok('when it ends, the calculator opens by itself', s['page'] == 'ctc' and s['focus'] == 'H1' and pg.evaluate('scrollY') == 0, s)
+        pg.clock.run_for(40000)
+        ok('and stays open', seen()['page'] == 'ctc')
+        put('ctcIn', '12 lakh')
+        pg.click('#watch')
+        pg.clock.run_for(1500)
+        s = seen()
+        ok('Watch demo plays it again from step 1', s['page'] == 'start' and s['step'] == 1 and s['done'][0] < 0.3, s)
+        pg.click('#bSteps li:nth-child(3) button')
+        pg.clock.run_for(4000)
+        s = seen()
+        ok('a tap on a step goes to it', s['step'] == 3 and f'₹{bank:,}' in s['out'], s)
         pg.click('#skip')
-        pg.wait_for_timeout(100)
-        s = state('intro')
-        ok('Skip opens the salary page and stops the video', s['page'] == 'ctc' and s['paused'], s)
-        pg.go_back()
-        pg.wait_for_timeout(300)
-        s = state('intro')
-        ok('coming back plays it again from the beginning', s['page'] == 'start' and not s['paused'] and s['at'] < 1, s)
-        pg.evaluate('intro.currentTime = intro.duration - 0.5')
-        pg.wait_for_timeout(1500)
-        s = state('intro')
-        ok('when it ends, the salary page opens by itself', s['page'] == 'ctc' and s['paused'] and s['focus'] == 'H1' and pg.evaluate('scrollY') == 0, s)
-        pg = new(360, 740, '')
-        pg.click('#intro', position={'x': 20, 'y': 20})  # a browser only allows full screen after a tap
-        pg.evaluate('intro.requestFullscreen()')
-        pg.wait_for_timeout(400)
-        full = pg.evaluate('document.fullscreenElement?.id')
-        pg.evaluate('intro.currentTime = intro.duration - 0.5; intro.play()')
-        pg.wait_for_timeout(1500)
-        ok('from full screen too', full == 'intro' and state('intro')['page'] == 'ctc' and pg.evaluate('document.fullscreenElement') is None, (full, state('intro')))
-        for w, h in SCREENS:
-            pg = new(w, h, '')
-            v, m = box('intro'), box('skip')
-            inside = all(r['x'] >= 0 and r['y'] >= 0 and r['x'] + r['width'] <= w and r['y'] + r['height'] <= h for r in (v, m))
-            ok(f'{w}x{h}: the whole video and the Skip button are on the first screen', inside and v['height'] > min(300, h * 0.7) and m['height'] >= 48 and not pg.evaluate(PROBE)['bad'], (v, m, pg.evaluate(PROBE)['bad']))
+        pg.clock.run_for(200)
+        ok('Skip opens the calculator, with what was typed still there', seen()['page'] == 'ctc' and pg.input_value('#ctcIn') == '12,00,000')
+        labels = ['Annual CTC', 'Pay stated in your offer letter', 'Fixed pay', 'Basic pay only', 'Yearly', 'Monthly', 'Calculate', 'Monthly in-hand salary']
+        odd = pg.evaluate("ws=>ws.filter(w=>!document.getElementById('stage').textContent.includes(w)||!document.querySelector('main[data-page=ctc]').textContent.includes(w))", labels)
+        ok('it uses the same labels as the calculator', not odd, odd)
+        for w, h in [(320, 568), (360, 640), (375, 553), (412, 915), (740, 360), (768, 1000), (900, 700), (1280, 720), (1440, 900)]:
+            pg = new(w, h, '', clock=True)
+            bad = []
+            for ms in (2500, 5500, 11500, 7500):
+                pg.clock.run_for(ms)
+                out = pg.evaluate("()=>{const s=document.getElementById('stage').getBoundingClientRect();return[...document.querySelectorAll('#set .a')].filter(e=>+getComputedStyle(e).opacity>.9).map(e=>[e.id,e.getBoundingClientRect()]).filter(([,r])=>r.left<s.left-1||r.right>s.right+1||r.top<s.top-1||r.bottom>s.bottom+1).map(([id])=>id)}")
+                bad += out + pg.evaluate(PROBE)['bad']
+            parts = [pg.locator(q).bounding_box() for q in ('#begin h1', '#bSteps', '#stage', '#skip')]
+            fits = all(r['y'] >= 0 and r['y'] + r['height'] <= h + 1 and r['x'] >= 0 and r['x'] + r['width'] <= w for r in parts)
+            ok(f'{w}x{h}: heading, steps, picture and Skip all fit on the first screen', fits and not bad and parts[2]['height'] >= min(200, h * 0.5), ([(round(r['y']), round(r['height'])) for r in parts], bad))
     pg = new()
-    print('--- Your salary')
+    print('--- In-hand salary')
     ok(
         'starts with two questions and no number',
         not V('answer') and not V('rest') and not V('picture') and not V('lineByLine') and not V('payBox') and V('nest'),
     )
     go()
-    ok('asks for the CTC', 'yearly package' in T('askNote'))
+    ok('asks for the CTC', 'annual CTC' in T('askNote'))
     put('ctcIn', '36')
     ok('CTC alone shows nothing', not V('answer'))
     go()
-    ok('asks fixed or basic', 'which pay your letter shows' in T('askNote'))
+    ok('asks fixed or basic', 'pay stated in your offer letter' in T('askNote'))
     pg.check('#kFixed')
     go()
-    ok('asks for the fixed pay', 'comes every month' in T('askNote'))
+    ok('asks for the fixed pay', 'fixed pay' in T('askNote'))
     put('payIn', '14')
     ok('36 lakh CTC, 14 lakh base', n(T('rHand')) == round(hand(1400000, 700000)) == 106842, T('rHand') + ' | ' + T('rShare'))
     ok('the explainer makes room for the answer', not V('nest'))
@@ -187,7 +205,7 @@ with sync_playwright() as p:
         T('vPt') + ' ' + T('sPt'),
     )
     pg.select_option('#state', 'BR')
-    ok('Bihar: says the top rate was used', 'top rate' in T('rNotes'))
+    ok('Bihar: says the top rate was used', 'highest' in T('rNotes'))
     pg.select_option('#state', '')
     put('npsIn', '98000')
     ok('company NPS: month unchanged, shown as its own line', n(T('rHand')) == 106842 and n(T('vNps')) == 98000, T('vNps'))
@@ -196,29 +214,29 @@ with sync_playwright() as p:
     put('npsIn', '')
     nav('later')
     ok(
-        'Money later takes both figures',
+        'PF and gratuity takes both figures',
         pg.input_value('#basicLater') == '58,333' and pg.input_value('#payLater') == '1,16,667',
         T('laterWage'),
     )
     nav('tax')
     ok(
-        "Save tax takes the year's pay, not the CTC",
+        "Tax regimes takes the year's pay, not the CTC",
         pg.input_value('#payTax') == '34,00,000' and n(T('tNew')) == round(tax(3400000)),
     )
     nav('ctc')
     pg.click('.seg label:has(#uMonth)')
     put('payIn', '116667')
-    ok('the same pay typed as a month', abs(n(T('rHand')) - 106842) <= 1 and 'a month' in T('basicLabel'), T('basicLabel'))
+    ok('the same pay typed as a month', abs(n(T('rHand')) - 106842) <= 1 and 'month' in T('basicLabel'), T('basicLabel'))
     pg.click('.seg label:has(#uYear)')
     put('payIn', '40 lakh')
     go()
-    ok('fixed above CTC is refused', 'more than your package' in T('askNote') and not V('answer') and V('rest'))
+    ok('fixed above CTC is refused', 'exceeds the CTC' in T('askNote') and not V('answer') and V('rest'))
     put('payIn', '14,00,000')
     put('stocks', '30 lakh')
     go()
     ok(
         'parts above CTC are refused beside those boxes',
-        'more than your package' in T('restNote')
+        'exceed the CTC' in T('restNote')
         and not V('askNote')
         and pg.evaluate("document.activeElement.closest('#rest')!==null"),
     )
@@ -235,7 +253,7 @@ with sync_playwright() as p:
     )
     ok(
         'small pay: bonus by law and ESI are explained',
-        '8.33%' in T('rNotes') and 'medical cover (ESI)' in T('rNotes'),
+        '8.33%' in T('rNotes') and 'ESI of' in T('rNotes'),
         T('rNotes').replace('\n', ' / '),
     )
     pg.click('#more summary')
@@ -251,7 +269,7 @@ with sync_playwright() as p:
         not V('answer') and V('rest') and V('noneRow') and not V('basicBox'),
     )
     go()
-    ok('says why', "can't tell" in T('restNote'), T('restNote'))
+    ok('says why', 'not enough' in T('restNote'), T('restNote'))
     put('bonus', '1 lakh')
     g = 15 / 26 / 12
     wages = 1100000 / (2 + g)
@@ -280,60 +298,13 @@ with sync_playwright() as p:
     pg = new()
     pg.click('#example')
     pg.wait_for_timeout(300)
-    ok('the example gives the same number as the video', 'example' in T('example') and n(T('rHand')) == bank and 'owe no income tax' in T('rExtra') and 'left' not in T('rExtra'), T('rHand') + ' ' + T('rExtra'))
-    print('--- Watch demo: the video again')
-    film, cover = ROOT / 'how-to.mp4', ROOT / 'how-to.jpg'
-    size = [x.stat().st_size if x.exists() else 0 for x in (film, cover)]
-    ok('the video and its cover are small enough for a phone', 0 < size[0] < 5e6 and 0 < size[1] < 1e5, size)
-    told = film.read_bytes() if film.exists() else b''
-    ok('the video has the right numbers. If not, film it again: python3 video/render.py', all(x.encode() in told for x in filmed), filmed)
-    site, script = pg.content(), (ROOT / 'video' / 'film.html').read_text(encoding='utf8')
-    same_words = ["What's your yearly package?", 'Which pay does your letter show?', 'Pay that comes every month', 'Only the main part of it', 'Show my pay', 'In your bank each month']
-    ok('the video uses the same words as the page', all(x in site and x in script for x in same_words), [x for x in same_words if x not in site or x not in script])
-    pg = new()
-    offered = V('watch') and low('watch') <= 740
-    ok('the page offers it on the first screen', offered and 'Watch demo' in T('watch') and not state('film')['open'], offered and state('film'))
-    ok('nobody downloads it before the tap', not [x for x in fetched if 'how-to' in x], [x for x in fetched if 'how-to' in x])
-    if offered:
-        ok('phone: the first box is still on the first screen', low('ctcIn') <= 740, low('ctcIn'))
-        pg.click('#watch')
-        pg.wait_for_timeout(1500)
-        s = state('film')
-        ok('a tap opens it and it plays', s['open'] and not s['paused'] and s['at'] > 0.3 and s['size'] == [1080, 1920] and not s['error'], s)
-        ok('the tap brings the video and its cover', {'how-to.mp4', 'how-to.jpg'} <= set(fetched))
-        ok('the button says how long it is', f"{round(s['long'] or 0)} seconds" in T('watch'), (s['long'], T('watch')))
-        ok('the steps are there in words too', all(x in T('howSteps') for x in ('CTC', 'fixed pay, base pay or gross salary', 'Show my pay', 'HR')), T('howSteps'))
-        pg.click('#howMine')
-        pg.wait_for_timeout(100)
-        s = state('film')
-        ok('"Now try mine" closes it, stops it and goes to the first box', not s['open'] and s['paused'] and s['focus'] == 'ctcIn', s)
-        pg.click('#watch')
-        pg.wait_for_timeout(300)
-        ok('it starts again from the beginning', state('film')['at'] < 1 and not state('film')['paused'], state('film'))
-        pg.keyboard.press('Escape')
-        pg.wait_for_timeout(100)
-        ok('Escape closes it and goes back to the button', not state('film')['open'] and state('film')['paused'] and state('film')['focus'] == 'watch', state('film'))
-        nav('parts')
-        nav('ctc')
-        pg.click('#watch')
-        pg.go_back()
-        pg.wait_for_timeout(200)
-        ok('going back closes it, and the page still works', not state('film')['open'] and state('film')['paused'] and pg.is_visible('main[data-page=parts]'), state('film'))
-        nav('ctc')
-        ok('and the menu too', pg.is_visible('main[data-page=ctc]'))
-        for w, h in SCREENS:
-            pg = new(w, h)
-            pg.click('#watch')
-            pg.wait_for_timeout(250)
-            v, m = box('film'), box('howMine')
-            inside = all(r['x'] >= 0 and r['y'] >= 0 and r['x'] + r['width'] <= w and r['y'] + r['height'] <= h for r in (v, m))
-            ok(f'{w}x{h}: the whole video and the button under it are on the screen', inside and v['height'] > min(300, h * 0.7) and not pg.evaluate(PROBE)['bad'], (v, m, pg.evaluate(PROBE)['bad']))
+    ok('the sample figures give the same result as the intro', 'ample' in T('example') and n(T('rHand')) == bank and 'No income tax' in T('rExtra') and 'remains' not in T('rExtra'), T('rHand') + ' ' + T('rExtra'))
     pg = pg2
     print('--- Compare offers')
     mine = n(T('rHand'))
     nav('compare')
     ok(
-        'offer A starts as the offer from the first page',
+        'offer A starts as the offer from the In-hand salary page',
         pg.input_value('#aCtc') == '14,00,000' and pg.input_value('#aPay') == '14,00,000' and V('aFrom') and not V('vsOut'),
     )
     put('bCtc', '12')
@@ -345,13 +316,13 @@ with sync_playwright() as p:
     cmp()
     ok(
         "asks for offer A's CTC",
-        "offer A's package" in T('vsNote') and pg.evaluate('document.activeElement.id') == 'aCtc',
+        'annual CTC for offer A' in T('vsNote') and pg.evaluate('document.activeElement.id') == 'aCtc',
         T('vsNote'),
     )
     put('aCtc', '36')
     put('aPay', '14')
     cmp()
-    ok('then for offer B', "offer B's package" in T('vsNote'))
+    ok('then for offer B', 'annual CTC for offer B' in T('vsNote'))
     put('bCtc', '22')
     put('bPay', '20')
     A, B = hand(1400000, 700000), hand(2000000, 1000000)
@@ -365,10 +336,10 @@ with sync_playwright() as p:
         f'Offer B pays ₹{round(B) - round(A):,} more' in T('vsSay'),
         T('vsSay'),
     )
-    ok('says its CTC is smaller', '14 lakh smaller' in T('vsMore'), T('vsMore'))
+    ok('says its CTC is smaller', '14 lakh lower' in T('vsMore'), T('vsMore'))
     ok(
         'names no first-year winner while 21 lakh of offer A is unexplained',
-        'depends on the ₹21.29 lakh of offer A' in T('vsMore') and 'gives' not in T('vsMore') and 'first-year' in T('vsNotes'),
+        'depends on the ₹21.29 lakh of offer A' in T('vsMore') and 'worth' not in T('vsMore') and 'first-year' in T('vsNotes'),
         T('vsMore'),
     )
     put('aBonus', '2')
@@ -383,35 +354,35 @@ with sync_playwright() as p:
     )
     ok(
         'warns about the one-time bonus and the stocks',
-        'paid once' in T('vsNotes') and "aren't cash" in T('vsNotes'),
+        'paid once' in T('vsNotes') and 'not cash' in T('vsNotes'),
         T('vsNotes').replace('\n', ' / '),
     )
     ok('nothing spills over', not pg.evaluate(PROBE)['bad'], pg.evaluate(PROBE)['bad'])
     put('bPay', '166667')
-    ok("a month's pay in a yearly box is caught", "one month's pay" in T('vsNote') and not V('vsOut'), T('vsNote'))
+    ok("a month's pay in a yearly box is caught", 'monthly figure' in T('vsNote') and not V('vsOut'), T('vsNote'))
     put('bPay', '25')
-    ok('fixed pay above the CTC is refused', 'more than its package' in T('vsNote') and not V('vsOut'), T('vsNote'))
+    ok('fixed pay above the CTC is refused', 'exceeds its CTC' in T('vsNote') and not V('vsOut'), T('vsNote'))
     put('bPay', '20')
     put('bStock', '9')
-    ok('parts above the CTC are refused', 'more than its package' in T('vsNote') and not V('vsOut'), T('vsNote'))
+    ok('parts above the CTC are refused', 'exceed its CTC' in T('vsNote') and not V('vsOut'), T('vsNote'))
     put('bStock', '')
     put('bCtc', '36')
     put('bPay', '14')
     put('bBonus', '2')
     put('bJoin', '3')
     put('bStock', '15')
-    ok('the same offer twice is level', 'the same' in T('vsSay'), T('vsSay'))
+    ok('the same offer twice is level', 'equal' in T('vsSay'), T('vsSay'))
     pg = new(360, 740, '#compare')
     put('aCtc', '12')
     pg.check('#aBasic')
     put('aPay', '5')
-    ok('basic pay is named', 'Basic pay' in T('aPayK') and 'Main part' in T('aPayL'))
+    ok('basic pay is named', T('aPayL') == 'Basic pay')
     cmp()
-    ok('basic pay alone needs the rest', "can't tell" in T('vsNote'), T('vsNote'))
+    ok('basic pay alone needs the rest', 'not enough' in T('vsNote'), T('vsNote'))
     put('aBonus', '1')
     put('bCtc', '12')
     put('bPay', '11')
-    ok('basic pay route matches the first page', abs(n(T('vsMonthA')) - hand(fx, 500000)) <= 1, T('vsMonthA'))
+    ok('basic pay route matches the In-hand salary page', abs(n(T('vsMonthA')) - hand(fx, 500000)) <= 1, T('vsMonthA'))
     pg = new(360, 740, '#compare')
     pg.click('#vsExample')
     pg.wait_for_timeout(500)
@@ -450,7 +421,7 @@ with sync_playwright() as p:
         == [round(box('b' + i)['y']) for i in ('Ctc', 'Pay', 'Stock')],
         (box('aCtc')['y'], box('bCtc')['y']),
     )
-    print('--- Pay parts')
+    print('--- CTC components')
     pg = new(360, 740, '#parts')
     ok(
         'starts with what comes every month',
@@ -459,9 +430,9 @@ with sync_playwright() as p:
         and 'by the 7th' in T('partList'),
     )
     tagOf = lambda name: pg.inner_text(f'#partList li:has(> b:text-is("{name}")) .tag')
-    ok('HRA is taxed in the new regime', tagOf('Help with rent') == 'Taxed')
+    ok('HRA is taxed in the new regime', tagOf('House rent allowance (HRA)') == 'Taxable')
     pg.click('.seg label:has(#regOld)')
-    ok('and partly tax-free in the old', tagOf('Help with rent') == 'Partly taxed' and tagOf('Main part of your pay') == 'Taxed')
+    ok('and partly tax-free in the old', tagOf('House rent allowance (HRA)') == 'Partly taxable' and tagOf('Basic pay') == 'Taxable')
     for key, count in [('once', 9), ('shares', 4), ('later', 5), ('never', 8), ('all', 35)]:
         pg.click(f'.filters label:has(#w-{key})')
         ok(
@@ -470,11 +441,11 @@ with sync_playwright() as p:
             and pg.locator('#partList .group').count() == (5 if key == 'all' else 1),
         )
     ok('the count is right', '35' in T('partCount'))
-    print('--- Money later')
+    print('--- PF and gratuity')
     pg = new(360, 740, '#later')
     ok('starts by asking', not V('laterOut'), T('laterAsk'))
     put('basicLater', '18000')
-    ok('basic pay alone asks for fixed pay', V('laterOut') and 'Add all of your pay' in T('laterWage'))
+    ok('basic pay alone asks for fixed pay', V('laterOut') and 'Enter fixed pay' in T('laterWage'))
     put('payLater', '60000')
     pg.evaluate("()=>{years.value=10;years.dispatchEvent(new Event('input',{bubbles:true}))}")
     ok(
@@ -488,12 +459,12 @@ with sync_playwright() as p:
     pg.check('#fixedTerm')
     ok('unless it is a fixed-term contract', n(T('grBig')) == round(31500 * 15 / 26), T('grBig') + ' ' + T('grSay'))
     put('basicLater', '70000')
-    ok('basic above fixed is refused', not V('laterOut') and "can't be more" in T('laterAsk'))
-    print('--- Save tax')
+    ok('basic above fixed is refused', not V('laterOut') and 'cannot exceed' in T('laterAsk'))
+    print('--- Tax regimes')
     pg = new(360, 740, '#tax')
     ok('starts with one question', not V('taxOut') and V('payTax') and not V('rent'))
     put('payTax', '9')
-    ok('and works on its own', V('taxOut') and 'no income tax' in T('taxB'))
+    ok('and works on its own', V('taxOut') and 'no tax' in T('taxB'))
     ok(
         'phone: the answer is close to the question',
         box('taxOut')['y'] - box('payTax')['y'] < 330,
@@ -513,7 +484,7 @@ with sync_playwright() as p:
         n(T('tOld')) == round(old(2000000, base + 50000 + 36000)) and n(T('tNew')) == round(tax(2000000)),
         T('tOld'),
     )
-    print('--- File ITR')
+    print('--- ITR filing')
     pg = new(360, 740, '#itr')
     ok('most people need ITR-1', T('formName') == 'ITR-1')
     pg.check('#f-esopWait')
@@ -582,13 +553,23 @@ with sync_playwright() as p:
             f'old link #{was} opens {now}',
             q.evaluate("()=>[...document.querySelectorAll('main')].filter(m=>!m.hidden).map(m=>m.dataset.page).join()") == now,
         )
-    pg.click('#w-all', force=True) if pg.is_visible('#w-all') else None
-    big = pg.evaluate("""()=>{const out=[],words=e=>{const c=e.cloneNode(true);c.querySelectorAll('small,.aka,.hint,input,select,output,svg,ul,dl,p').forEach(x=>x.remove());return c.textContent.trim().replace(/\\s+/g,' ')};
-      for(const e of document.querySelectorAll('main :is(h1,h2,h3,legend,label,thead th,tbody th,.rows li > b,.lines li,.facts b,.key li,.nest b,.chips span,.legend span,summary,#map text.n)')){if(e.closest('#words,#askHr,#forms,.sign'))continue;out.push(words(e))}return out.filter(Boolean)}""")
-    wrong = sorted({x for x in big if OFFICIAL.search(x)})
-    ok(f'everyday words come first in all {len(big)} headings, labels and rows', not wrong, wrong)
-    small = pg.evaluate("()=>[...document.querySelectorAll('.aka')].map(e=>parseFloat(getComputedStyle(e).fontSize))")
-    ok('the official words are there, in small text', len(small) > 25 and max(small) <= 15, (len(small), max(small or [0])))
+    said = []
+    for page in PAGES:  # everything a page can show, hidden parts included, before and after sample figures
+        said.append(pg.evaluate(f"document.querySelector('main[data-page={page}]').textContent + document.querySelector('footer').textContent + document.querySelector('#head').textContent"))
+    pg.evaluate("location.hash='ctc'")
+    pg.click('#example')
+    pg.evaluate("location.hash='compare'")
+    pg.click('#vsExample')
+    for w_ in ('regOld', 'w-all'):
+        pg.evaluate(f"document.getElementById('{w_}').click()")
+    said += [pg.evaluate("[...document.querySelectorAll('main')].map(m=>m.textContent).join(' ')")]
+    code = re.sub(r'https?://\S+|/\*.*?\*/|//[^\n]*', '', (ROOT / 'index.html').read_text(encoding='utf8'), flags=re.S)  # messages too, without links and comments
+    nick = sorted({m.group(0) for t in [*said, code] for m in NICKNAMES.finditer(t.replace('Package Unpacked', ''))})
+    ok('standard payroll terms, with no nicknames left', not nick, nick)
+    short = sorted({m.group(0) for t in said for m in SHORTENED.finditer(t)})
+    ok('formal wording: nothing like "it\'s" or "don\'t"', not short, short)
+    names = pg.evaluate("[...document.querySelectorAll('#nav a')].map(a=>a.textContent)")
+    ok('the menu uses professional names', names == ['Overview', 'In-hand salary', 'Compare offers', 'CTC components', 'PF and gratuity', 'Tax regimes', 'ITR filing'], names)
     links = pg.evaluate("()=>[...document.querySelectorAll('a')].map(a=>a.getAttribute('href'))")
     inside = {l[1:] for l in links if l.startswith('#')}
     ok('inside links all lead to a page', inside <= set(PAGES), inside - set(PAGES))

@@ -16,119 +16,102 @@ select{display:block;width:100%;height:50px;margin-top:6px;padding:0 40px 0 14px
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chips span{padding:3px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:14px;font-weight:600}.n2 .chips span{background:none;border-color:currentColor;color:inherit}
 .lines{margin-top:8px}.lines li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 14px;padding:11px 0;border-top:1.5px solid var(--line);font-weight:600;color:var(--ink)}.lines output{font-variant-numeric:tabular-nums;font-weight:700}.lines small{grid-column:1/-1}.lines li:last-child{padding-bottom:0}.lines .sum{border-top-color:var(--edge);font-weight:800;font-size:17px;padding-bottom:0}.lines .sum output{font-weight:800}
 .tip{margin-top:14px}.tip p{margin-top:4px;max-width:78ch}
-.watch{gap:12px;margin-top:16px;padding:8px 18px 8px 9px;border-radius:14px;text-align:left}.watch svg{flex:none}.watch span{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
-html:has(#how[open]){overflow:hidden}#how{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:10px 16px 28px;border:0;background:var(--bg);color:var(--text);overscroll-behavior:contain}#how[open]{display:grid;gap:14px;align-content:start;justify-items:center}#how::backdrop{background:rgb(4 5 8/.84)}
-.howTop{display:flex;align-items:center;justify-content:space-between;width:100%}.howTop h2{font-size:22px}.howTop .btn{min-height:44px;padding:0 16px}#film{display:block;height:min(100dvh - 154px,(100vw - 32px)*16/9);aspect-ratio:9/16;object-fit:cover;border:1.5px solid var(--line);border-radius:18px;background:var(--card)}#howMine{width:100%;min-height:54px;font-size:17px}
-#howSteps{width:100%}.steps3{display:grid;gap:12px;margin:12px 0}.steps3 li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}.steps3 i{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#fde047;color:#111318;font-style:normal;font-weight:800;font-size:15px}
-@media(min-width:700px){#how{width:min(100% - 32px,860px);height:fit-content;max-height:calc(100dvh - 20px);margin:auto;padding:22px;border:1.5px solid var(--edge);border-radius:26px}#how[open]{grid-template:"film top" auto "film steps" auto "film mine" 1fr/auto minmax(0,1fr);gap:18px 36px;justify-items:start}#film{grid-area:film;height:min(100dvh - 68px,640px)}.howTop{grid-area:top}#howSteps{grid-area:steps}#howMine{grid-area:mine;width:auto;align-self:start}}
-@media(min-width:700px) and (max-height:520px){#how[open]{grid-template:"film top" auto "film mine" auto "film steps" 1fr/auto minmax(0,1fr);gap:10px 28px}}
+.watch{gap:12px;margin-top:16px;padding:8px 20px 8px 9px;border-radius:14px}.watch svg{flex:none}
 </style>
 <main data-page="ctc" hidden>
 <section class="pad hero" id="hero">
   <form id="ask" novalidate>
     <div class="intro">
-      <p class="badges"><span class="badge"><i></i>No login, nothing sent</span><span class="badge alt">Rules for 2026-27</span></p>
-      <h1>How much will <span class="mark">reach your bank</span>?</h1>
-      <p class="lead">Your package alone can't tell you that. Answer two questions from your offer letter.</p>
-      <button class="btn watch" id="watch" type="button"><svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#facc15"/><path d="M11.4 8.7v12.6L21.8 15z" fill="#111318"/></svg><span>Watch demo <small>45 seconds, no sound</small></span></button>
+      <p class="badges"><span class="badge"><i></i>No login, no data stored</span><span class="badge alt">FY 2026-27</span></p>
+      <h1>Calculate your <span class="mark">in-hand salary</span></h1>
+      <p class="lead">CTC alone does not determine take-home pay. Enter two figures from your offer letter.</p>
+      <a class="btn watch" id="watch" href="#start"><svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#facc15"/><path d="M11.4 8.7v12.6L21.8 15z" fill="#111318"/></svg>Watch demo</a>
     </div>
     <div class="drop ask">
-      <div><h3><i>1</i><label for="ctcIn">What's your yearly package?</label></h3><p class="aka under">Your letter calls it CTC, or cost to company</p>
+      <div><h3><i>1</i><label for="ctcIn">Annual CTC</label></h3><p class="aka under">Cost to company, as stated in your offer letter</p>
         <div class="money"><span aria-hidden="true">₹</span><input id="ctcIn" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6,00,000"></div></div>
-      <div><h3><i>2</i><span id="q2">Which pay does your letter show?</span></h3>
+      <div><h3><i>2</i><span id="q2">Pay stated in your offer letter</span></h3>
         <div class="opts" role="radiogroup" aria-labelledby="q2">
-          <label class="tick"><input type="radio" name="know" id="kFixed" value="fixed"><span>Pay that comes every month<small>Your letter calls it fixed pay, base pay or gross salary</small></span></label>
-          <label class="tick"><input type="radio" name="know" id="kBasic" value="basic"><span>Only the main part of it<small>Your letter calls it basic pay</small></span></label>
+          <label class="tick"><input type="radio" name="know" id="kFixed" value="fixed"><span>Fixed pay<small>Paid every month. Also called base pay or gross salary</small></span></label>
+          <label class="tick"><input type="radio" name="know" id="kBasic" value="basic"><span>Basic pay only<small>The core component of fixed pay</small></span></label>
         </div>
-        <div id="payBox" hidden><label for="payIn">How much is it?<span class="aka" id="payLabel"></span></label>
-          <div class="with"><input id="payIn" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5,20,000"><div class="seg" role="radiogroup" aria-label="Is that for a year or a month?"><label><input type="radio" name="unit" id="uYear" value="year" checked>a year</label><label><input type="radio" name="unit" id="uMonth" value="month">a month</label></div></div></div></div>
-      <div><div class="btns"><button class="btn p" type="submit">Show my pay</button><button class="btn q" id="example" type="button">Try an example</button></div>
+        <div id="payBox" hidden><label for="payIn" id="payLabel">Fixed pay</label>
+          <div class="with"><input id="payIn" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5,20,000"><div class="seg" role="radiogroup" aria-label="Pay period"><label><input type="radio" name="unit" id="uYear" value="year" checked>Yearly</label><label><input type="radio" name="unit" id="uMonth" value="month">Monthly</label></div></div></div></div>
+      <div><div class="btns"><button class="btn p" type="submit">Calculate</button><button class="btn q" id="example" type="button">Use sample figures</button></div>
         <p class="oops" id="askNote" role="alert" hidden></p></div>
     </div>
     <div class="card" id="rest" hidden>
       <h3 id="restHead"></h3><p id="gap"></p>
       <div class="pairs">
-        <label for="basicOpt" id="basicBox">Main part of pay<span class="aka" id="basicLabel">Basic pay a year</span><input id="basicOpt" type="text" inputmode="decimal" autocomplete="off"></label>
-        <label for="bonus">Yearly bonus<span class="aka">Variable pay</span><input id="bonus" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
-        <label for="joining">Welcome money<span class="aka">Joining bonus</span><input id="joining" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
-        <label for="stocks">Company shares<span class="aka">RSU or ESOP, a year</span><input id="stocks" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
-        <label for="npsIn">Retirement savings<span class="aka">Company's NPS</span><input id="npsIn" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
-        <label for="benefits">Health cover<span class="aka">Insurance</span><input id="benefits" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <label for="basicOpt" id="basicBox">Basic pay<span class="aka" id="basicLabel">Per year</span><input id="basicOpt" type="text" inputmode="decimal" autocomplete="off"></label>
+        <label for="bonus">Variable pay<span class="aka">Per year</span><input id="bonus" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <label for="joining">Joining bonus<span class="aka">One-time</span><input id="joining" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <label for="stocks">RSU or ESOP<span class="aka">Value per year</span><input id="stocks" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <label for="npsIn">Employer NPS<span class="aka">Per year</span><input id="npsIn" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <label for="benefits">Insurance<span class="aka">Annual premium</span><input id="benefits" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
       </div>
-      <label class="tick" id="noneRow"><input type="checkbox" id="none"><span>There's nothing else. No bonus and no shares.</span></label>
+      <label class="tick" id="noneRow"><input type="checkbox" id="none"><span>My CTC has no other components</span></label>
       <p class="oops" id="restNote" role="alert" hidden></p>
     </div>
-    <details id="more" hidden><summary class="btn q">More settings</summary>
+    <details id="more" hidden><summary class="btn q">Advanced settings</summary>
       <div class="card more">
-        <fieldset><legend>Your savings are taken on<span class="aka">PF</span></legend>
-          <label class="tick"><input type="radio" name="pf" id="pfLimit" value="limit" checked><span>Pay up to ₹25,000 a month<small>The legal limit, so at most ₹3,000 a month from you</small></span></label>
-          <label class="tick"><input type="radio" name="pf" id="pfFull" value="full"><span>All of the main part of my pay<small>Your full basic pay</small></span></label>
-          <label class="tick"><input type="radio" name="pf" id="pfNone" value="none"><span>I don't have these savings</span></label>
+        <fieldset><legend>PF contribution basis</legend>
+          <label class="tick"><input type="radio" name="pf" id="pfLimit" value="limit" checked><span>Wages up to ₹25,000 a month<small>Statutory limit. The employee share is at most ₹3,000 a month</small></span></label>
+          <label class="tick"><input type="radio" name="pf" id="pfFull" value="full"><span>Full basic pay</span></label>
+          <label class="tick"><input type="radio" name="pf" id="pfNone" value="none"><span>Not covered by PF</span></label>
         </fieldset>
-        <label class="tick"><input type="checkbox" id="pfInFixed"><span>The savings my company adds are already inside my monthly pay<small>Some letters count the company's PF there</small></span></label>
-        <label class="tick"><input type="checkbox" id="noEsi"><span>I don't have medical cover from the government<small>ESI. It only applies to wages up to ₹21,000 a month, in companies with 10 or more people</small></span></label>
-        <label for="state">State you work in<span class="aka">Some states take professional tax, at most ₹2,500 a year</span><select id="state"><option value="">No state tax, or not sure</option></select></label>
+        <label class="tick"><input type="checkbox" id="pfInFixed"><span>Employer PF is included in fixed pay<small>Some offer letters state it this way</small></span></label>
+        <label class="tick"><input type="checkbox" id="noEsi"><span>Not covered by ESI<small>ESI applies to wages up to ₹21,000 a month, in establishments with 10 or more employees</small></span></label>
+        <label for="state">State of employment<span class="aka">Determines professional tax, up to ₹2,500 a year</span><select id="state"><option value="">None, or not sure</option></select></label>
       </div>
     </details>
   </form>
   <div>
     <div id="answer" hidden>
-      <p class="badges" id="isExample" style="margin:0" hidden><span class="badge alt">Example numbers, not yours</span></p>
-      <div class="told" role="status">In your bank each month<strong id="rHand"></strong><p id="rFrom"></p></div>
+      <p class="badges" id="isExample" style="margin:0" hidden><span class="badge alt">Sample figures</span></p>
+      <div class="told" role="status">Monthly in-hand salary<strong id="rHand"></strong><p id="rFrom"></p></div>
       <p class="share" id="rShare"></p>
     </div>
     <div id="picture" hidden>
-      <figure class="card map" id="mapBox"><svg id="map" role="img" aria-label="Map of where your package goes"></svg></figure>
+      <figure class="card map" id="mapBox"><svg id="map" role="img" aria-label="CTC breakup"></svg></figure>
       <ul class="notes" id="rNotes"></ul>
     </div>
-    <div class="nest" id="nest"><h2>What's inside a package</h2>
-      <div class="n1"><b>Everything they spend on you</b><span class="aka">CTC</span><p>It isn't your salary.</p>
-        <div class="n2"><b>Pay that comes every month</b><span class="aka">Fixed pay, base pay or gross salary</span>
-          <div class="n3"><b>The main part of it</b><span class="aka">Basic pay</span></div>
-          <div class="chips"><span>Help with rent</span><span>Other extras</span></div></div>
-        <div class="chips"><span>Yearly bonus</span><span>Welcome money</span><span>Company shares</span><span>Savings</span><span>Thank-you money</span><span>Health cover</span></div></div>
-      <p class="hint" style="margin-top:12px">Can't find your monthly pay? Look at the salary page of your offer letter, or ask HR.</p></div>
+    <div class="nest" id="nest"><h2>How CTC is structured</h2>
+      <div class="n1"><b>CTC</b><p>Total annual cost to the company. It is not your salary.</p>
+        <div class="n2"><b>Fixed pay</b><p>Paid every month. Also called base pay or gross salary.</p>
+          <div class="n3"><b>Basic pay</b><p>The core component. PF and gratuity are based on it.</p></div>
+          <div class="chips"><span>HRA</span><span>Allowances</span></div></div>
+        <div class="chips"><span>Variable pay</span><span>Joining bonus</span><span>RSU or ESOP</span><span>Employer PF</span><span>Gratuity</span><span>Insurance</span></div></div>
+      <p class="hint" style="margin-top:12px">If your offer letter does not state fixed pay, check the salary annexure or ask HR.</p></div>
   </div>
 </section>
 <section class="pad" id="lineByLine" hidden>
-  <h2>Your pay, line by line</h2>
+  <h2>Salary breakup</h2>
   <div class="grid" style="align-items:start">
-    <div class="card"><h3>Your pay each month</h3><ul class="lines">
-      <li>Main part of your pay<output id="vBasic"></output><small>Basic pay</small></li>
-      <li>Rent help and other extras<output id="vAllow"></output><small>HRA and allowances</small></li>
-      <li class="sum">Before anything is cut<output id="vPay"></output></li></ul></div>
-    <div class="card"><h3>Taken out before you get it</h3><ul class="lines">
-      <li id="rowOwn">Savings in your name<output id="vOwn"></output><small id="sOwn"></small></li>
-      <li id="rowEsi">Medical cover<output id="vEsi"></output><small>ESI. 0.75% of your wages, for medical care and sick pay.</small></li>
-      <li>Income tax<output id="vTax"></output><small>TDS. Your company pays it to the government for you.</small></li>
-      <li id="rowPt">Small state tax<output id="vPt"></output><small id="sPt"></small></li>
-      <li class="sum">In your bank<output id="vHand"></output></li></ul></div>
-    <div class="card"><h3>In your package for the year, not in your monthly pay</h3><ul class="lines">
-      <li id="rowBonus">Yearly bonus<output id="vBonus"></output><small>Variable pay. It usually depends on targets, so don't plan your rent around it.</small></li>
-      <li id="rowJoin">Welcome money<output id="vJoin"></output><small>Joining bonus. Paid once. Many companies take it back if you leave early.</small></li>
-      <li id="rowStock">Company shares<output id="vStock"></output><small>RSU or ESOP. Not cash, and taxed as salary when you get them.</small></li>
-      <li id="rowBen">Health cover and benefits<output id="vBen"></output><small>Insurance. Spent on you, but not paid to you.</small></li>
-      <li id="rowNps">Retirement savings<output id="vNps"></output><small>Company's NPS. Locked until you retire.</small></li>
-      <li id="rowCo">Savings the company adds<output id="vCo"></output><small id="sCo"></small></li>
-      <li id="rowGr">Thank-you money<output id="vGr"></output><small>Gratuity. You get it after 5 years in the same company, or 1 year on a fixed-term contract.</small></li>
-      <li id="rowCoEsi">Medical cover, company's part<output id="vCoEsi"></output><small>ESI. 3.25% of your wages.</small></li>
-      <li id="rowGap">Not explained yet<output id="vGap"></output><small>Ask HR what it is.</small></li></ul></div>
+    <div class="card"><h3>Monthly earnings</h3><ul class="lines">
+      <li>Basic pay<output id="vBasic"></output></li>
+      <li>HRA and other allowances<output id="vAllow"></output></li>
+      <li class="sum">Fixed pay<output id="vPay"></output></li></ul></div>
+    <div class="card"><h3>Monthly deductions</h3><ul class="lines">
+      <li id="rowOwn">Employee PF<output id="vOwn"></output><small id="sOwn"></small></li>
+      <li id="rowEsi">Employee ESI<output id="vEsi"></output><small>0.75% of wages, for medical care and sick pay.</small></li>
+      <li>Income tax (TDS)<output id="vTax"></output><small>Deducted and deposited by your employer.</small></li>
+      <li id="rowPt">Professional tax<output id="vPt"></output><small id="sPt"></small></li>
+      <li class="sum">In-hand salary<output id="vHand"></output></li></ul></div>
+    <div class="card"><h3>Annual components outside monthly pay</h3><ul class="lines">
+      <li id="rowBonus">Variable pay<output id="vBonus"></output><small>Linked to performance, so the full amount is not assured.</small></li>
+      <li id="rowJoin">Joining bonus<output id="vJoin"></output><small>Paid once. Usually recoverable if you leave early.</small></li>
+      <li id="rowStock">RSU or ESOP<output id="vStock"></output><small>Not cash. Taxed as salary on vesting or exercise.</small></li>
+      <li id="rowBen">Insurance and benefits<output id="vBen"></output><small>Paid by your employer, not to you.</small></li>
+      <li id="rowNps">Employer NPS<output id="vNps"></output><small>Locked in until retirement.</small></li>
+      <li id="rowCo">Employer PF<output id="vCo"></output><small id="sCo"></small></li>
+      <li id="rowGr">Gratuity<output id="vGr"></output><small>Payable after 5 years of service, or 1 year on a fixed-term contract.</small></li>
+      <li id="rowCoEsi">Employer ESI<output id="vCoEsi"></output><small>3.25% of wages.</small></li>
+      <li id="rowGap">Not accounted for<output id="vGap"></output><small>Ask HR for the details.</small></li></ul></div>
   </div>
   <p class="drop tip" id="rExtra" hidden></p>
-  <div class="drop tip"><h3>Did your pay drop in September 2026?</h3><p>On 17 September, the limit for savings (PF) rose from ₹15,000 to ₹25,000 of monthly wages. As much as ₹1,200 more a month now goes into your own savings, and the company has to add the same.</p></div>
+  <div class="drop tip"><h3>PF wage ceiling raised in September 2026</h3><p>From 17 September 2026, the PF wage ceiling is ₹25,000 a month, up from ₹15,000. Employee PF can rise by up to ₹1,200 a month, with a matching increase from the employer.</p></div>
 </section>
 <p class="go"><a class="btn p" href="#compare">Next: Compare offers</a></p>
-<dialog id="how" aria-labelledby="howHead" closedby="any">
-  <div class="howTop"><h2 id="howHead">Demo</h2><button class="btn q" id="howClose" type="button">Close</button></div>
-  <video id="film" src="how-to.mp4" controls playsinline preload="none" aria-label="Video with no sound. The steps are also in words."></video>
-  <button class="btn p" id="howMine" type="button">Now try mine</button>
-  <div id="howSteps"><h3>The steps in words</h3>
-    <ol class="steps3">
-      <li><i>1</i><p>Find the big yearly number in your offer letter. The letter calls it CTC. Type it in the first box.</p></li>
-      <li><i>2</i><p>Find the pay that comes every month. It can say fixed pay, base pay or gross salary. Choose it, then type the amount.</p></li>
-      <li><i>3</i><p>Tap Show my pay. You'll see what reaches your bank each month.</p></li>
-    </ol>
-    <p class="hint">Can't find a number? Ask HR: "Could you please tell me my fixed pay for each month, before tax?"</p></div>
-</dialog>
 </main>
 

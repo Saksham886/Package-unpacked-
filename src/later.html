@@ -7,66 +7,66 @@
 </style>
 <main data-page="later" hidden>
 <section class="pad">
-  <p class="badges"><span class="badge"><i></i>Savings, thank-you money and pension</span></p>
-  <h1>Money you get <span class="mark">later</span></h1>
-  <p class="lead">This part of your package is locked for now. It's worked out on the main part of your pay, or on half of all your pay if that's more.</p>
+  <p class="badges"><span class="badge"><i></i>Long-term benefits</span></p>
+  <h1>PF, gratuity and <span class="mark">pension</span></h1>
+  <p class="lead">These benefits are part of your CTC but are payable later. They are calculated on basic pay, or on 50% of total pay if that is higher.</p>
   <div class="drop set">
-    <label for="basicLater">Main part of your pay, a month<span class="aka">Basic pay</span><input id="basicLater" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 22,000"></label>
-    <label for="payLater">All of your pay, a month<span class="aka">Fixed pay or gross salary, before anything is cut</span><input id="payLater" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 44,000"></label>
-    <label class="tick" style="align-self:end"><input type="checkbox" id="fixedTerm"><span>My job has an end date<small>A fixed-term contract</small></span></label>
-    <div><label for="years">Working years: <output id="yearsOut">5</output></label><input id="years" type="range" min="1" max="35" value="5"></div>
+    <label for="basicLater">Monthly basic pay<span class="aka">As shown on your payslip</span><input id="basicLater" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 22,000"></label>
+    <label for="payLater">Monthly fixed pay<span class="aka">Gross salary, before deductions</span><input id="payLater" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 44,000"></label>
+    <label class="tick" style="align-self:end"><input type="checkbox" id="fixedTerm"><span>Fixed-term contract</span></label>
+    <div><label for="years">Years of service: <output id="yearsOut">5</output></label><input id="years" type="range" min="1" max="35" value="5"></div>
   </div>
   <p class="share" id="laterAsk" style="margin-top:18px"></p>
   <p id="laterWage" style="margin-top:14px;max-width:72ch" hidden></p>
   <div class="grid" id="laterOut" style="margin-top:14px" hidden>
-    <div class="card"><h3 class="sq" style="--c:var(--m-pf)">Savings in your name</h3><span class="aka">PF</span><output class="big" id="pfBig"></output><div id="pfParts"><div class="split" aria-hidden="true"><i id="b1"></i><i id="b2"></i><i id="b3"></i></div>
-      <ul class="key"><li>You put in<output id="k1"></output></li><li>Your company adds<output id="k2"></output></li><li>Interest at 8.25%<output id="k3"></output></li></ul></div></div>
-    <div class="card"><h3 class="sq" style="--c:var(--m-grat)">Thank-you money</h3><span class="aka">Gratuity</span><output class="big" id="grBig"></output><p id="grSay"></p></div>
-    <div class="card"><h3 class="sq" style="--c:var(--m-pen)">Pension</h3><span class="aka">Comes with your PF</span><output class="big" id="pnBig"></output><p id="pnSay"></p></div>
+    <div class="card"><h3 class="sq" style="--c:var(--m-pf)">Provident fund (PF)</h3><output class="big" id="pfBig"></output><div id="pfParts"><div class="split" aria-hidden="true"><i id="b1"></i><i id="b2"></i><i id="b3"></i></div>
+      <ul class="key"><li>Employee contribution<output id="k1"></output></li><li>Employer contribution<output id="k2"></output></li><li>Interest at 8.25%<output id="k3"></output></li></ul></div></div>
+    <div class="card"><h3 class="sq" style="--c:var(--m-grat)">Gratuity</h3><output class="big" id="grBig"></output><p id="grSay"></p></div>
+    <div class="card"><h3 class="sq" style="--c:var(--m-pen)">Pension (EPS)</h3><output class="big" id="pnBig"></output><p id="pnSay"></p></div>
   </div>
 </section>
 <section class="pad">
-  <h2>When you can take it</h2>
+  <h2>Eligibility and withdrawal</h2>
   <div class="grid" style="align-items:start">
-    <div class="card"><h3 class="sq" style="--c:var(--m-pf)">Savings in your name</h3><span class="aka">PF</span><ul class="facts">
-      <li><b>Changing jobs</b>Move it to the new company with the same account number, called UAN. Taking it out stops it growing.</li>
-      <li><b>Lost your job</b>75% right away, and the rest after 12 months without work. A 2-month wait was approved on 19 November 2026, but it wasn't in force when we checked.</li>
-      <li><b>Still working</b>After 12 months of service, up to 75% for illness, study, a wedding, a home or an emergency.</li>
-      <li><b>Before 5 years</b>Money taken out before 5 years of total service can be taxed.</li></ul></div>
-    <div class="card"><h3 class="sq" style="--c:var(--m-grat)">Thank-you money</h3><span class="aka">Gratuity</span><ul class="facts">
-      <li><b>When you leave</b>After 5 years in the same company, or 1 year if your job has an end date. There's no wait if a person dies or can't work any more.</li>
-      <li><b>How much</b>15 days of your last wages for each year, counting 26 working days in a month.</li>
-      <li><b>Tax</b>Nothing on the first ₹20 lakh.</li></ul></div>
-    <div class="card"><h3 class="sq" style="--c:var(--m-pen)">Pension</h3><span class="aka">Comes with your PF</span><ul class="facts">
-      <li><b>After 10 years of work</b>Years from all your jobs count together, as long as you move your PF each time.</li>
-      <li><b>From age 58</b>A monthly pension for life, taxed as income. From 50 you can take a smaller one.</li></ul></div>
-    <div class="card"><h3 class="sq" style="--c:var(--m-pen)">Retirement savings</h3><span class="aka">NPS</span><ul class="facts">
-      <li><b>From age 60</b>In a private job you can take up to 80% in one payment. The rest buys a pension.</li>
-      <li><b>Tax</b>60% of the total is tax-free. The rest is taxed, and so is the pension.</li></ul></div>
-    <div class="card"><h3 class="sq" style="--c:var(--m-grat)">Leave you didn't use</h3><span class="aka">Leave encashment</span><ul class="facts">
-      <li><b>When you leave</b>One day's pay for each day of earned leave left. Tax-free up to ₹25 lakh over your career, within a formula.</li></ul></div>
-    <div class="card"><h3 class="sq" style="--c:var(--m-pf)">Money for your family</h3><span class="aka">EDLI, life cover that comes with your PF</span><ul class="facts">
-      <li><b>If you die while you have the job</b>Your family gets ₹2.5 lakh to ₹7 lakh.</li></ul></div>
+    <div class="card"><h3 class="sq" style="--c:var(--m-pf)">Provident fund (PF)</h3><ul class="facts">
+      <li><b>Change of employer</b>Transfer the balance under the same UAN. Withdrawing it stops further growth.</li>
+      <li><b>Unemployment</b>75% is available immediately and the rest after 12 months. A 2-month period was approved on 19 November 2026 but was not in force when last checked.</li>
+      <li><b>During service</b>After 12 months, up to 75% for illness, education, marriage, housing or an emergency.</li>
+      <li><b>Tax</b>Withdrawals before 5 years of total service can be taxable.</li></ul></div>
+    <div class="card"><h3 class="sq" style="--c:var(--m-grat)">Gratuity</h3><ul class="facts">
+      <li><b>Eligibility</b>5 years with one employer, or 1 year on a fixed-term contract. No minimum applies on death or disablement.</li>
+      <li><b>Amount</b>15 days of last drawn wages for each year of service, on a 26-day month.</li>
+      <li><b>Tax</b>Exempt up to ₹20 lakh.</li></ul></div>
+    <div class="card"><h3 class="sq" style="--c:var(--m-pen)">Pension (EPS)</h3><ul class="facts">
+      <li><b>Eligibility</b>10 years of service. Service with every employer counts if PF is transferred each time.</li>
+      <li><b>Payout</b>A monthly pension for life from age 58, taxed as income. A reduced pension is available from 50.</li></ul></div>
+    <div class="card"><h3 class="sq" style="--c:var(--m-pen)">National Pension System (NPS)</h3><ul class="facts">
+      <li><b>From age 60</b>Private-sector employees can withdraw up to 80% as a lump sum. The rest buys an annuity.</li>
+      <li><b>Tax</b>60% of the total is exempt. The rest and the annuity income are taxable.</li></ul></div>
+    <div class="card"><h3 class="sq" style="--c:var(--m-grat)">Leave encashment</h3><ul class="facts">
+      <li><b>On leaving</b>One day of pay for each day of earned leave. Exempt up to ₹25 lakh over a career, subject to a formula.</li></ul></div>
+    <div class="card"><h3 class="sq" style="--c:var(--m-pf)">EDLI life insurance</h3><ul class="facts">
+      <li><b>Death in service</b>The family receives ₹2.5 lakh to ₹7 lakh.</li></ul></div>
   </div>
 </section>
 <section class="pad">
-  <h2>When you leave a job</h2>
+  <h2>Full and final settlement</h2>
   <div class="grid" style="align-items:start">
-    <div class="card"><h3>You should get</h3><ul class="facts">
-      <li><b>Salary up to your last day</b>Within two working days.</li>
-      <li><b>Thank-you money</b>Gratuity. Within 30 days, if you've finished the years.</li>
-      <li><b>Money for unused earned leave</b></li>
-      <li><b>Papers</b>Your salary and tax certificate (Form 130), a relieving letter and your last payslip.</li></ul></div>
-    <div class="card"><h3>The company can take back</h3><ul class="facts">
-      <li><b>Pay for notice days you didn't work</b></li>
-      <li><b>Welcome money or moving money</b>If your letter says so.</li>
-      <li><b>Loans, advances and shares that aren't yours yet</b></li></ul></div>
-    <div class="card"><h3>If the company lets you go</h3><ul class="facts">
-      <li><b>Notice pay</b>Pay for the notice they didn't give. Taxed.</li>
-      <li><b>Job-cut pay, for workers</b>At least 15 days' average pay for each year. Tax-free up to ₹5 lakh.</li></ul></div>
+    <div class="card"><h3>Payable to you</h3><ul class="facts">
+      <li><b>Salary up to the last working day</b>Within two working days.</li>
+      <li><b>Gratuity</b>Within 30 days, if eligible.</li>
+      <li><b>Leave encashment</b>For unused earned leave.</li>
+      <li><b>Documents</b>Form 130, relieving letter and final payslip.</li></ul></div>
+    <div class="card"><h3>Recoverable by the employer</h3><ul class="facts">
+      <li><b>Notice shortfall</b>Pay for notice days not served.</li>
+      <li><b>Joining bonus or relocation allowance</b>If the offer letter provides for it.</li>
+      <li><b>Dues and unvested stock</b>Loans, advances and stock that has not vested.</li></ul></div>
+    <div class="card"><h3>On termination by the employer</h3><ul class="facts">
+      <li><b>Notice pay</b>Paid in place of notice. Taxable.</li>
+      <li><b>Retrenchment compensation, for workers</b>At least 15 days of average pay for each year of service. Exempt up to ₹5 lakh.</li></ul></div>
   </div>
-  <div class="drop tip"><h3>First job?</h3><p>The government's PM Viksit Bharat Rozgar Yojana pays you up to ₹15,000 if this is your first job with PF, you join between 1 August 2025 and 31 July 2027 and earn up to ₹1 lakh a month. It comes in two parts, after 6 and 12 months. There's no form to fill, but the second part needs a short course on handling money.</p></div>
+  <div class="drop tip"><h3>Incentive for first-time employees</h3><p>PM Viksit Bharat Rozgar Yojana pays up to ₹15,000 to first-time PF members who join between 1 August 2025 and 31 July 2027 and earn up to ₹1 lakh a month. It is paid in two instalments, after 6 and 12 months. No application is needed, but the second instalment requires a financial literacy course.</p></div>
 </section>
-<p class="go"><a class="btn p" href="#tax">Next: Save tax</a></p>
+<p class="go"><a class="btn p" href="#tax">Next: Tax regimes</a></p>
 </main>
 

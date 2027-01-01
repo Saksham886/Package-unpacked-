@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Package Unpacked</title>
-<meta name="claude:search" content="A plain guide to an Indian salary for people in their first job. It opens with a 45-second silent video that shows which two numbers to find in an offer letter and where to type them. It then moves on to a page that shows what reaches your own bank each month. Other pages compare two job offers, explain every part of a package, savings, gratuity and pension, compare the old and new tax systems, and help pick and file an ITR form. Everyday words come first. Also known as an in-hand salary calculator, CTC and offer letter decoder and ITR guide.">
+<meta name="claude:search" content="A salary reference for employees in India. It opens with a short animated overview of CTC, fixed pay and in-hand salary, then calculates monthly in-hand salary from two figures in an offer letter. Other pages compare two job offers, list every CTC component with its payment schedule and tax treatment, estimate PF, gratuity and pension, compare the old and new tax regimes, and cover ITR forms, filing steps and due dates. Dark design, no login. Also known as an in-hand salary calculator, CTC breakup tool, offer comparison and ITR guide.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Your package isn't what reaches your bank. Watch a 45-second video, answer two questions from your offer letter, and see your real monthly salary in India. No login.">
+<meta name="description" content="Calculate your monthly in-hand salary from your CTC. Compare offers, CTC components, PF, gratuity, tax regimes and ITR filing for FY 2026-27. No login required.">
 <meta property="og:title" content="Package Unpacked">
-<meta property="og:description" content="Your package isn't what reaches your bank. Watch a 45-second video, then see your own monthly salary.">
+<meta property="og:description" content="Calculate your monthly in-hand salary from your CTC, and compare offers, tax regimes and ITR forms. No login required.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22 width=%2232%22 height=%2232%22 stroke-linejoin=%22round%22 stroke-width=%22.9%22%3E%3Cpath d=%22M4.6 17.2 16 14.2l11.4 3L16 21z%22 fill=%22%236b5200%22 stroke=%22%236b5200%22/%3E%3Cg%3E%3Crect x=%222.2%22 y=%227.3%22 width=%226.2%22 height=%226.2%22 rx=%221.9%22 fill=%22%234ade80%22 transform=%22rotate(-15 5.3 10.4)%22/%3E%3C/g%3E%3Cg%3E%3Crect x=%2223.6%22 y=%227.3%22 width=%226.2%22 height=%226.2%22 rx=%221.9%22 fill=%22%23ff6b5e%22 transform=%22rotate(15 26.7 10.4)%22/%3E%3C/g%3E%3Cg%3E%3Ccircle cx=%2216%22 cy=%226.2%22 r=%225.8%22 fill=%22%2360a5fa%22/%3E%3Cpath d=%22M13.4 3.1h5.2M13.4 5.3h5.2M13.4 3.1h1.5c3.1 0 3.1 4.4 0 4.4h-1.5l3.9 2.9%22 fill=%22none%22 stroke=%22%230d1a33%22 stroke-width=%221.25%22 stroke-linecap=%22round%22/%3E%3C/g%3E%3Cpath d=%22M4.7 18.5 16 22v8.9L5.9 27.7a1.7 1.7 0 0 1-1.2-1.6z%22 fill=%22%23facc15%22 stroke=%22%23facc15%22/%3E%3Cpath d=%22M27.3 18.5 16 22v8.9l10.1-3.2a1.7 1.7 0 0 0 1.2-1.6z%22 fill=%22%23d19e00%22 stroke=%22%23d19e00%22/%3E%3Cpath d=%22M4.4 17.3 16 21l-3.2 3.9L1.1 21.1z%22 fill=%22%23ffe27a%22 stroke=%22%23ffe27a%22/%3E%3Cpath d=%22M27.6 17.3 16 21l3.2 3.9 11.7-3.8z%22 fill=%22%23facc15%22 stroke=%22%23facc15%22/%3E%3C/svg%3E">
 <meta name="color-scheme" content="dark">
@@ -49,20 +49,41 @@ input[type=range]{--p:0%;-webkit-appearance:none;appearance:none;display:block;w
 <header id="head">
   <button class="btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
   <a class="name" href="#start"><svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" stroke-linejoin="round" stroke-width=".9"><path d="M4.6 17.2 16 14.2l11.4 3L16 21z" fill="#6b5200" stroke="#6b5200"/><g class="out"><rect x="2.2" y="7.3" width="6.2" height="6.2" rx="1.9" fill="#4ade80" transform="rotate(-15 5.3 10.4)"/></g><g class="out"><rect x="23.6" y="7.3" width="6.2" height="6.2" rx="1.9" fill="#ff6b5e" transform="rotate(15 26.7 10.4)"/></g><g class="out"><circle cx="16" cy="6.2" r="5.8" fill="#60a5fa"/><path d="M13.4 3.1h5.2M13.4 5.3h5.2M13.4 3.1h1.5c3.1 0 3.1 4.4 0 4.4h-1.5l3.9 2.9" fill="none" stroke="#0d1a33" stroke-width="1.25" stroke-linecap="round"/></g><path d="M4.7 18.5 16 22v8.9L5.9 27.7a1.7 1.7 0 0 1-1.2-1.6z" fill="#facc15" stroke="#facc15"/><path d="M27.3 18.5 16 22v8.9l10.1-3.2a1.7 1.7 0 0 0 1.2-1.6z" fill="#d19e00" stroke="#d19e00"/><path d="M4.4 17.3 16 21l-3.2 3.9L1.1 21.1z" fill="#ffe27a" stroke="#ffe27a"/><path d="M27.6 17.3 16 21l3.2 3.9 11.7-3.8z" fill="#facc15" stroke="#facc15"/></svg>Package Unpacked</a>
-  <nav id="nav" aria-label="Pages"><a class="pill" href="#start" style="--c:var(--mark)" aria-current="page">Start here</a><a class="pill" href="#ctc" style="--c:var(--blue)">Your salary</a><a class="pill" href="#compare" style="--c:var(--blue)">Compare offers</a><a class="pill" href="#parts" style="--c:var(--blue)">Parts of pay</a><a class="pill" href="#later" style="--c:var(--ok)">Money later</a><a class="pill" href="#tax" style="--c:var(--coral)">Save tax</a><a class="pill" href="#itr" style="--c:var(--coral)">Tax form (ITR)</a></nav>
+  <nav id="nav" aria-label="Pages"><a class="pill" href="#start" style="--c:var(--mark)" aria-current="page">Overview</a><a class="pill" href="#ctc" style="--c:var(--blue)">In-hand salary</a><a class="pill" href="#compare" style="--c:var(--blue)">Compare offers</a><a class="pill" href="#parts" style="--c:var(--blue)">CTC components</a><a class="pill" href="#later" style="--c:var(--ok)">PF and gratuity</a><a class="pill" href="#tax" style="--c:var(--coral)">Tax regimes</a><a class="pill" href="#itr" style="--c:var(--coral)">ITR filing</a></nav>
 </header>
 <style>
-#begin{display:grid;gap:12px;justify-items:center;padding-block:12px}#begin h1{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#intro{display:block;height:min(100svh - 152px,(100vw - 32px)*16/9);aspect-ratio:9/16;object-fit:cover;border:1.5px solid var(--line);border-radius:18px;background:var(--card)}
-.bSay{display:flex;align-items:center;justify-content:space-between;gap:14px;width:min(100%,460px)}.bSay .lead{display:none}#skip{min-height:52px;padding:0 26px;font-size:17px}
-@media(min-width:900px),(min-width:560px) and (max-height:520px){#begin{grid-template:"h film" 1fr "say film" 1fr/minmax(0,1fr) auto;gap:14px clamp(28px,7vw,96px);justify-items:start;padding-block:clamp(14px,2.6vw,34px)}#begin h1{grid-area:h;align-self:end;position:static;width:auto;height:auto;clip-path:none}#intro{grid-area:film;height:min(100svh - 62px - 2*clamp(14px,2.6vw,34px),700px)}.bSay{grid-area:say;align-self:start;display:grid;gap:10px;justify-items:start}.bSay .lead{display:block;margin:0;max-width:40ch}#skip{margin-top:12px}}
-@media(max-height:520px){.bSay .lead{display:none}}
+#begin{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:14px;height:min(100svh - 62px,700px);min-height:470px;padding-block:18px 14px}#begin h1{font-size:clamp(23px,6.9vw,40px);line-height:1.3}#begin .lead{display:none}
+.steps3{display:grid;grid-template-columns:auto auto auto;gap:0 12px;align-content:start}.steps3 li{display:contents}.steps3 button{grid-row:1;display:flex;align-items:center;min-height:44px;padding:0 0 4px;border:0;background:linear-gradient(90deg,var(--mark) calc(var(--p)*100%),var(--line) 0) 0 100%/100% 3px no-repeat;color:var(--soft);font-size:15.5px;font-weight:700;letter-spacing:-.03em;text-align:left;white-space:nowrap;cursor:pointer}.steps3 .on button{color:var(--ink)}.steps3 p{grid-area:2/1/3/4;width:0;min-width:100%;margin-top:10px;font-size:15.5px;line-height:1.45;visibility:hidden}.steps3 .on p{visibility:visible}
+#skip{min-height:50px}.stage{position:relative;min-height:0}#set{position:absolute;left:0;top:0;width:440px;height:452px;transform-origin:0 0;color:var(--ink);font-size:20px;line-height:1.3;letter-spacing:-.025em}#set *{min-width:auto}#set .a{position:absolute;opacity:0}#set b{font-weight:700}
+.paper{left:14px;top:38px;width:412px;padding:24px 22px 30px;border-radius:16px;background:#f4f3ee;color:#3d4250}.paper>b{display:block;color:#111318;font-size:26px;letter-spacing:-.04em}.paper>span{display:block;margin:2px 0 14px;font-size:17px}.paper>i{display:block;height:9px;margin:14px 12px 0;border-radius:9px;background:#d9d6cc}
+.pay{display:flex;align-items:center;justify-content:space-between;height:50px;padding:0 12px;letter-spacing:-.03em}.paper .pay{position:relative;border-top:1.5px solid #dedbd1}.pay b{color:#111318}.paper .pay>*{position:relative}.paper .pay em{position:absolute;inset:1px 0 2px;border-radius:10px;background:var(--mark);transform-origin:0 50%}.strip{left:36px;width:368px;height:46px;border-radius:10px;background:var(--mark);color:#3d4250}
+.sheet{left:0;width:440px;padding:19px 20px 21px;border:1.5px dashed var(--edge);border-radius:20px;background:var(--drop)}.sheet>b{display:block;margin-bottom:12px}.blank{display:flex;align-items:center;flex:1;height:62px;padding:0 18px;border:1.5px solid var(--edge);border-radius:13px;background:var(--card);font-size:30px;font-weight:800;letter-spacing:-.04em}.blank i{margin-right:8px;font-style:normal}
+.pick1{display:flex;align-items:center;gap:13px;height:50px;margin-bottom:9px;padding:0 15px;border:1.5px solid var(--line);border-radius:12px;background:var(--card);font-weight:600}.pick1::before{content:"";width:22px;height:22px;border:2px solid #667086;border-radius:50%}.pick1.on{border-color:var(--edge);background:var(--quiet)}.pick1.on::before{border:7px solid var(--pri)}
+.side2{display:flex;gap:10px;margin:14px 0}.side2 .blank{height:54px;font-size:25px}.unit{display:flex;overflow:hidden;border:1.5px solid var(--edge);border-radius:12px;background:var(--card);color:var(--text);font-size:17.5px}.unit span{display:grid;place-items:center;width:84px}.unit .on{background:var(--mark);color:#111318;font-weight:700}.press{display:grid;place-items:center;height:54px;border-radius:12px;background:var(--pri);color:var(--onpri);font-weight:700;box-shadow:0 4px 0 var(--shadow)}
+#sOut{left:0;top:30px;width:440px;padding:19px 24px 21px;border-radius:18px;background:var(--pri);color:var(--onpri);box-shadow:0 5px 0 var(--shadow)}#sOut strong{display:block;font-size:72px;font-weight:800;line-height:1.14;letter-spacing:-.055em}#sList{left:0;top:204px;width:440px;padding:6px 24px;border:1.5px solid var(--line);border-radius:18px;background:var(--card);color:var(--text)}#sList li{display:flex;justify-content:space-between;padding:11px 0;border-top:1.5px solid var(--line)}#sList li:first-child{border:0}#sList li:last-child{border-color:var(--edge);color:var(--ink);font-weight:700}#sList b{color:var(--ink)}
+#sChip{left:0;top:0;padding:3px 13px;border-radius:10px;background:var(--mark);color:#111318;font-size:25px;font-weight:800;letter-spacing:-.04em;white-space:nowrap;box-shadow:0 3px 14px rgb(0 0 0/.5)}#sTap,#sRing{left:0;top:0;width:54px;height:54px;border:3px solid #fff;border-radius:50%}#sTap{background:rgb(255 255 255/.28)}
+@media(min-width:900px),(min-width:560px) and (max-height:520px){#begin{grid-template:". stage" minmax(0,1fr) "h stage" auto "steps stage" auto "skip stage" auto ". stage" minmax(0,1fr)/minmax(0,1fr) minmax(0,1.12fr);gap:0 clamp(28px,7vw,96px);height:min(100svh - 62px,740px);min-height:290px;padding-block:clamp(12px,2.6vw,36px)}.bHead{grid-area:h}#begin h1{font-size:clamp(25px,4.6vw,56px);line-height:1.26}#begin .lead{display:block}.steps3{grid-area:steps;grid-template-columns:1fr;gap:16px;margin:clamp(10px,3.2svh,28px) 0}.steps3 li{display:block;padding-left:20px;background:linear-gradient(180deg,var(--mark) calc(var(--p)*100%),var(--line) 0) 0 0/3px 100% no-repeat}.steps3 button{min-height:28px;padding:0;background:none;font-size:19px}.steps3 p{width:auto;min-width:0;margin-top:2px;max-width:46ch;visibility:visible;color:var(--soft)}.steps3 .on p{color:var(--text)}#skip{grid-area:skip;justify-self:start;padding:0 26px}.stage{grid-area:stage}}
+@media(max-height:520px) and (min-width:560px){#begin{padding-block:8px}#begin h1{font-size:26px}#begin .lead,#begin .steps3 p{display:none}.steps3{gap:4px}.steps3 button{min-height:32px;font-size:16px}#skip{min-height:46px}}
 </style>
 <main data-page="start">
 <section class="pad" id="begin">
-  <h1>Watch this first</h1>
-  <video id="intro" src="how-to.mp4" muted controls playsinline preload="none" aria-label="Video with no sound. It shows how to find two numbers in your offer letter and see what reaches your bank. The steps are also in words on the salary page, under Watch demo."></video>
-  <div class="bSay"><p class="lead">It shows where to look in your offer letter, and how to see what really reaches your bank each month.</p><p class="hint">45 seconds, no sound</p><a class="btn" id="skip" href="#ctc">Skip video</a></div>
+  <div class="bHead"><h1>From CTC to <span class="mark">in-hand salary</span></h1><p class="lead">Two figures from your offer letter are enough to calculate your monthly take-home pay.</p></div>
+  <ol class="steps3" id="bSteps">
+    <li style="--p:0"><button type="button">Annual CTC</button><p>Cost to company: the total annual cost of employing you. It is not the amount you receive.</p></li>
+    <li style="--p:0"><button type="button">Fixed pay</button><p>The part of CTC paid every month, before deductions. Also called base pay or gross salary.</p></li>
+    <li style="--p:0"><button type="button">In-hand salary</button><p>Fixed pay less PF and tax. This amount is credited to your bank account every month.</p></li>
+  </ol>
+  <div class="stage" id="stage" aria-hidden="true"><div id="set">
+    <div class="a paper" id="sLetter"><b>Offer letter</b><span>Compensation details</span><p class="pay" id="sRow1"><em id="sMark1"></em><span>Annual CTC</span><b data-eg="ctc"></b></p><p class="pay" id="sRow2"><em id="sMark2"></em><span>Fixed pay</span><b data-eg="fixed"></b></p><p class="pay"><span>Basic pay</span><b data-eg="basic"></b></p><p class="pay"><span>Variable pay</span><b data-eg="bonus"></b></p><i></i><i style="width:55%"></i></div>
+    <p class="a pay strip" id="sStrip1" style="top:104px"><span>Annual CTC</span><b data-eg="ctc"></b></p>
+    <p class="a pay strip" id="sStrip2" style="top:12px"><span>Fixed pay</span><b data-eg="fixed"></b></p>
+    <div class="a sheet" id="sForm1" style="top:176px"><b>Annual CTC</b><div class="blank"><i>₹</i><span id="sVal1"></span></div></div>
+    <div class="a sheet" id="sForm2" style="top:78px"><b>Pay stated in your offer letter</b><div class="pick1" id="sFixed">Fixed pay</div><div class="pick1">Basic pay only</div><div class="side2"><div class="blank"><span id="sVal2"></span></div><div class="unit"><span id="sYear">Yearly</span><span id="sMonth">Monthly</span></div></div><div class="press" id="sGo">Calculate</div></div>
+    <div class="a" id="sOut">Monthly in-hand salary<strong id="sSum"></strong></div>
+    <ul class="a" id="sList"><li>Fixed pay<b id="sPay"></b></li><li>Employee PF<b id="sPf"></b></li><li>Income tax<b id="sTax"></b></li><li>In-hand salary<b id="sNet"></b></li></ul>
+    <b class="a" id="sChip"></b><i class="a" id="sRing"></i><i class="a" id="sTap"></i>
+  </div></div>
+  <a class="btn" id="skip" href="#ctc">Skip intro</a>
 </section>
 </main>
 
@@ -84,120 +105,103 @@ select{display:block;width:100%;height:50px;margin-top:6px;padding:0 40px 0 14px
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}.chips span{padding:3px 10px;border:1.5px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font-size:14px;font-weight:600}.n2 .chips span{background:none;border-color:currentColor;color:inherit}
 .lines{margin-top:8px}.lines li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:1px 14px;padding:11px 0;border-top:1.5px solid var(--line);font-weight:600;color:var(--ink)}.lines output{font-variant-numeric:tabular-nums;font-weight:700}.lines small{grid-column:1/-1}.lines li:last-child{padding-bottom:0}.lines .sum{border-top-color:var(--edge);font-weight:800;font-size:17px;padding-bottom:0}.lines .sum output{font-weight:800}
 .tip{margin-top:14px}.tip p{margin-top:4px;max-width:78ch}
-.watch{gap:12px;margin-top:16px;padding:8px 18px 8px 9px;border-radius:14px;text-align:left}.watch svg{flex:none}.watch span{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px}
-html:has(#how[open]){overflow:hidden}#how{width:100%;max-width:none;height:100dvh;max-height:none;margin:0;padding:10px 16px 28px;border:0;background:var(--bg);color:var(--text);overscroll-behavior:contain}#how[open]{display:grid;gap:14px;align-content:start;justify-items:center}#how::backdrop{background:rgb(4 5 8/.84)}
-.howTop{display:flex;align-items:center;justify-content:space-between;width:100%}.howTop h2{font-size:22px}.howTop .btn{min-height:44px;padding:0 16px}#film{display:block;height:min(100dvh - 154px,(100vw - 32px)*16/9);aspect-ratio:9/16;object-fit:cover;border:1.5px solid var(--line);border-radius:18px;background:var(--card)}#howMine{width:100%;min-height:54px;font-size:17px}
-#howSteps{width:100%}.steps3{display:grid;gap:12px;margin:12px 0}.steps3 li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px}.steps3 i{display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:#fde047;color:#111318;font-style:normal;font-weight:800;font-size:15px}
-@media(min-width:700px){#how{width:min(100% - 32px,860px);height:fit-content;max-height:calc(100dvh - 20px);margin:auto;padding:22px;border:1.5px solid var(--edge);border-radius:26px}#how[open]{grid-template:"film top" auto "film steps" auto "film mine" 1fr/auto minmax(0,1fr);gap:18px 36px;justify-items:start}#film{grid-area:film;height:min(100dvh - 68px,640px)}.howTop{grid-area:top}#howSteps{grid-area:steps}#howMine{grid-area:mine;width:auto;align-self:start}}
-@media(min-width:700px) and (max-height:520px){#how[open]{grid-template:"film top" auto "film mine" auto "film steps" 1fr/auto minmax(0,1fr);gap:10px 28px}}
+.watch{gap:12px;margin-top:16px;padding:8px 20px 8px 9px;border-radius:14px}.watch svg{flex:none}
 </style>
 <main data-page="ctc" hidden>
 <section class="pad hero" id="hero">
   <form id="ask" novalidate>
     <div class="intro">
-      <p class="badges"><span class="badge"><i></i>No login, nothing sent</span><span class="badge alt">Rules for 2026-27</span></p>
-      <h1>How much will <span class="mark">reach your bank</span>?</h1>
-      <p class="lead">Your package alone can't tell you that. Answer two questions from your offer letter.</p>
-      <button class="btn watch" id="watch" type="button"><svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#facc15"/><path d="M11.4 8.7v12.6L21.8 15z" fill="#111318"/></svg><span>Watch demo <small>45 seconds, no sound</small></span></button>
+      <p class="badges"><span class="badge"><i></i>No login, no data stored</span><span class="badge alt">FY 2026-27</span></p>
+      <h1>Calculate your <span class="mark">in-hand salary</span></h1>
+      <p class="lead">CTC alone does not determine take-home pay. Enter two figures from your offer letter.</p>
+      <a class="btn watch" id="watch" href="#start"><svg viewBox="0 0 30 30" width="30" height="30" aria-hidden="true"><rect width="30" height="30" rx="9" fill="#facc15"/><path d="M11.4 8.7v12.6L21.8 15z" fill="#111318"/></svg>Watch demo</a>
     </div>
     <div class="drop ask">
-      <div><h3><i>1</i><label for="ctcIn">What's your yearly package?</label></h3><p class="aka under">Your letter calls it CTC, or cost to company</p>
+      <div><h3><i>1</i><label for="ctcIn">Annual CTC</label></h3><p class="aka under">Cost to company, as stated in your offer letter</p>
         <div class="money"><span aria-hidden="true">₹</span><input id="ctcIn" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 6,00,000"></div></div>
-      <div><h3><i>2</i><span id="q2">Which pay does your letter show?</span></h3>
+      <div><h3><i>2</i><span id="q2">Pay stated in your offer letter</span></h3>
         <div class="opts" role="radiogroup" aria-labelledby="q2">
-          <label class="tick"><input type="radio" name="know" id="kFixed" value="fixed"><span>Pay that comes every month<small>Your letter calls it fixed pay, base pay or gross salary</small></span></label>
-          <label class="tick"><input type="radio" name="know" id="kBasic" value="basic"><span>Only the main part of it<small>Your letter calls it basic pay</small></span></label>
+          <label class="tick"><input type="radio" name="know" id="kFixed" value="fixed"><span>Fixed pay<small>Paid every month. Also called base pay or gross salary</small></span></label>
+          <label class="tick"><input type="radio" name="know" id="kBasic" value="basic"><span>Basic pay only<small>The core component of fixed pay</small></span></label>
         </div>
-        <div id="payBox" hidden><label for="payIn">How much is it?<span class="aka" id="payLabel"></span></label>
-          <div class="with"><input id="payIn" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5,20,000"><div class="seg" role="radiogroup" aria-label="Is that for a year or a month?"><label><input type="radio" name="unit" id="uYear" value="year" checked>a year</label><label><input type="radio" name="unit" id="uMonth" value="month">a month</label></div></div></div></div>
-      <div><div class="btns"><button class="btn p" type="submit">Show my pay</button><button class="btn q" id="example" type="button">Try an example</button></div>
+        <div id="payBox" hidden><label for="payIn" id="payLabel">Fixed pay</label>
+          <div class="with"><input id="payIn" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5,20,000"><div class="seg" role="radiogroup" aria-label="Pay period"><label><input type="radio" name="unit" id="uYear" value="year" checked>Yearly</label><label><input type="radio" name="unit" id="uMonth" value="month">Monthly</label></div></div></div></div>
+      <div><div class="btns"><button class="btn p" type="submit">Calculate</button><button class="btn q" id="example" type="button">Use sample figures</button></div>
         <p class="oops" id="askNote" role="alert" hidden></p></div>
     </div>
     <div class="card" id="rest" hidden>
       <h3 id="restHead"></h3><p id="gap"></p>
       <div class="pairs">
-        <label for="basicOpt" id="basicBox">Main part of pay<span class="aka" id="basicLabel">Basic pay a year</span><input id="basicOpt" type="text" inputmode="decimal" autocomplete="off"></label>
-        <label for="bonus">Yearly bonus<span class="aka">Variable pay</span><input id="bonus" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
-        <label for="joining">Welcome money<span class="aka">Joining bonus</span><input id="joining" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
-        <label for="stocks">Company shares<span class="aka">RSU or ESOP, a year</span><input id="stocks" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
-        <label for="npsIn">Retirement savings<span class="aka">Company's NPS</span><input id="npsIn" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
-        <label for="benefits">Health cover<span class="aka">Insurance</span><input id="benefits" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <label for="basicOpt" id="basicBox">Basic pay<span class="aka" id="basicLabel">Per year</span><input id="basicOpt" type="text" inputmode="decimal" autocomplete="off"></label>
+        <label for="bonus">Variable pay<span class="aka">Per year</span><input id="bonus" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <label for="joining">Joining bonus<span class="aka">One-time</span><input id="joining" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <label for="stocks">RSU or ESOP<span class="aka">Value per year</span><input id="stocks" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <label for="npsIn">Employer NPS<span class="aka">Per year</span><input id="npsIn" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <label for="benefits">Insurance<span class="aka">Annual premium</span><input id="benefits" type="text" inputmode="decimal" autocomplete="off" placeholder="0"></label>
       </div>
-      <label class="tick" id="noneRow"><input type="checkbox" id="none"><span>There's nothing else. No bonus and no shares.</span></label>
+      <label class="tick" id="noneRow"><input type="checkbox" id="none"><span>My CTC has no other components</span></label>
       <p class="oops" id="restNote" role="alert" hidden></p>
     </div>
-    <details id="more" hidden><summary class="btn q">More settings</summary>
+    <details id="more" hidden><summary class="btn q">Advanced settings</summary>
       <div class="card more">
-        <fieldset><legend>Your savings are taken on<span class="aka">PF</span></legend>
-          <label class="tick"><input type="radio" name="pf" id="pfLimit" value="limit" checked><span>Pay up to ₹25,000 a month<small>The legal limit, so at most ₹3,000 a month from you</small></span></label>
-          <label class="tick"><input type="radio" name="pf" id="pfFull" value="full"><span>All of the main part of my pay<small>Your full basic pay</small></span></label>
-          <label class="tick"><input type="radio" name="pf" id="pfNone" value="none"><span>I don't have these savings</span></label>
+        <fieldset><legend>PF contribution basis</legend>
+          <label class="tick"><input type="radio" name="pf" id="pfLimit" value="limit" checked><span>Wages up to ₹25,000 a month<small>Statutory limit. The employee share is at most ₹3,000 a month</small></span></label>
+          <label class="tick"><input type="radio" name="pf" id="pfFull" value="full"><span>Full basic pay</span></label>
+          <label class="tick"><input type="radio" name="pf" id="pfNone" value="none"><span>Not covered by PF</span></label>
         </fieldset>
-        <label class="tick"><input type="checkbox" id="pfInFixed"><span>The savings my company adds are already inside my monthly pay<small>Some letters count the company's PF there</small></span></label>
-        <label class="tick"><input type="checkbox" id="noEsi"><span>I don't have medical cover from the government<small>ESI. It only applies to wages up to ₹21,000 a month, in companies with 10 or more people</small></span></label>
-        <label for="state">State you work in<span class="aka">Some states take professional tax, at most ₹2,500 a year</span><select id="state"><option value="">No state tax, or not sure</option></select></label>
+        <label class="tick"><input type="checkbox" id="pfInFixed"><span>Employer PF is included in fixed pay<small>Some offer letters state it this way</small></span></label>
+        <label class="tick"><input type="checkbox" id="noEsi"><span>Not covered by ESI<small>ESI applies to wages up to ₹21,000 a month, in establishments with 10 or more employees</small></span></label>
+        <label for="state">State of employment<span class="aka">Determines professional tax, up to ₹2,500 a year</span><select id="state"><option value="">None, or not sure</option></select></label>
       </div>
     </details>
   </form>
   <div>
     <div id="answer" hidden>
-      <p class="badges" id="isExample" style="margin:0" hidden><span class="badge alt">Example numbers, not yours</span></p>
-      <div class="told" role="status">In your bank each month<strong id="rHand"></strong><p id="rFrom"></p></div>
+      <p class="badges" id="isExample" style="margin:0" hidden><span class="badge alt">Sample figures</span></p>
+      <div class="told" role="status">Monthly in-hand salary<strong id="rHand"></strong><p id="rFrom"></p></div>
       <p class="share" id="rShare"></p>
     </div>
     <div id="picture" hidden>
-      <figure class="card map" id="mapBox"><svg id="map" role="img" aria-label="Map of where your package goes"></svg></figure>
+      <figure class="card map" id="mapBox"><svg id="map" role="img" aria-label="CTC breakup"></svg></figure>
       <ul class="notes" id="rNotes"></ul>
     </div>
-    <div class="nest" id="nest"><h2>What's inside a package</h2>
-      <div class="n1"><b>Everything they spend on you</b><span class="aka">CTC</span><p>It isn't your salary.</p>
-        <div class="n2"><b>Pay that comes every month</b><span class="aka">Fixed pay, base pay or gross salary</span>
-          <div class="n3"><b>The main part of it</b><span class="aka">Basic pay</span></div>
-          <div class="chips"><span>Help with rent</span><span>Other extras</span></div></div>
-        <div class="chips"><span>Yearly bonus</span><span>Welcome money</span><span>Company shares</span><span>Savings</span><span>Thank-you money</span><span>Health cover</span></div></div>
-      <p class="hint" style="margin-top:12px">Can't find your monthly pay? Look at the salary page of your offer letter, or ask HR.</p></div>
+    <div class="nest" id="nest"><h2>How CTC is structured</h2>
+      <div class="n1"><b>CTC</b><p>Total annual cost to the company. It is not your salary.</p>
+        <div class="n2"><b>Fixed pay</b><p>Paid every month. Also called base pay or gross salary.</p>
+          <div class="n3"><b>Basic pay</b><p>The core component. PF and gratuity are based on it.</p></div>
+          <div class="chips"><span>HRA</span><span>Allowances</span></div></div>
+        <div class="chips"><span>Variable pay</span><span>Joining bonus</span><span>RSU or ESOP</span><span>Employer PF</span><span>Gratuity</span><span>Insurance</span></div></div>
+      <p class="hint" style="margin-top:12px">If your offer letter does not state fixed pay, check the salary annexure or ask HR.</p></div>
   </div>
 </section>
 <section class="pad" id="lineByLine" hidden>
-  <h2>Your pay, line by line</h2>
+  <h2>Salary breakup</h2>
   <div class="grid" style="align-items:start">
-    <div class="card"><h3>Your pay each month</h3><ul class="lines">
-      <li>Main part of your pay<output id="vBasic"></output><small>Basic pay</small></li>
-      <li>Rent help and other extras<output id="vAllow"></output><small>HRA and allowances</small></li>
-      <li class="sum">Before anything is cut<output id="vPay"></output></li></ul></div>
-    <div class="card"><h3>Taken out before you get it</h3><ul class="lines">
-      <li id="rowOwn">Savings in your name<output id="vOwn"></output><small id="sOwn"></small></li>
-      <li id="rowEsi">Medical cover<output id="vEsi"></output><small>ESI. 0.75% of your wages, for medical care and sick pay.</small></li>
-      <li>Income tax<output id="vTax"></output><small>TDS. Your company pays it to the government for you.</small></li>
-      <li id="rowPt">Small state tax<output id="vPt"></output><small id="sPt"></small></li>
-      <li class="sum">In your bank<output id="vHand"></output></li></ul></div>
-    <div class="card"><h3>In your package for the year, not in your monthly pay</h3><ul class="lines">
-      <li id="rowBonus">Yearly bonus<output id="vBonus"></output><small>Variable pay. It usually depends on targets, so don't plan your rent around it.</small></li>
-      <li id="rowJoin">Welcome money<output id="vJoin"></output><small>Joining bonus. Paid once. Many companies take it back if you leave early.</small></li>
-      <li id="rowStock">Company shares<output id="vStock"></output><small>RSU or ESOP. Not cash, and taxed as salary when you get them.</small></li>
-      <li id="rowBen">Health cover and benefits<output id="vBen"></output><small>Insurance. Spent on you, but not paid to you.</small></li>
-      <li id="rowNps">Retirement savings<output id="vNps"></output><small>Company's NPS. Locked until you retire.</small></li>
-      <li id="rowCo">Savings the company adds<output id="vCo"></output><small id="sCo"></small></li>
-      <li id="rowGr">Thank-you money<output id="vGr"></output><small>Gratuity. You get it after 5 years in the same company, or 1 year on a fixed-term contract.</small></li>
-      <li id="rowCoEsi">Medical cover, company's part<output id="vCoEsi"></output><small>ESI. 3.25% of your wages.</small></li>
-      <li id="rowGap">Not explained yet<output id="vGap"></output><small>Ask HR what it is.</small></li></ul></div>
+    <div class="card"><h3>Monthly earnings</h3><ul class="lines">
+      <li>Basic pay<output id="vBasic"></output></li>
+      <li>HRA and other allowances<output id="vAllow"></output></li>
+      <li class="sum">Fixed pay<output id="vPay"></output></li></ul></div>
+    <div class="card"><h3>Monthly deductions</h3><ul class="lines">
+      <li id="rowOwn">Employee PF<output id="vOwn"></output><small id="sOwn"></small></li>
+      <li id="rowEsi">Employee ESI<output id="vEsi"></output><small>0.75% of wages, for medical care and sick pay.</small></li>
+      <li>Income tax (TDS)<output id="vTax"></output><small>Deducted and deposited by your employer.</small></li>
+      <li id="rowPt">Professional tax<output id="vPt"></output><small id="sPt"></small></li>
+      <li class="sum">In-hand salary<output id="vHand"></output></li></ul></div>
+    <div class="card"><h3>Annual components outside monthly pay</h3><ul class="lines">
+      <li id="rowBonus">Variable pay<output id="vBonus"></output><small>Linked to performance, so the full amount is not assured.</small></li>
+      <li id="rowJoin">Joining bonus<output id="vJoin"></output><small>Paid once. Usually recoverable if you leave early.</small></li>
+      <li id="rowStock">RSU or ESOP<output id="vStock"></output><small>Not cash. Taxed as salary on vesting or exercise.</small></li>
+      <li id="rowBen">Insurance and benefits<output id="vBen"></output><small>Paid by your employer, not to you.</small></li>
+      <li id="rowNps">Employer NPS<output id="vNps"></output><small>Locked in until retirement.</small></li>
+      <li id="rowCo">Employer PF<output id="vCo"></output><small id="sCo"></small></li>
+      <li id="rowGr">Gratuity<output id="vGr"></output><small>Payable after 5 years of service, or 1 year on a fixed-term contract.</small></li>
+      <li id="rowCoEsi">Employer ESI<output id="vCoEsi"></output><small>3.25% of wages.</small></li>
+      <li id="rowGap">Not accounted for<output id="vGap"></output><small>Ask HR for the details.</small></li></ul></div>
   </div>
   <p class="drop tip" id="rExtra" hidden></p>
-  <div class="drop tip"><h3>Did your pay drop in September 2026?</h3><p>On 17 September, the limit for savings (PF) rose from ₹15,000 to ₹25,000 of monthly wages. As much as ₹1,200 more a month now goes into your own savings, and the company has to add the same.</p></div>
+  <div class="drop tip"><h3>PF wage ceiling raised in September 2026</h3><p>From 17 September 2026, the PF wage ceiling is ₹25,000 a month, up from ₹15,000. Employee PF can rise by up to ₹1,200 a month, with a matching increase from the employer.</p></div>
 </section>
 <p class="go"><a class="btn p" href="#compare">Next: Compare offers</a></p>
-<dialog id="how" aria-labelledby="howHead" closedby="any">
-  <div class="howTop"><h2 id="howHead">Demo</h2><button class="btn q" id="howClose" type="button">Close</button></div>
-  <video id="film" src="how-to.mp4" controls playsinline preload="none" aria-label="Video with no sound. The steps are also in words."></video>
-  <button class="btn p" id="howMine" type="button">Now try mine</button>
-  <div id="howSteps"><h3>The steps in words</h3>
-    <ol class="steps3">
-      <li><i>1</i><p>Find the big yearly number in your offer letter. The letter calls it CTC. Type it in the first box.</p></li>
-      <li><i>2</i><p>Find the pay that comes every month. It can say fixed pay, base pay or gross salary. Choose it, then type the amount.</p></li>
-      <li><i>3</i><p>Tap Show my pay. You'll see what reaches your bank each month.</p></li>
-    </ol>
-    <p class="hint">Can't find a number? Ask HR: "Could you please tell me my fixed pay for each month, before tax?"</p></div>
-</dialog>
 </main>
 
 <style>
@@ -212,34 +216,34 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:t
 </style>
 <main data-page="compare" hidden>
 <section class="pad">
-  <h1>Which offer <span class="mark">pays more</span>?</h1>
-  <p class="lead">A bigger package can mean less money every month. Fill in the yearly amounts from both letters.</p>
+  <h1>Compare <span class="mark">two offers</span></h1>
+  <p class="lead">A higher CTC does not always mean a higher in-hand salary. Enter the annual figures from both offer letters.</p>
   <form id="versus" novalidate>
     <div class="versus" id="offers"></div>
-    <div class="btns"><button class="btn p" type="submit">Compare them</button><button class="btn q" id="vsExample" type="button">Try an example</button></div>
+    <div class="btns"><button class="btn p" type="submit">Compare</button><button class="btn q" id="vsExample" type="button">Use sample figures</button></div>
     <p class="oops" id="vsNote" role="alert" hidden></p>
   </form>
   <div id="vsOut" hidden>
-    <p class="badges" id="vsIsExample" style="margin:0" hidden><span class="badge alt">Example numbers, not yours</span></p>
-    <div class="told" role="status">In your bank each month<strong id="vsSay"></strong><p id="vsMore"></p></div>
+    <p class="badges" id="vsIsExample" style="margin:0" hidden><span class="badge alt">Sample figures</span></p>
+    <div class="told" role="status">Monthly in-hand salary<strong id="vsSay"></strong><p id="vsMore"></p></div>
     <div class="card"><div class="ways4" id="vsBars"></div><p class="legend" id="vsKey"></p></div>
-    <div class="card"><table id="vsTable"><thead><tr><th scope="col">For one year</th><th scope="col">Offer A</th><th scope="col">Offer B</th></tr></thead><tbody id="vsRows"></tbody></table></div>
+    <div class="card"><table id="vsTable"><thead><tr><th scope="col">Annual figures</th><th scope="col">Offer A</th><th scope="col">Offer B</th></tr></thead><tbody id="vsRows"></tbody></table></div>
     <ul class="notes" id="vsNotes"></ul>
-    <p class="hint">Both use the new tax system, and the settings from the Your salary page.</p>
+    <p class="hint">Both offers use the new tax regime and the settings on the In-hand salary page.</p>
   </div>
 </section>
 <section class="pad">
-  <h2>Same package, four ways to pay</h2>
+  <h2>One CTC, four pay structures</h2>
   <p class="lead" id="waysSay"></p>
   <div class="card" style="margin-top:16px"><div class="ways4" id="ways4"></div><p class="legend" id="waysKey"></p></div>
-  <p class="hint" style="margin-top:12px">These are examples, not real offers. Tax on bonuses and shares is cut when they're paid.</p>
+  <p class="hint" style="margin-top:12px">Illustrative structures, not actual offers. Tax on bonuses and stock is deducted when they are paid.</p>
 </section>
 <section class="pad">
-  <h2>Ask HR before you sign</h2>
-  <p class="lead">These use HR's own words, so you can copy them as they are. Tick each one as you get an answer.</p>
+  <h2>Questions to ask HR before you sign</h2>
+  <p class="lead">Tick each item once HR has confirmed it.</p>
   <div class="askhr" id="askHr"></div>
 </section>
-<p class="go"><a class="btn p" href="#parts">Next: Pay parts</a></p>
+<p class="go"><a class="btn p" href="#parts">Next: CTC components</a></p>
 </main>
 
 <style>
@@ -251,36 +255,35 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:t
 <main data-page="parts" hidden>
 <section class="pad">
   <p class="badges"><span class="badge"><i></i><span id="partCount"></span></span></p>
-  <h1>What's inside <span class="mark">your pay</span>?</h1>
-  <p class="lead">Each part has its own pay day and its own tax rule. Pick when it comes.</p>
+  <h1>How CTC components are <span class="mark">paid and taxed</span></h1>
+  <p class="lead">Each component has its own payment schedule and tax treatment. Filter by when it is paid.</p>
   <div class="tools">
-    <div class="filters" role="radiogroup" aria-label="When it comes" id="whenPills"></div>
-    <div class="seg" role="radiogroup" aria-label="Tax system"><label><input type="radio" name="regime" id="regNew" value="new" checked>New tax system</label><label><input type="radio" name="regime" id="regOld" value="old">Old tax system</label></div>
-    <p class="aka">HR calls these the new and old tax regime.</p>
+    <div class="filters" role="radiogroup" aria-label="Payment schedule" id="whenPills"></div>
+    <div class="seg" role="radiogroup" aria-label="Tax regime"><label><input type="radio" name="regime" id="regNew" value="new" checked>New regime</label><label><input type="radio" name="regime" id="regOld" value="old">Old regime</label></div>
   </div>
   <div id="partList" aria-live="polite"></div>
-  <p class="hint" style="margin-top:14px">"Taxed" means it's added to your salary, and tax is worked out on the total. What the company adds to your savings and retirement is tax-free up to ₹7.5 lakh a year.</p>
+  <p class="hint" style="margin-top:14px">Taxable components are added to your salary and taxed at your slab rate. Employer PF, NPS and superannuation are exempt up to a combined ₹7.5 lakh a year.</p>
 </section>
 <section class="pad">
-  <h2>What the words in your letter mean</h2>
+  <h2>Terms used in offer letters</h2>
   <ul class="card rows" id="words" style="margin-top:16px"></ul>
 </section>
 <section class="pad">
-  <h2>What can be cut from your salary</h2>
+  <h2>Deductions from salary</h2>
   <div class="grid" style="align-items:start">
     <ul class="card rows" id="cutRows"></ul>
-    <div class="card"><h3>Where your savings go each month</h3><p>On wages of ₹25,000 a month or more, when the company uses the legal limit.</p><ul class="lines">
-      <li>You, into your savings<output>₹3,000</output></li><li>Company, into your savings<output>₹917</output></li><li>Company, into your pension<output>₹2,083</output></li><li>Company, life cover and charges<output>₹250</output></li></ul></div>
+    <div class="card"><h3>Allocation of PF contributions</h3><p>Monthly, on wages of ₹25,000 or more at the statutory limit.</p><ul class="lines">
+      <li>Employee, to PF<output>₹3,000</output></li><li>Employer, to PF<output>₹917</output></li><li>Employer, to pension (EPS)<output>₹2,083</output></li><li>Employer, to EDLI and charges<output>₹250</output></li></ul></div>
   </div>
-  <p class="hint" style="margin-top:12px">All cuts together can't be more than half of your wages.</p>
+  <p class="hint" style="margin-top:12px">Total deductions cannot exceed 50% of wages.</p>
 </section>
 <section class="pad">
-  <h2>If the main part of your pay is small</h2>
-  <p class="lead">Some companies keep basic pay low and pay the rest as extras. But since 21 November 2025, at least half of your total pay counts as "wages". Your savings, medical cover and thank-you money are worked out on wages.</p>
-  <p class="drop tip"><b>Example.</b> You earn ₹60,000 a month, and your basic pay is ₹18,000. The company adds ₹3,000 to your savings. Half of ₹63,000 is ₹31,500, so that's your wages. Your thank-you money after 10 years is ₹1,81,731, not ₹1,03,846.</p>
-  <p class="hint" style="margin-top:12px">Performance bonus, ESOPs and bills paid back to you don't count. Special allowance isn't settled. Some experts say all of it counts as wages.</p>
+  <h2>Low basic pay and the 50% wage rule</h2>
+  <p class="lead">Some employers keep basic pay low and pay the balance as allowances. Since 21 November 2025, at least 50% of total pay counts as wages. PF, ESI and gratuity are calculated on wages.</p>
+  <p class="drop tip"><b>Example.</b> Monthly pay is ₹60,000, basic pay is ₹18,000 and employer PF is ₹3,000. Half of ₹63,000 is ₹31,500, which is treated as wages. Gratuity after 10 years is ₹1,81,731, not ₹1,03,846.</p>
+  <p class="hint" style="margin-top:12px">Performance bonus, ESOPs and reimbursements are excluded. The treatment of special allowance is not settled. Some experts count all of it as wages.</p>
 </section>
-<p class="go"><a class="btn p" href="#later">Next: Money later</a></p>
+<p class="go"><a class="btn p" href="#later">Next: PF and gratuity</a></p>
 </main>
 
 <style>
@@ -292,67 +295,67 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:t
 </style>
 <main data-page="later" hidden>
 <section class="pad">
-  <p class="badges"><span class="badge"><i></i>Savings, thank-you money and pension</span></p>
-  <h1>Money you get <span class="mark">later</span></h1>
-  <p class="lead">This part of your package is locked for now. It's worked out on the main part of your pay, or on half of all your pay if that's more.</p>
+  <p class="badges"><span class="badge"><i></i>Long-term benefits</span></p>
+  <h1>PF, gratuity and <span class="mark">pension</span></h1>
+  <p class="lead">These benefits are part of your CTC but are payable later. They are calculated on basic pay, or on 50% of total pay if that is higher.</p>
   <div class="drop set">
-    <label for="basicLater">Main part of your pay, a month<span class="aka">Basic pay</span><input id="basicLater" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 22,000"></label>
-    <label for="payLater">All of your pay, a month<span class="aka">Fixed pay or gross salary, before anything is cut</span><input id="payLater" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 44,000"></label>
-    <label class="tick" style="align-self:end"><input type="checkbox" id="fixedTerm"><span>My job has an end date<small>A fixed-term contract</small></span></label>
-    <div><label for="years">Working years: <output id="yearsOut">5</output></label><input id="years" type="range" min="1" max="35" value="5"></div>
+    <label for="basicLater">Monthly basic pay<span class="aka">As shown on your payslip</span><input id="basicLater" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 22,000"></label>
+    <label for="payLater">Monthly fixed pay<span class="aka">Gross salary, before deductions</span><input id="payLater" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 44,000"></label>
+    <label class="tick" style="align-self:end"><input type="checkbox" id="fixedTerm"><span>Fixed-term contract</span></label>
+    <div><label for="years">Years of service: <output id="yearsOut">5</output></label><input id="years" type="range" min="1" max="35" value="5"></div>
   </div>
   <p class="share" id="laterAsk" style="margin-top:18px"></p>
   <p id="laterWage" style="margin-top:14px;max-width:72ch" hidden></p>
   <div class="grid" id="laterOut" style="margin-top:14px" hidden>
-    <div class="card"><h3 class="sq" style="--c:var(--m-pf)">Savings in your name</h3><span class="aka">PF</span><output class="big" id="pfBig"></output><div id="pfParts"><div class="split" aria-hidden="true"><i id="b1"></i><i id="b2"></i><i id="b3"></i></div>
-      <ul class="key"><li>You put in<output id="k1"></output></li><li>Your company adds<output id="k2"></output></li><li>Interest at 8.25%<output id="k3"></output></li></ul></div></div>
-    <div class="card"><h3 class="sq" style="--c:var(--m-grat)">Thank-you money</h3><span class="aka">Gratuity</span><output class="big" id="grBig"></output><p id="grSay"></p></div>
-    <div class="card"><h3 class="sq" style="--c:var(--m-pen)">Pension</h3><span class="aka">Comes with your PF</span><output class="big" id="pnBig"></output><p id="pnSay"></p></div>
+    <div class="card"><h3 class="sq" style="--c:var(--m-pf)">Provident fund (PF)</h3><output class="big" id="pfBig"></output><div id="pfParts"><div class="split" aria-hidden="true"><i id="b1"></i><i id="b2"></i><i id="b3"></i></div>
+      <ul class="key"><li>Employee contribution<output id="k1"></output></li><li>Employer contribution<output id="k2"></output></li><li>Interest at 8.25%<output id="k3"></output></li></ul></div></div>
+    <div class="card"><h3 class="sq" style="--c:var(--m-grat)">Gratuity</h3><output class="big" id="grBig"></output><p id="grSay"></p></div>
+    <div class="card"><h3 class="sq" style="--c:var(--m-pen)">Pension (EPS)</h3><output class="big" id="pnBig"></output><p id="pnSay"></p></div>
   </div>
 </section>
 <section class="pad">
-  <h2>When you can take it</h2>
+  <h2>Eligibility and withdrawal</h2>
   <div class="grid" style="align-items:start">
-    <div class="card"><h3 class="sq" style="--c:var(--m-pf)">Savings in your name</h3><span class="aka">PF</span><ul class="facts">
-      <li><b>Changing jobs</b>Move it to the new company with the same account number, called UAN. Taking it out stops it growing.</li>
-      <li><b>Lost your job</b>75% right away, and the rest after 12 months without work. A 2-month wait was approved on 19 November 2026, but it wasn't in force when we checked.</li>
-      <li><b>Still working</b>After 12 months of service, up to 75% for illness, study, a wedding, a home or an emergency.</li>
-      <li><b>Before 5 years</b>Money taken out before 5 years of total service can be taxed.</li></ul></div>
-    <div class="card"><h3 class="sq" style="--c:var(--m-grat)">Thank-you money</h3><span class="aka">Gratuity</span><ul class="facts">
-      <li><b>When you leave</b>After 5 years in the same company, or 1 year if your job has an end date. There's no wait if a person dies or can't work any more.</li>
-      <li><b>How much</b>15 days of your last wages for each year, counting 26 working days in a month.</li>
-      <li><b>Tax</b>Nothing on the first ₹20 lakh.</li></ul></div>
-    <div class="card"><h3 class="sq" style="--c:var(--m-pen)">Pension</h3><span class="aka">Comes with your PF</span><ul class="facts">
-      <li><b>After 10 years of work</b>Years from all your jobs count together, as long as you move your PF each time.</li>
-      <li><b>From age 58</b>A monthly pension for life, taxed as income. From 50 you can take a smaller one.</li></ul></div>
-    <div class="card"><h3 class="sq" style="--c:var(--m-pen)">Retirement savings</h3><span class="aka">NPS</span><ul class="facts">
-      <li><b>From age 60</b>In a private job you can take up to 80% in one payment. The rest buys a pension.</li>
-      <li><b>Tax</b>60% of the total is tax-free. The rest is taxed, and so is the pension.</li></ul></div>
-    <div class="card"><h3 class="sq" style="--c:var(--m-grat)">Leave you didn't use</h3><span class="aka">Leave encashment</span><ul class="facts">
-      <li><b>When you leave</b>One day's pay for each day of earned leave left. Tax-free up to ₹25 lakh over your career, within a formula.</li></ul></div>
-    <div class="card"><h3 class="sq" style="--c:var(--m-pf)">Money for your family</h3><span class="aka">EDLI, life cover that comes with your PF</span><ul class="facts">
-      <li><b>If you die while you have the job</b>Your family gets ₹2.5 lakh to ₹7 lakh.</li></ul></div>
+    <div class="card"><h3 class="sq" style="--c:var(--m-pf)">Provident fund (PF)</h3><ul class="facts">
+      <li><b>Change of employer</b>Transfer the balance under the same UAN. Withdrawing it stops further growth.</li>
+      <li><b>Unemployment</b>75% is available immediately and the rest after 12 months. A 2-month period was approved on 19 November 2026 but was not in force when last checked.</li>
+      <li><b>During service</b>After 12 months, up to 75% for illness, education, marriage, housing or an emergency.</li>
+      <li><b>Tax</b>Withdrawals before 5 years of total service can be taxable.</li></ul></div>
+    <div class="card"><h3 class="sq" style="--c:var(--m-grat)">Gratuity</h3><ul class="facts">
+      <li><b>Eligibility</b>5 years with one employer, or 1 year on a fixed-term contract. No minimum applies on death or disablement.</li>
+      <li><b>Amount</b>15 days of last drawn wages for each year of service, on a 26-day month.</li>
+      <li><b>Tax</b>Exempt up to ₹20 lakh.</li></ul></div>
+    <div class="card"><h3 class="sq" style="--c:var(--m-pen)">Pension (EPS)</h3><ul class="facts">
+      <li><b>Eligibility</b>10 years of service. Service with every employer counts if PF is transferred each time.</li>
+      <li><b>Payout</b>A monthly pension for life from age 58, taxed as income. A reduced pension is available from 50.</li></ul></div>
+    <div class="card"><h3 class="sq" style="--c:var(--m-pen)">National Pension System (NPS)</h3><ul class="facts">
+      <li><b>From age 60</b>Private-sector employees can withdraw up to 80% as a lump sum. The rest buys an annuity.</li>
+      <li><b>Tax</b>60% of the total is exempt. The rest and the annuity income are taxable.</li></ul></div>
+    <div class="card"><h3 class="sq" style="--c:var(--m-grat)">Leave encashment</h3><ul class="facts">
+      <li><b>On leaving</b>One day of pay for each day of earned leave. Exempt up to ₹25 lakh over a career, subject to a formula.</li></ul></div>
+    <div class="card"><h3 class="sq" style="--c:var(--m-pf)">EDLI life insurance</h3><ul class="facts">
+      <li><b>Death in service</b>The family receives ₹2.5 lakh to ₹7 lakh.</li></ul></div>
   </div>
 </section>
 <section class="pad">
-  <h2>When you leave a job</h2>
+  <h2>Full and final settlement</h2>
   <div class="grid" style="align-items:start">
-    <div class="card"><h3>You should get</h3><ul class="facts">
-      <li><b>Salary up to your last day</b>Within two working days.</li>
-      <li><b>Thank-you money</b>Gratuity. Within 30 days, if you've finished the years.</li>
-      <li><b>Money for unused earned leave</b></li>
-      <li><b>Papers</b>Your salary and tax certificate (Form 130), a relieving letter and your last payslip.</li></ul></div>
-    <div class="card"><h3>The company can take back</h3><ul class="facts">
-      <li><b>Pay for notice days you didn't work</b></li>
-      <li><b>Welcome money or moving money</b>If your letter says so.</li>
-      <li><b>Loans, advances and shares that aren't yours yet</b></li></ul></div>
-    <div class="card"><h3>If the company lets you go</h3><ul class="facts">
-      <li><b>Notice pay</b>Pay for the notice they didn't give. Taxed.</li>
-      <li><b>Job-cut pay, for workers</b>At least 15 days' average pay for each year. Tax-free up to ₹5 lakh.</li></ul></div>
+    <div class="card"><h3>Payable to you</h3><ul class="facts">
+      <li><b>Salary up to the last working day</b>Within two working days.</li>
+      <li><b>Gratuity</b>Within 30 days, if eligible.</li>
+      <li><b>Leave encashment</b>For unused earned leave.</li>
+      <li><b>Documents</b>Form 130, relieving letter and final payslip.</li></ul></div>
+    <div class="card"><h3>Recoverable by the employer</h3><ul class="facts">
+      <li><b>Notice shortfall</b>Pay for notice days not served.</li>
+      <li><b>Joining bonus or relocation allowance</b>If the offer letter provides for it.</li>
+      <li><b>Dues and unvested stock</b>Loans, advances and stock that has not vested.</li></ul></div>
+    <div class="card"><h3>On termination by the employer</h3><ul class="facts">
+      <li><b>Notice pay</b>Paid in place of notice. Taxable.</li>
+      <li><b>Retrenchment compensation, for workers</b>At least 15 days of average pay for each year of service. Exempt up to ₹5 lakh.</li></ul></div>
   </div>
-  <div class="drop tip"><h3>First job?</h3><p>The government's PM Viksit Bharat Rozgar Yojana pays you up to ₹15,000 if this is your first job with PF, you join between 1 August 2025 and 31 July 2027 and earn up to ₹1 lakh a month. It comes in two parts, after 6 and 12 months. There's no form to fill, but the second part needs a short course on handling money.</p></div>
+  <div class="drop tip"><h3>Incentive for first-time employees</h3><p>PM Viksit Bharat Rozgar Yojana pays up to ₹15,000 to first-time PF members who join between 1 August 2025 and 31 July 2027 and earn up to ₹1 lakh a month. It is paid in two instalments, after 6 and 12 months. No application is needed, but the second instalment requires a financial literacy course.</p></div>
 </section>
-<p class="go"><a class="btn p" href="#tax">Next: Save tax</a></p>
+<p class="go"><a class="btn p" href="#tax">Next: Tax regimes</a></p>
 </main>
 
 <style>
@@ -363,59 +366,59 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:t
 </style>
 <main data-page="tax" hidden>
 <section class="pad">
-  <p class="badges"><span class="badge"><i></i>For April 2026 to March 2027</span></p>
-  <h1><span id="taxA">Do you owe</span> <span class="mark" id="taxB">any income tax?</span></h1>
+  <p class="badges"><span class="badge"><i></i>FY 2026-27</span></p>
+  <h1><span id="taxA">New or old</span> <span class="mark" id="taxB">tax regime?</span></h1>
   <p class="lead" id="taxSay"></p>
   <div class="duo" style="margin-top:18px">
     <div class="drop">
-      <label for="payTax">Your pay for the year<span class="hint" style="display:block">Monthly pay, bonus and shares, before tax. Not your whole package.</span><input id="payTax" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5,50,000"></label>
-      <details id="less"><summary class="btn q">Add rent, savings, insurance or a loan</summary>
+      <label for="payTax">Annual pay<span class="hint" style="display:block">Fixed pay, variable pay and stock, before tax. Not the CTC.</span><input id="payTax" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 5,50,000"></label>
+      <details id="less"><summary class="btn q">Add deductions and exemptions</summary>
       <div class="fields">
-        <label for="basicTax">Main part of your pay, a month<span class="hint">Basic pay. If empty, we take half of your pay</span><input id="basicTax" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 22,000"></label>
-        <label for="rent">Rent you pay a month<input id="rent" type="text" inputmode="numeric" autocomplete="off" value="0"></label>
-        <label class="tick"><input type="checkbox" id="bigCity"><span>I live in Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune or Ahmedabad<small>Rent saves more tax in these eight cities</small></span></label>
-        <label for="save80C">Tax-saving investments a year<span class="hint">80C: PPF, ELSS, life insurance. Your PF is already counted.</span><input id="save80C" type="text" inputmode="numeric" autocomplete="off" value="0"></label>
-        <label for="health">Health insurance a year<span class="hint">Counted up to ₹25,000</span><input id="health" type="text" inputmode="numeric" autocomplete="off" value="0"></label>
-        <label for="parents">Your parents' health insurance<span class="hint">Counted up to ₹50,000. If they're under 60, enter at most ₹25,000.</span><input id="parents" type="text" inputmode="numeric" autocomplete="off" value="0"></label>
-        <label for="allow">Leave travel and children's allowances<span class="hint">What your company pays and you can claim in a year</span><input id="allow" type="text" inputmode="numeric" autocomplete="off" value="0"></label>
-        <label for="homeLoan">Home loan interest a year<span class="hint">Counted up to ₹2 lakh</span><input id="homeLoan" type="text" inputmode="numeric" autocomplete="off" value="0"></label>
-        <label for="ownNps">Your own retirement savings a year<span class="hint">NPS. Counted up to ₹50,000</span><input id="ownNps" type="text" inputmode="numeric" autocomplete="off" value="0"></label>
-        <p class="hint" style="grid-column:1/-1">We take your rent help (HRA) as half of basic pay in the eight big cities and 40% elsewhere.</p>
+        <label for="basicTax">Monthly basic pay<span class="hint">If blank, 50% of pay is assumed</span><input id="basicTax" type="text" inputmode="decimal" autocomplete="off" placeholder="e.g. 22,000"></label>
+        <label for="rent">Monthly rent paid<input id="rent" type="text" inputmode="numeric" autocomplete="off" value="0"></label>
+        <label class="tick"><input type="checkbox" id="bigCity"><span>Residence in Delhi, Mumbai, Kolkata, Chennai, Bengaluru, Hyderabad, Pune or Ahmedabad<small>The HRA exemption limit is higher in these eight cities</small></span></label>
+        <label for="save80C">Section 80C investments<span class="hint">PPF, ELSS and life insurance, per year. PF is already included.</span><input id="save80C" type="text" inputmode="numeric" autocomplete="off" value="0"></label>
+        <label for="health">Health insurance premium<span class="hint">Per year. Deduction limit ₹25,000</span><input id="health" type="text" inputmode="numeric" autocomplete="off" value="0"></label>
+        <label for="parents">Health insurance premium for parents<span class="hint">Limit ₹50,000. Enter at most ₹25,000 if they are under 60.</span><input id="parents" type="text" inputmode="numeric" autocomplete="off" value="0"></label>
+        <label for="allow">LTA and children's allowances<span class="hint">Amount claimable per year</span><input id="allow" type="text" inputmode="numeric" autocomplete="off" value="0"></label>
+        <label for="homeLoan">Home loan interest<span class="hint">Per year. Deduction limit ₹2 lakh</span><input id="homeLoan" type="text" inputmode="numeric" autocomplete="off" value="0"></label>
+        <label for="ownNps">Own NPS contribution<span class="hint">Per year. Deduction limit ₹50,000</span><input id="ownNps" type="text" inputmode="numeric" autocomplete="off" value="0"></label>
+        <p class="hint" style="grid-column:1/-1">HRA received is assumed to be 50% of basic pay in the eight cities and 40% elsewhere.</p>
       </div></details>
     </div>
     <div class="card">
-      <h3>Your income tax for the year</h3>
+      <h3>Estimated annual income tax</h3>
       <p id="taxAsk" style="margin-top:6px"></p>
-      <div id="taxOut" hidden><div class="bars"><div id="rowNew">New tax system<output id="tNew"></output><i><u id="barNew"></u></i></div><div id="rowOld">Old tax system<output id="tOld"></output><i><u id="barOld"></u></i></div></div>
+      <div id="taxOut" hidden><div class="bars"><div id="rowNew">New regime<output id="tNew"></output><i><u id="barNew"></u></i></div><div id="rowOld">Old regime<output id="tOld"></output><i><u id="barOld"></u></i></div></div>
       <p id="verdict" role="status"></p>
       <p id="verdictMore"></p>
       <p id="nps"></p>
-      <p class="hint" style="margin-top:14px">HR calls these the new and old tax regime. You're in the new one unless you choose the old one. Tell HR at the start of the year. You can still switch when you send your tax form, if it's on time.</p></div>
+      <p class="hint" style="margin-top:14px">The new regime is the default. Inform HR of your choice at the start of the year. You can still switch when you file the return on time.</p></div>
     </div>
   </div>
 </section>
 <section class="pad">
-  <h2>What lowers your tax</h2>
-  <div class="card" style="margin-top:16px"><table><thead><tr><th>What</th><th>New system</th><th>Old system</th></tr></thead><tbody id="cuts"></tbody></table></div>
-  <p class="hint" style="margin-top:12px">The new tax law changed the section numbers. You may still see the old numbers on forms.</p>
+  <h2>Deductions and exemptions by regime</h2>
+  <div class="card" style="margin-top:16px"><table><thead><tr><th>Item</th><th>New regime</th><th>Old regime</th></tr></thead><tbody id="cuts"></tbody></table></div>
+  <p class="hint" style="margin-top:12px">Section numbers changed under the new income tax law. Some forms may still show the earlier numbers.</p>
 </section>
 <section class="pad">
-  <h2>Tax-free money from your company</h2>
+  <h2>Tax-exempt benefits from your employer</h2>
   <div class="grid" style="align-items:start">
-    <div class="card"><h3>In both tax systems</h3><ul class="lines" id="freeBoth"></ul></div>
-    <div class="card"><h3>Only in the old tax system</h3><ul class="lines" id="freeOld"></ul></div>
+    <div class="card"><h3>Both regimes</h3><ul class="lines" id="freeBoth"></ul></div>
+    <div class="card"><h3>Old regime only</h3><ul class="lines" id="freeOld"></ul></div>
   </div>
-  <p class="hint" style="margin-top:12px">Advisers disagree about meal cards in the new system, so ask HR how your payroll treats them. Some companies let you swap part of your special allowance for these. Your CTC stays the same, but less of it is taxed.</p>
+  <p class="hint" style="margin-top:12px">Views differ on meal cards under the new regime, so confirm the treatment with HR. Some employers allow part of special allowance to be exchanged for these benefits, which lowers taxable pay without changing the CTC.</p>
 </section>
 <section class="pad">
-  <h2>When company shares are taxed</h2>
-  <div class="card" style="margin-top:16px"><table><thead><tr><th>What happens</th><th>Free shares<span class="aka">RSU</span></th><th>Right to buy<span class="aka">ESOP</span></th></tr></thead><tbody id="shareRows"></tbody></table></div>
+  <h2>Taxation of RSUs and ESOPs</h2>
+  <div class="card" style="margin-top:16px"><table><thead><tr><th>Event</th><th>RSU</th><th>ESOP</th></tr></thead><tbody id="shareRows"></tbody></table></div>
   <div class="grid">
-    <div class="card"><h3>The tax comes before the cash</h3><p style="margin-top:4px">You owe it even if you don't sell. Many companies sell some of your shares to pay it. In some startups, the tax on shares you buy (ESOPs) can wait for up to five years, or until you sell or leave.</p></div>
-    <div class="card"><h3>When you sell</h3><p style="margin-top:4px">Indian listed shares: 20% of the profit within 12 months, then 12.5%, with ₹1.25 lakh a year tax-free. Foreign and unlisted shares: 12.5% after 24 months, and your normal tax rate before that.</p></div>
+    <div class="card"><h3>Tax is due before any sale</h3><p style="margin-top:4px">Tax applies even if the shares are not sold. Many employers sell a portion to cover it. At some startups, ESOP tax can be deferred for up to five years, or until sale or exit.</p></div>
+    <div class="card"><h3>Capital gains on sale</h3><p style="margin-top:4px">Indian listed shares: 20% within 12 months, then 12.5%, with ₹1.25 lakh a year exempt. Foreign and unlisted shares: 12.5% after 24 months, and the slab rate before that.</p></div>
   </div>
 </section>
-<p class="go"><a class="btn p" href="#itr">Next: Tax form</a></p>
+<p class="go"><a class="btn p" href="#itr">Next: ITR filing</a></p>
 </main>
 
 <style>
@@ -429,79 +432,79 @@ table{width:100%;border-collapse:collapse}th,td{text-align:left;vertical-align:t
 </style>
 <main data-page="itr" hidden>
 <section class="pad">
-  <p class="badges"><span class="badge"><i></i>Free on the government site</span></p>
-  <h1>Send your <span class="mark">tax form</span> yourself</h1>
-  <p class="lead">Once a year, you tell the government what you earned and the tax you paid. The form is called an ITR, or income tax return. You send it on <a href="https://www.incometax.gov.in">incometax.gov.in</a>.</p>
-  <div class="jump"><button class="pill" type="button" data-to="i-form">Pick your form</button><button class="pill" type="button" data-to="i-steps">Send it</button><button class="pill" type="button" data-to="i-dates">Dates</button></div>
+  <p class="badges"><span class="badge"><i></i>Free on the official portal</span></p>
+  <h1>How to <span class="mark">file your ITR</span></h1>
+  <p class="lead">An income tax return (ITR) reports your annual income and the tax paid on it. It is filed on <a href="https://www.incometax.gov.in">incometax.gov.in</a>.</p>
+  <div class="jump"><button class="pill" type="button" data-to="i-form">Choose a form</button><button class="pill" type="button" data-to="i-steps">Filing steps</button><button class="pill" type="button" data-to="i-dates">Due dates</button></div>
 </section>
 <section class="pad" id="i-form">
-  <h2>Which form is yours?</h2>
-  <p class="lead">Tick what was true for you this year. Most employees tick nothing.</p>
+  <h2>Which ITR form applies?</h2>
+  <p class="lead">Select everything that applies to you this year. Most salaried employees select nothing.</p>
   <div class="pick">
-    <div class="sign" role="status">Your form<strong id="formName">ITR-1</strong><p id="formSay"></p><p id="formBy" style="font-weight:700;margin-top:2px"></p></div>
-    <fieldset class="ticks" aria-label="What was true for you this year">
-      <label class="tick"><input type="checkbox" id="f-shares"><span>I sold shares, funds, property, gold or crypto<small>Skip this for long-term gains up to ₹1.25 lakh on listed shares or equity funds</small></span></label>
-      <label class="tick"><input type="checkbox" id="f-foreign"><span>I have foreign shares, accounts or income<small>Stock from a foreign parent company counts</small></span></label>
-      <label class="tick"><input type="checkbox" id="f-bigIncome"><span>My total income is above ₹50 lakh</span></label>
-      <label class="tick"><input type="checkbox" id="f-houses"><span>I have income from more than two houses</span></label>
-      <label class="tick"><input type="checkbox" id="f-director"><span>I'm a director, or I hold unlisted shares</span></label>
-      <label class="tick"><input type="checkbox" id="f-esopWait"><span>My startup put off the tax on my shares<small>ESOPs</small></span></label>
-      <label class="tick"><input type="checkbox" id="f-losses"><span>I have losses to carry forward</span></label>
-      <label class="tick"><input type="checkbox" id="f-winnings"><span>I won money from a lottery or betting</span></label>
-      <label class="tick"><input type="checkbox" id="f-nri"><span>I lived outside India for most of the year</span></label>
-      <label class="tick"><input type="checkbox" id="f-business"><span>I also earn from freelancing or a business</span></label>
-      <label class="tick sub" id="subRow" hidden><input type="checkbox" id="f-presumptive"><span>I use the simple scheme, where a fixed share of what I receive counts as profit<small>Sections 44AD and 44ADA in the old numbering</small></span></label>
+    <div class="sign" role="status">Applicable form<strong id="formName">ITR-1</strong><p id="formSay"></p><p id="formBy" style="font-weight:700;margin-top:2px"></p></div>
+    <fieldset class="ticks" aria-label="What applies to you this year">
+      <label class="tick"><input type="checkbox" id="f-shares"><span>Sale of shares, mutual funds, property, gold or crypto<small>Exclude long-term gains up to ₹1.25 lakh on listed shares or equity funds</small></span></label>
+      <label class="tick"><input type="checkbox" id="f-foreign"><span>Foreign shares, accounts or income<small>Includes stock of a foreign parent company</small></span></label>
+      <label class="tick"><input type="checkbox" id="f-bigIncome"><span>Total income above ₹50 lakh</span></label>
+      <label class="tick"><input type="checkbox" id="f-houses"><span>Income from more than two house properties</span></label>
+      <label class="tick"><input type="checkbox" id="f-director"><span>Company directorship or unlisted shares</span></label>
+      <label class="tick"><input type="checkbox" id="f-esopWait"><span>ESOP tax deferred by a startup</span></label>
+      <label class="tick"><input type="checkbox" id="f-losses"><span>Losses to carry forward</span></label>
+      <label class="tick"><input type="checkbox" id="f-winnings"><span>Lottery or betting winnings</span></label>
+      <label class="tick"><input type="checkbox" id="f-nri"><span>Residence outside India for most of the year</span></label>
+      <label class="tick"><input type="checkbox" id="f-business"><span>Freelance or business income</span></label>
+      <label class="tick sub" id="subRow" hidden><input type="checkbox" id="f-presumptive"><span>Presumptive taxation scheme<small>A fixed share of receipts is treated as profit. Earlier sections 44AD and 44ADA</small></span></label>
     </fieldset>
   </div>
-  <h3 style="margin-top:24px">How the four forms differ</h3>
+  <h3 style="margin-top:24px">Comparison of ITR forms</h3>
   <ul class="card rows" id="forms" style="margin-top:10px"></ul>
-  <p class="hint" style="margin-top:12px">These conditions come from the latest forms, for income up to March 2026. We found no new forms for this year's income on 1 January 2027.</p>
+  <p class="hint" style="margin-top:12px">Based on the latest forms, for income up to March 2026. No forms for FY 2026-27 were found as of 1 January 2027.</p>
 </section>
 <section class="pad" id="i-steps">
-  <h2>Send it in seven steps</h2>
+  <h2>Filing in seven steps</h2>
   <div class="filing">
     <ol class="steps">
-      <li class="card"><div><h3>Get your salary and tax certificate</h3><p>HR gives it to you. It's called Form 130, the new name for Form 16.</p></div></li>
-      <li class="card"><div><h3>Check what the tax department has</h3><p>Log in and open Form 168, the new name for Form 26AS. If the tax there doesn't match your certificate, ask HR to fix it first.</p></div></li>
-      <li class="card"><div><h3>Start your return</h3><p>Choose Tax Year 2026-27, pick online filing, then your form.</p></div></li>
-      <li class="card"><div><h3>Check the numbers already filled in</h3><p>Add what's missing, such as savings and FD interest or pay from an earlier job.</p></div></li>
-      <li class="card"><div><h3>Compare the two tax systems</h3><p>The site works out your tax both ways. Choose the lower one.</p></div></li>
-      <li class="card"><div><h3>Pay, or claim your refund</h3><p>If tax is due, pay it on the same site. If too much was cut, the extra comes back to your bank account.</p></div></li>
-      <li class="card"><div><h3>Submit, then e-verify within 30 days</h3><p>Use the OTP sent to your Aadhaar-linked phone. Until then, your return doesn't count as filed.</p></div></li>
+      <li class="card"><div><h3>Obtain Form 130</h3><p>Issued by your employer. It shows your salary and the tax deducted, and replaces Form 16.</p></div></li>
+      <li class="card"><div><h3>Verify Form 168</h3><p>It replaces Form 26AS on the portal. If the tax credits do not match Form 130, ask HR to correct them first.</p></div></li>
+      <li class="card"><div><h3>Start the return</h3><p>Select Tax Year 2026-27, online filing and the applicable form.</p></div></li>
+      <li class="card"><div><h3>Review the pre-filled data</h3><p>Add missing income, such as savings and FD interest or salary from an earlier employer.</p></div></li>
+      <li class="card"><div><h3>Compare the two regimes</h3><p>The portal calculates tax under both. Select the lower one.</p></div></li>
+      <li class="card"><div><h3>Pay the balance or claim a refund</h3><p>Pay any tax due on the portal. Excess tax is refunded to your bank account.</p></div></li>
+      <li class="card"><div><h3>Submit and e-verify within 30 days</h3><p>Use the OTP sent to your Aadhaar-linked mobile number. The return does not count as filed until it is verified.</p></div></li>
     </ol>
     <aside>
-      <div class="card"><h3>Keep these ready</h3><p style="margin-top:4px">PAN linked to Aadhaar, the salary and tax certificate from every company, interest certificates, and your bank account number with IFSC code. For the old tax system, also rent receipts and proofs of insurance, investments and a home loan.</p></div>
-      <div class="drop tip"><h3>Keep your OTP to yourself</h3><p>The tax department doesn't ask for your OTP, password or card details by phone, SMS or email. Anyone who does is trying to cheat you.</p></div>
+      <div class="card"><h3>Documents required</h3><p style="margin-top:4px">PAN linked to Aadhaar, Form 130 from every employer, interest certificates, and bank account number with IFSC. For the old regime, also rent receipts and proof of insurance, investments and home loan.</p></div>
+      <div class="drop tip"><h3>Protect your OTP</h3><p>The Income Tax Department does not ask for an OTP, password or card details by phone, SMS or email. Treat any such request as fraud.</p></div>
     </aside>
   </div>
 </section>
 <section class="pad" id="i-dates">
-  <h2>Dates for April 2026 to March 2027</h2>
+  <h2>Due dates for FY 2026-27</h2>
   <ol class="card when">
-    <li><span class="chip">31 Mar 2027</span>Last day to invest if you use the old tax system</li>
-    <li><span class="chip">15 Jun 2027</span>Your company gives you the certificate (Form 130)</li>
-    <li><span class="chip">31 Jul 2027</span>Last date for ITR-1 and ITR-2</li>
-    <li><span class="chip">31 Aug 2027</span>Last date for ITR-3 and ITR-4 without an audit</li>
-    <li><span class="chip">31 Dec 2027</span>Last date to file late or claim a refund</li>
-    <li><span class="chip">31 Mar 2028</span>Last date to correct a return, with a fee after 31 December</li>
+    <li><span class="chip">31 Mar 2027</span>Last date to invest for old regime deductions</li>
+    <li><span class="chip">15 Jun 2027</span>Form 130 issued by employers</li>
+    <li><span class="chip">31 Jul 2027</span>Due date for ITR-1 and ITR-2</li>
+    <li><span class="chip">31 Aug 2027</span>Due date for ITR-3 and ITR-4 without audit</li>
+    <li><span class="chip">31 Dec 2027</span>Last date for a belated return or refund claim</li>
+    <li><span class="chip">31 Mar 2028</span>Last date for a revised return, with a fee after 31 December</li>
   </ol>
-  <p class="hint" style="margin-top:12px">The government sometimes moves these dates, so check before you file. Late filing for April 2025 to March 2026 closed on 31 December 2026. If you did file, you can correct that return until 31 March 2027, for a fee.</p>
+  <p class="hint" style="margin-top:12px">Due dates may be extended, so confirm them before filing. Belated filing for FY 2025-26 closed on 31 December 2026. Returns already filed can be revised until 31 March 2027, for a fee.</p>
   <div class="grid">
-    <div class="card"><h3>Zero tax still means a return</h3><p style="margin-top:4px">Once your income crosses ₹4 lakh you must file, even if your tax is ₹0.</p></div>
-    <div class="card"><h3>Filing late costs you</h3><p style="margin-top:4px">₹1,000 if your income is up to ₹5 lakh and ₹5,000 above that, plus 1% a month on unpaid tax. You also can't choose the old tax system for that year.</p></div>
-    <div class="card"><h3>Two jobs in one year</h3><p style="margin-top:4px">Tell your new company about your earlier pay. Otherwise both give you the full tax-free limit, and you owe the difference when you file.</p></div>
+    <div class="card"><h3>Filing applies even at zero tax</h3><p style="margin-top:4px">A return is mandatory once income exceeds ₹4 lakh, even if no tax is payable.</p></div>
+    <div class="card"><h3>Late filing</h3><p style="margin-top:4px">The fee is ₹1,000 for income up to ₹5 lakh and ₹5,000 above that, plus 1% a month on unpaid tax. The old regime is not available for a late return.</p></div>
+    <div class="card"><h3>Two employers in one year</h3><p style="margin-top:4px">Declare earlier income to the new employer. Otherwise both apply the full exemption limit, and the shortfall is payable at filing.</p></div>
   </div>
 </section>
-<p class="go"><a class="btn" href="#ctc">Back to your CTC</a></p>
+<p class="go"><a class="btn" href="#ctc">Back to In-hand salary</a></p>
 </main>
 
 <style>
 footer{padding:clamp(22px,3vw,36px) var(--gut) 44px;border-top:1.5px solid var(--line)}footer p{max-width:76ch;margin:4px 0 14px}#sources{margin-top:18px;display:grid;gap:20px 28px;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));font-size:15px}#sources ul{margin-top:6px;display:grid;gap:5px}
 </style>
 <footer>
-  <h3>Before you rely on this</h3>
-  <p>This is general information, not tax or legal advice. The sums assume a simple salary with no other income. Check your own case with your HR team or a CA. Rules were checked on 1 January 2027, mostly on expert and news sites, and the February Budget may change them for later years.</p>
-  <details><summary class="btn q">Where the rules come from</summary><ul id="sources"></ul></details>
+  <h3>Disclaimer</h3>
+  <p>For general information only. This is not tax or legal advice. Calculations assume salary income with no other source. Confirm your own case with HR or a chartered accountant. Rules were last checked on 1 January 2027, mainly against expert and news sources, and may change with the February Budget.</p>
+  <details><summary class="btn q">Sources</summary><ul id="sources"></ul></details>
 </footer>
 
 <script>
@@ -785,167 +788,163 @@ const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and 
 
 /* Fixed lists */
 const li = html => `<li>${html}</li>`;
-const TAGS = { taxed: 'Taxed', part: 'Partly taxed', free: 'Tax-free' };
+const TAGS = { taxed: 'Taxable', part: 'Partly taxable', free: 'Exempt' };
 const tag = kind => `<span class="tag ${kind}">${TAGS[kind]}</span>`;
 const fillList = (id, rows) => { $(id).innerHTML = rows.join(''); };
 const table = (id, rows) => fillList(id, rows.map(([head, ...cells]) => `<tr><th scope="row">${head}</th>${cells.map(c => `<td${c === 'No' ? ' class="no"' : ''}>${c}</td>`).join('')}</tr>`));
 
-/* Every part of a package: everyday name, the word a letter uses, what to know, tax in the new system, tax in the old, then words that differ by system. */
+/* Every CTC component: name, what to know, tax in the new regime, tax in the old, then words that differ by regime. */
 const PARTS = [
-  ['month', 'Every month', "This is your monthly salary. By law it's due by the 7th of the next month.", [
-    ['Main part of your pay', 'Basic pay', 'Your savings and thank-you money are worked out from it.', 'taxed'],
-    ['Help with rent', 'HRA', '', 'taxed', 'part', '', 'Part of it is tax-free if you pay rent.'],
-    ['Whatever is left over', 'Special allowance', 'Also called flexi, other or balancing allowance.', 'taxed'],
-    ['Extra for rising prices', 'DA, or dearness allowance', 'Normal in government and bank jobs, rare in private offices.', 'taxed'],
-    ['Money for travelling to work', 'Travel allowance', 'A flat amount.', 'taxed'],
-    ['Small monthly extras', 'City, medical, phone, food or fuel allowance', 'Flat cash, with no bills.', 'taxed'],
-    ['Pay for extra or odd hours', 'Shift, night, on-call or overtime pay', '', 'taxed'],
-    ['A share of what you sell', 'Sales commission', 'Some companies pay it every quarter.', 'taxed'],
-    ['Bills paid back to you', 'Reimbursements', 'Phone bills, official travel and meal cards, within the limits on the Save tax page.', 'free'],
+  ['month', 'Monthly', 'Regular salary, due by the 7th of the following month.', [
+    ['Basic pay', 'The core component. PF and gratuity are based on it.', 'taxed'],
+    ['Dearness allowance (DA)', 'Offsets inflation. Standard in government and bank jobs, rare in the private sector.', 'taxed'],
+    ['House rent allowance (HRA)', 'Paid towards rent.', 'taxed', 'part', '', 'Partly exempt if you pay rent.'],
+    ['Special allowance', 'The balance of fixed pay. Also called flexi or balancing allowance.', 'taxed'],
+    ['Conveyance allowance', 'A fixed amount for commuting.', 'taxed'],
+    ['City, medical, phone, food or fuel allowance', 'Paid in cash, without bills.', 'taxed'],
+    ['Shift, night, on-call and overtime pay', 'Paid for additional or irregular hours.', 'taxed'],
+    ['Sales commission', 'A share of sales, sometimes paid quarterly.', 'taxed'],
+    ['Reimbursements', 'Phone bills, official travel and meal cards, within the limits on the Tax regimes page.', 'free'],
   ]],
-  ['once', 'In one payment', "It's in your package, but not in your monthly salary.", [
-    ['Yearly bonus', 'Variable pay or performance bonus', 'It can also come every quarter or half-year, after results are known. You may get less than the full amount.', 'taxed'],
-    ['Welcome money', 'Joining bonus', 'Paid soon after you join. Some companies split it over two years, and most take it back if you leave early.', 'taxed'],
-    ['Money for staying on', 'Retention bonus or long-term cash', "You get it if you're still there on a set date.", 'taxed'],
-    ['Money to leave your old job early', 'Notice buyout', 'The new company pays what your old one cuts for short notice.', 'taxed'],
-    ['Money for moving city', 'Relocation', 'A flat amount is taxed. Real costs of a job transfer are tax-free.', 'part'],
-    ['A bonus the law gives you', 'Statutory bonus', 'By 30 November each year, if your wages are up to ₹21,000 a month. It is 8.33% to 20% of wages.', 'taxed'],
-    ['Festival and other bonuses', 'Festival, referral or 13th-month bonus', 'When the company gives it, often once a year.', 'taxed'],
-    ['Holiday travel money', 'LTA, or leave travel allowance', "When you claim a trip, or in your salary if you don't.", 'taxed', 'part', '', 'The fare inside India is tax-free for 2 trips in 4 years.'],
-    ['Late money from a pay rise', 'Arrears', 'It counts in the year you get it, and you can claim relief with Form 39.', 'taxed'],
+  ['once', 'Annual or one-time', 'Included in CTC but not in monthly salary.', [
+    ['Variable pay', 'Performance bonus, paid quarterly, half-yearly or annually. The payout can be less than the full amount.', 'taxed'],
+    ['Joining bonus', 'Paid soon after joining, sometimes over two years. Usually recoverable if you leave early.', 'taxed'],
+    ['Retention bonus', 'Paid if you are still employed on a set date. Also called long-term cash.', 'taxed'],
+    ['Notice buyout', 'The new employer pays the amount recovered by the previous one for short notice.', 'taxed'],
+    ['Relocation allowance', 'A fixed amount is taxable. Actual transfer expenses are exempt.', 'part'],
+    ['Statutory bonus', 'Due by 30 November each year on wages up to ₹21,000 a month, at 8.33% to 20% of wages.', 'taxed'],
+    ['Festival, referral or 13th-month bonus', 'Paid as per company policy, often once a year.', 'taxed'],
+    ['Leave travel allowance (LTA)', 'Paid against a travel claim, or with salary if unclaimed.', 'taxed', 'part', '', 'Domestic fare is exempt for 2 trips in 4 years.'],
+    ['Salary arrears', 'Taxable in the year of receipt. Relief can be claimed with Form 39.', 'taxed'],
   ]],
-  ['shares', 'As shares', 'Taxed as salary when you get them, and again on the profit when you sell.', [
-    ['Free company shares', 'RSUs', 'They become yours on set dates, usually over four years. Taxed on their value that day.', 'taxed'],
-    ['A right to buy shares at a fixed price', 'ESOPs', 'You can buy after a wait. Taxed when you buy, on market value minus your price.', 'taxed'],
-    ['Shares at a discount', 'ESPP', 'The discount is taxed.', 'taxed'],
-    ['Cash that follows the share price', 'Phantom stock or SARs', 'Paid on a set date.', 'taxed'],
+  ['shares', 'Stock', 'Taxed as salary on receipt, and as capital gains on sale.', [
+    ['Restricted stock units (RSU)', 'Shares allotted on vesting dates, usually over four years. Taxed on the market value at vesting.', 'taxed'],
+    ['Employee stock options (ESOP)', 'A right to buy shares at a fixed price after vesting. Taxed on exercise, on market value less the exercise price.', 'taxed'],
+    ['Employee stock purchase plan (ESPP)', 'Shares offered at a discount. The discount is taxable.', 'taxed'],
+    ['Phantom stock or SARs', 'Cash linked to the share price, paid on a set date.', 'taxed'],
   ]],
-  ['later', 'Later', 'Locked until you leave the job or retire.', [
-    ['Savings the company adds', "Company's PF", 'Goes into your savings account every month.', 'free'],
-    ['Thank-you money', 'Gratuity', 'When you leave after 5 years, or after 1 year on a fixed-term contract. Tax-free up to ₹20 lakh.', 'free'],
-    ['Retirement savings the company adds', "Company's NPS", 'Every month, if your company offers it.', 'free', 'free', 'Up to 14% of basic pay and DA.', 'Up to 10% of basic pay and DA.'],
-    ["Pay for leave you didn't use", 'Leave encashment', 'Tax-free up to ₹25 lakh when you leave. Taxed if you get it while you still work there.', 'part'],
-    ['Extra retirement fund', 'Superannuation', 'At retirement, if the company has one. Not taxed when the company pays in.', 'free'],
+  ['later', 'Deferred', 'Payable when you leave the company or retire.', [
+    ['Employer PF', 'Credited to your PF account every month.', 'free'],
+    ['Employer NPS', 'Credited to your NPS account every month, where offered.', 'free', 'free', 'Exempt up to 14% of basic pay and DA.', 'Exempt up to 10% of basic pay and DA.'],
+    ['Gratuity', 'Payable after 5 years of service, or 1 year on a fixed-term contract. Exempt up to ₹20 lakh.', 'free'],
+    ['Leave encashment', 'Exempt up to ₹25 lakh when you leave. Taxable if paid during service.', 'part'],
+    ['Superannuation fund', 'Paid at retirement, where offered. Employer contributions are not taxed when made.', 'free'],
   ]],
-  ['never', 'Never as cash', 'The company spends this on you. It never reaches your bank.', [
-    ['Health cover', 'Health insurance', 'The premium your company pays.', 'free'],
-    ['Life and accident cover', 'Group insurance', 'Normally not taxed.', 'free'],
-    ['Medical cover for lower pay', "Company's ESI", 'For wages up to ₹21,000 a month.', 'free'],
-    ['Office cab or bus', '', 'Travel between home and office.', 'free'],
-    ['Training, laptop and phone for work', '', 'As long as the company owns the device.', 'free'],
-    ['Company car you also use yourself', '', '₹5,000 a month is taxed for an electric car or an engine up to 1.6 litres, and ₹7,000 for a bigger one. A driver adds ₹3,000.', 'part'],
-    ['Company house', '', 'A share of your salary is added as income and taxed.', 'part'],
-    ['Club membership or a holiday', '', 'When the company pays for it.', 'taxed'],
+  ['never', 'Non-cash', 'Paid by the employer on your behalf and never credited to your bank account.', [
+    ['Health insurance', 'Premium paid by the employer.', 'free'],
+    ['Group life and accident insurance', 'Normally exempt.', 'free'],
+    ['Employer ESI', 'Medical cover for wages up to ₹21,000 a month.', 'free'],
+    ['Office transport', 'Cab or bus between home and office.', 'free'],
+    ['Training and work devices', 'Exempt while the employer owns the device.', 'free'],
+    ['Company car with personal use', '₹5,000 a month is taxable for an electric car or an engine up to 1.6 litres, and ₹7,000 for a larger engine. A driver adds ₹3,000.', 'part'],
+    ['Company accommodation', 'A percentage of salary is added to taxable income.', 'part'],
+    ['Club membership or holiday', 'Taxable when paid by the employer.', 'taxed'],
   ]],
 ];
-put('partCount', `${PARTS.reduce((n, g) => n + g[3].length, 0)} parts of a package`);
+put('partCount', `${PARTS.reduce((n, g) => n + g[3].length, 0)} CTC components`);
 fillList('whenPills', [...PARTS, ['all', 'All']].map(([key, name], i) => `<label class="pill"><input type="radio" name="when" id="w-${key}" value="${key}"${i ? '' : ' checked'}>${name}</label>`));
 const showParts = () => {
   const old = chosen('regime') === 'old', when = chosen('when');
-  fillList('partList', PARTS.filter(g => when === 'all' || g[0] === when).map(([, name, about, rows]) => `<div class="group"><div><h2>${name}</h2><p>${about}</p></div><ul class="card rows">${rows.map(([part, word, text, a, b = a, newText = '', oldText = newText]) =>
-    li(`<b>${part}</b>${tag(old ? b : a)}<small>${[word && `${word}.`, text, old ? oldText : newText].filter(Boolean).join(' ')}</small>`)).join('')}</ul></div>`));
+  fillList('partList', PARTS.filter(g => when === 'all' || g[0] === when).map(([, name, about, rows]) => `<div class="group"><div><h2>${name}</h2><p>${about}</p></div><ul class="card rows">${rows.map(([name, text, a, b = a, newText = '', oldText = newText]) =>
+    li(`<b>${name}</b>${tag(old ? b : a)}<small>${text} ${old ? oldText : newText}</small>`)).join('')}</ul></div>`));
 };
 
 fillList('cutRows', [
-  ['Savings in your name', '12% of wages', 'PF. Many companies stop at ₹25,000 of wages, so at most ₹3,000 a month.'],
-  ['Medical cover', '0.75% of wages', 'ESI. Only for wages up to ₹21,000 a month. It pays for medical care and sick pay.'],
-  ['Small state tax', 'Up to ₹2,500 a year', 'Professional tax. Only some states take it. Pick yours in the settings on the Your salary page.'],
-  ['Income tax', 'Depends on your pay', 'TDS. Your tax for the year, spread over the months.'],
-  ['Worker fund', 'A small amount', 'Labour welfare fund. Once or twice a year, in some states.'],
+  ['Employee PF', '12% of wages', 'Often limited to wages of ₹25,000, so at most ₹3,000 a month. Credited to your PF account.'],
+  ['Employee ESI', '0.75% of wages', 'Applies to wages up to ₹21,000 a month. Covers medical care and sick pay.'],
+  ['Professional tax', 'Up to ₹2,500 a year', 'Levied by some states. Select yours under Advanced settings on the In-hand salary page.'],
+  ['Income tax (TDS)', 'As per slab', 'Annual tax, deducted in monthly instalments.'],
+  ['Labour welfare fund', 'A nominal amount', 'Once or twice a year, in some states.'],
 ].map(([a, b, c]) => li(`<b>${a}</b><b>${b}</b><small>${c}</small>`)));
 
 fillList('words', [
-  ['CTC', 'Your package. Everything the company spends on you in a year.'],
-  ['Fixed pay, base pay or gross salary', 'The pay that comes every month, before anything is cut.'],
-  ['Basic pay', 'The main part of that pay.'],
-  ['HRA', 'Help with rent.'],
-  ['PF', 'Savings in your name.'],
-  ['Gratuity', 'Thank-you money after 5 years.'],
-  ['Variable pay', 'A bonus that depends on results.'],
-  ['In-hand, or take-home', 'What reaches your bank.'],
-  ['Retirals', 'The savings and thank-you money the company adds. All of it comes later.'],
-  ['Target CTC', 'Counts the full bonus, even though you may get less.'],
-  ['First-year CTC', 'Counts the welcome money, so it drops in the second year.'],
-  ['CTC with stocks', 'Check if it counts one year of shares or all four.'],
+  ['CTC', 'Cost to company. The total annual cost of employing you.'],
+  ['Fixed pay', 'Paid every month, before deductions. Also called base pay or gross salary.'],
+  ['Basic pay', 'The core component of fixed pay.'],
+  ['In-hand salary', 'Fixed pay less PF, ESI and taxes. Also called take-home or net pay.'],
+  ['Retirals', 'Employer PF, NPS and gratuity, payable later.'],
+  ['Target CTC', 'Assumes the full payout of variable pay.'],
+  ['First-year CTC', 'Includes the joining bonus, so it falls in the second year.'],
+  ['CTC with stock', 'Check whether it counts one year of stock or the full grant.'],
 ].map(([a, b]) => li(`<b>${a}</b><span></span><small>${b}</small>`)));
 
-/* How a package splits, as a bar: colour, name, words after the amount, and the amount. */
+/* How a CTC splits, as a bar: colour, name, words after the amount, and the amount. */
 const KEY = [
-  ['var(--m-bank)', 'Paid every month', 'monthly', o => o.fixed],
+  ['var(--m-bank)', 'Fixed pay', 'fixed', o => o.fixed],
   ['var(--m-once)', 'Bonuses', 'in bonuses', o => o.bonus + o.joining],
-  ['var(--ink)', 'Shares', 'in shares', o => o.stocks],
-  ['var(--m-pf)', 'Savings and benefits', 'in savings and benefits', o => o.pfCompany + o.gratuity + o.nps + o.esiCompany + o.benefits],
-  ['repeating-linear-gradient(-45deg,var(--soft) 0 2px,transparent 2px 7px)', 'Not explained', 'not explained', o => o.unexplained],
+  ['var(--ink)', 'Stock', 'in stock', o => o.stocks],
+  ['var(--m-pf)', 'PF, gratuity and benefits', 'in PF, gratuity and benefits', o => o.pfCompany + o.gratuity + o.nps + o.esiCompany + o.benefits],
+  ['repeating-linear-gradient(-45deg,var(--soft) 0 2px,transparent 2px 7px)', 'Not accounted for', 'not accounted for', o => o.unexplained],
 ];
 const bar = (o, most = o.ctc) => `<div class="stack" aria-hidden="true" style="width:${o.ctc / most * 100}%">${KEY.map(([c, , , v]) => v(o) > 1 ? `<i style="background:${c};flex:${v(o) / o.ctc}"></i>` : '').join('')}</div>`;
 const legend = (id, offers) => fillList(id, KEY.filter(k => offers.some(o => k[3](o) > 1)).map(([c, name]) => `<span class="sq" style="--c:${c}">${name}</span>`));
 
-/* One package of 20 lakh paid in four ways, worked out with the same sums as Your salary. */
+/* One CTC of 20 lakh paid in four ways, worked out with the same sums as the In-hand salary page. */
 const FOUR = [
-  ['Main pay plus monthly extras', 'Basic pay and allowances. Common in IT services and large Indian companies.', { bonus: 200000 }],
-  ['One flat pay, no extras', 'Basic pay only. Small firms, some startups and foreign companies.', { basicShare: 1, pf: 'full' }],
-  ['A big part depends on results', 'High variable pay. Sales, banks and consulting.', { bonus: 600000 }],
-  ['Smaller pay plus shares', 'Base pay, bonuses and RSUs. Global product companies.', { fixed: 1100000, bonus: 110000, joining: 200000 }],
+  ['Basic pay and allowances', 'IT services and large Indian companies', { bonus: 200000 }],
+  ['Basic pay only', 'Small firms, some startups and foreign companies', { basicShare: 1, pf: 'full' }],
+  ['Fixed pay with high variable pay', 'Sales, banking and consulting', { bonus: 600000 }],
+  ['Base pay, bonuses and RSUs', 'Global product companies', { fixed: 1100000, bonus: 110000, joining: 200000 }],
 ].map(([name, who, parts]) => ({ name, who, o: exampleOffer({ ctc: 2000000, ...parts }) }));
 const hands = FOUR.map(f => f.o.inHandMonth);
-put('waysSay', `These four jobs all have a package of ₹20 lakh. What reaches the bank runs from ${inr(Math.min(...hands))} to ${inr(Math.max(...hands))} a month.`);
+put('waysSay', `All four jobs have a CTC of ₹20 lakh. Monthly in-hand salary ranges from ${inr(Math.min(...hands))} to ${inr(Math.max(...hands))}.`);
 fillList('ways4', FOUR.map(({ name, who, o }) => `<div><h3>${name}<output>${inr(o.inHandMonth)} a month</output></h3><small>${who}</small>${bar(o)}<small>${KEY.filter(k => k[3](o) > 1).map(k => `${big(k[3](o))} ${k[2]}`).join(', ')}</small></div>`));
 legend('waysKey', FOUR.map(f => f.o));
 
 fillList('askHr', [
-  'What is my fixed pay each month, before tax, and how much of it is basic pay?', "Is the company's PF inside my fixed pay, or added on top?",
-  'Is PF taken on ₹25,000 or on my full basic pay?', 'How much variable pay did people really get in the last two years, and when is it paid?',
-  'Do I get the bonus if I resign before the payment date?', 'Until when can you take back the joining bonus?',
-  'When do my shares vest, and does the CTC count one year of them or all?', 'How long is the notice period, and can it be bought out?',
+  'What is my monthly fixed pay before deductions, and how much of it is basic pay?', 'Is employer PF included in fixed pay, or paid in addition to it?',
+  'Is PF calculated on ₹25,000 or on full basic pay?', 'What share of variable pay was paid out in the last two years, and when is it paid?',
+  'Is variable pay forfeited if I resign before the payment date?', 'Until when can the joining bonus be recovered?',
+  'What is the vesting schedule, and does the CTC count one year of stock or the full grant?', 'What is the notice period, and can it be bought out?',
 ].map((t, i) => `<label class="tick"><input type="checkbox" id="q-${i + 1}"><span>${t}</span></label>`));
 
-/* Save tax */
+/* Tax regimes */
 table('cuts', [
-  ['Tax-free amount everyone gets<small class="aka">Standard deduction</small>', '₹75,000', '₹50,000'],
-  ['Retirement savings your company adds<small class="aka">NPS</small>', 'Up to 14% of basic pay', 'Up to 10% of basic pay'],
-  ['Tax-saving investments<small class="aka">PF, PPF, ELSS, life insurance. Section 123, earlier 80C</small>', 'No', 'Up to ₹1.5 lakh'],
-  ['Rent you pay<small class="aka">If you get HRA</small>', 'No', 'Yes, within limits'],
-  ["Holiday travel and children's allowances", 'No', 'Yes, within limits'],
+  ['Standard deduction', '₹75,000', '₹50,000'],
+  ['Employer NPS', 'Up to 14% of basic pay', 'Up to 10% of basic pay'],
+  ['PF, PPF, ELSS, life insurance<small class="aka">Section 123, earlier 80C</small>', 'No', 'Up to ₹1.5 lakh'],
+  ['House rent allowance (HRA)', 'No', 'Yes, within limits'],
+  ["LTA and children's allowances", 'No', 'Yes, within limits'],
   ['Health insurance<small class="aka">Section 126, earlier 80D</small>', 'No', 'Up to ₹25,000, more for parents'],
-  ['Home loan interest, own home', 'No', 'Up to ₹2 lakh'],
-  ['Your own retirement savings<small class="aka">NPS</small>', 'No', '₹50,000 extra'],
-  ['Small state tax<small class="aka">Professional tax</small>', 'No', 'Yes'],
+  ['Home loan interest, self-occupied', 'No', 'Up to ₹2 lakh'],
+  ['Own NPS contribution', 'No', '₹50,000 additional'],
+  ['Professional tax', 'No', 'Yes'],
 ]);
 const free = ([name, limit, note]) => li(`${name}<output>${limit}</output>${note ? `<small>${note}</small>` : ''}`);
 fillList('freeBoth', [
   ['Meal card', '₹200 a meal'],
-  ['Phone bills', 'The actual bill'],
-  ['Laptop or phone to use', 'No limit', 'While the company owns it.'],
-  ['Gifts and vouchers', 'Below ₹15,000', 'In a year, and not cash. At ₹15,000 or more, all of it is taxed.'],
-  ['Retirement savings the company adds', '14% of basic pay', 'NPS. 10% in the old system.'],
+  ['Phone bills', 'Actual amount'],
+  ['Laptop or phone for use', 'No limit', 'While owned by the employer.'],
+  ['Gifts and vouchers', 'Below ₹15,000', 'Per year, non-cash. At ₹15,000 or more, the full value is taxable.'],
+  ['Employer NPS', '14% of basic pay', '10% under the old regime.'],
   ['Health insurance premium', 'No limit'],
-  ['School fees the company pays', '₹3,000 a month', 'For each child.'],
-  ['Work travel and job transfers', 'What you spend', 'With records.'],
-  ['Transport allowance for some disabilities', '₹15,000 a month', 'Plus DA, in metro cities. ₹8,000 plus DA elsewhere.'],
+  ['School fees paid by the employer', '₹3,000 a month', 'Per child.'],
+  ['Official travel and transfers', 'Actual expenses', 'With records.'],
+  ['Transport allowance for certain disabilities', '₹15,000 a month', 'Plus DA, in metro cities. ₹8,000 plus DA elsewhere.'],
 ].map(free));
 fillList('freeOld', [
-  ['Help with rent', 'A part of it', 'HRA. The lowest of three: the HRA you get, rent minus 10% of basic pay and DA, or 50% of basic pay and DA in eight big cities and 40% elsewhere.'],
-  ['Holiday travel money', '2 trips in 4 years', 'LTA. The fare inside India.'],
-  ["Children's education", '₹3,000 a month', 'For each child, up to 2.'],
-  ["Children's hostel", '₹9,000 a month', 'For each child, up to 2.'],
-  ['Uniform, helper or research', 'What you spend', 'For the job.'],
+  ['House rent allowance (HRA)', 'Partly exempt', 'The lowest of HRA received, rent less 10% of basic pay and DA, or 50% of basic pay and DA in eight major cities and 40% elsewhere.'],
+  ['Leave travel allowance (LTA)', '2 trips in 4 years', 'Domestic fare only.'],
+  ["Children's education allowance", '₹3,000 a month', 'Per child, up to 2.'],
+  ["Children's hostel allowance", '₹9,000 a month', 'Per child, up to 2.'],
+  ['Uniform, helper or research allowance', 'Actual expenses', 'For official duties.'],
 ].map(free));
 table('shareRows', [
-  ['They become yours<small class="aka">They vest</small>', 'Taxed as salary on the full market value', 'No tax. You can now buy them'],
-  ['You buy them', 'Nothing to buy', 'Taxed as salary on market value minus your price'],
-  ['You sell them', 'Taxed on the rise since they became yours', 'Taxed on the rise since you bought'],
+  ['Vesting', 'Market value taxed as salary', 'No tax. Options can be exercised'],
+  ['Exercise', 'Not applicable', 'Market value less exercise price, taxed as salary'],
+  ['Sale', 'Gain since vesting is taxed', 'Gain since exercise is taxed'],
 ]);
 
-/* Tax form (ITR) */
+/* ITR filing */
 const FORMS = {
-  'ITR-1': { nick: 'Sahaj', say: 'The shortest form, for salary, interest and up to two houses.', by: '31 July 2027',
-    use: 'Salary or pension, interest, up to two houses, and long-term share gains up to ₹1.25 lakh. Total income up to ₹50 lakh.' },
-  'ITR-2': { say: "For salary plus anything the short form can't take, such as share sales or foreign stock.", by: '31 July 2027',
-    use: 'Salary with any capital gains, any number of houses, foreign assets, or income above ₹50 lakh.' },
-  'ITR-3': { say: 'For salary plus freelance or business income with full accounts.', by: '31 August 2027',
-    use: 'Salary with freelance or business income, when you keep full accounts or trade in futures and options.' },
-  'ITR-4': { nick: 'Sugam', say: 'For salary plus freelance or business income on the simple scheme.', by: '31 August 2027',
-    use: 'Salary with freelance or business income on the simple scheme, where a fixed share counts as profit. Total income up to ₹50 lakh.' },
+  'ITR-1': { nick: 'Sahaj', say: 'For salary, interest and up to two house properties.', by: '31 July 2027',
+    use: 'Salary or pension, interest, up to two house properties, and long-term equity gains up to ₹1.25 lakh. Total income up to ₹50 lakh.' },
+  'ITR-2': { say: 'For salary with capital gains, foreign assets or higher income.', by: '31 July 2027',
+    use: 'Salary with any capital gains, any number of house properties, foreign assets, or income above ₹50 lakh.' },
+  'ITR-3': { say: 'For salary with freelance or business income and full accounts.', by: '31 August 2027',
+    use: 'Salary with freelance or business income, with full books of account or futures and options trading.' },
+  'ITR-4': { nick: 'Sugam', say: 'For salary with freelance or business income under the presumptive scheme.', by: '31 August 2027',
+    use: 'Salary with freelance or business income under the presumptive scheme. Total income up to ₹50 lakh.' },
 };
 fillList('forms', Object.entries(FORMS).map(([name, f]) => li(`<b>${name}${f.nick ? ` <span style="color:var(--soft);font-weight:500">${f.nick}</span>` : ''}</b><b>By ${f.by.replace(' 2027', '')}</b><small>${f.use}</small>`)));
 
@@ -991,8 +990,83 @@ $('sources').innerHTML = [
     ['Kramavriddhi: first-job scheme', 'https://kramavriddhi.com/schemes/pm-viksit-bharat-rozgar-yojana/'],
   ]],
 ].map(([topic, rows]) => `<li><b>${topic}</b><ul>${rows.map(([t, u]) => `<li><a href="${u}">${t}</a></li>`).join('')}</ul></li>`).join('');
+/* The intro on the first page: three steps with a sample offer. When it ends, the calculator opens.
+   draw(t) puts every piece where it belongs at t seconds, so any moment can be shown on its own. */
+const EXAMPLE = exampleOffer({ ctc: 600000, bonus: 30000 });   // also the sample figures on the In-hand salary page
+const STEPS = [0, 9.4, 22.2, 30];   // when each step starts, and the end
+const REST = [3.6, 13, 29];         // a still picture of each step, for people who turn movement off
+const still = matchMedia('(prefers-reduced-motion:reduce)'), steps = [...$('bSteps').children], stage = $('stage');
+{
+  const { ctc, fixed, basic, bonus, pfOwn, tax, inHandMonth } = EXAMPLE, text = { ctc: `${inr(ctc)} a year`, fixed: `${month(fixed)} a month`, basic: `${month(basic)} a month`, bonus: `${inr(bonus)} a year` };
+  for (const e of document.querySelectorAll('[data-eg]')) e.textContent = text[e.dataset.eg];
+  put('sPay', month(fixed)); put('sPf', `\u2212 ${month(pfOwn)}`); put('sTax', month(tax)); put('sNet', inr(inHandMonth));
+}
+const part = (t, a, b) => Math.min(1, Math.max(0, (t - a) / (b - a)));
+const soft = x => x < .5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2, land = x => 1 - (1 - x) ** 3, mix = (a, b, k) => a + (b - a) * k;
+const place = (id, o, x = 0, y = 0, s = 1) => { const e = $(id).style; e.opacity = o; e.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) scale(${s.toFixed(3)})`; };
+/* Comes in from below at a and leaves upwards at b. */
+const visit = (id, t, a, b) => { const i = land(part(t, a, a + .6)), o = part(t, b, b + .3); place(id, i * (1 - o), 0, (1 - i) * 34 - o * 14); };
+/* The middle of a piece when nothing has moved it. */
+const spot = id => { let e = $(id), x = e.offsetWidth / 2, y = e.offsetHeight / 2; for (; e.id !== 'set'; e = e.offsetParent) { x += e.offsetLeft; y += e.offsetTop; } return { x, y }; };
+/* The chosen line leaves the letter and waits above the form. */
+const lift = (strip, row, t, a, b) => { const k = soft(part(t, a, a + .7)); place(strip, t < a ? 0 : 1 - part(t, b, b + .3), 0, t < a ? 0 : mix(spot(row).y - spot(strip).y, 0, k)); };
+/* Its amount flies into the box. */
+const fly = (t, a, strip, box, amount) => {
+  if (t < a || t >= a + .9) return false;
+  put('sChip', amount);
+  const k = soft(part(t, a, a + .9)), w = $('sChip').offsetWidth / 2, h = $('sChip').offsetHeight / 2, from = spot(strip), to = spot(box);
+  place('sChip', 1, mix(from.x + 90, to.x - $(box).offsetWidth / 2 + 20 + w, k) - w, mix(from.y, to.y, k) - h - 30 * Math.sin(Math.PI * k));
+  return true;
+};
+const TAPS = [[15.4, 'sFixed', 100], [16.9, 'sMonth', 0], [20.3, 'sGo', 100]];   // when, what, and how far right of its middle
+const draw = t => {
+  const now = t < STEPS[1] ? 0 : t < STEPS[2] ? 1 : 2;
+  steps.forEach((e, i) => { e.classList.toggle('on', i === now); e.style.setProperty('--p', i < now ? 1 : i > now ? 0 : part(t, STEPS[i], STEPS[i + 1]).toFixed(3)); });
+  // 1. find the CTC in the letter and enter it. 2. the same with the fixed pay.
+  visit('sLetter', t, now ? 9.5 : .1, now ? 13.6 : 4.2);
+  $('sMark1').style.transform = `scaleX(${now ? 0 : land(part(t, 1.5, 2.1))})`; $('sMark2').style.transform = `scaleX(${land(part(t, 10.9, 11.5))})`;
+  lift('sStrip1', 'sRow1', t, 4.2, 9.1); lift('sStrip2', 'sRow2', t, 13.6, 21.9);
+  visit('sForm1', t, 4.4, 9.1); visit('sForm2', t, 13.8, 21.9);
+  const ctc = inr(EXAMPLE.ctc).slice(1), pay = month(EXAMPLE.fixed).slice(1);
+  if (!fly(t, 5.7, 'sStrip1', 'sVal1', ctc) && !fly(t, 17.7, 'sStrip2', 'sVal2', pay)) place('sChip', 0);
+  put('sVal1', t >= 6.6 ? ctc : ''); put('sVal2', t >= 18.6 ? pay : '');
+  $('sFixed').classList.toggle('on', t >= 15.45); $('sMonth').classList.toggle('on', t >= 16.95); $('sYear').classList.toggle('on', t < 16.95);
+  $('sGo').style.transform = `translateY(${(3 * Math.sin(Math.PI * part(t, 20.25, 20.6))).toFixed(2)}px)`;
+  // the finger that taps
+  const next = TAPS.findIndex(([a]) => t < a + .5);
+  if (t > 14.6 && t < 21 && next >= 0) {
+    const where = ([, id, right]) => ({ x: spot(id).x + right - 27, y: spot(id).y - 27 }), a = TAPS[next][0], to = where(TAPS[next]), from = next ? where(TAPS[next - 1]) : { x: 330, y: 390 }, k = soft(part(t, a - .8, a - .12)), x = mix(from.x, to.x, k), y = mix(from.y, to.y, k);
+    place('sTap', part(t, 14.6, 14.9), x, y, 1 - .25 * Math.sin(Math.PI * part(t, a - .12, a + .18)));
+    place('sRing', t < a ? 0 : .8 * (1 - part(t, a, a + .5)), x, y, 1 + part(t, a, a + .5));
+  } else { place('sTap', 0); place('sRing', 0); }
+  // 3. the result
+  visit('sOut', t, 22.3, 99); visit('sList', t, 24.1, 99);
+  put('sSum', inr(EXAMPLE.inHandMonth * land(part(t, 22.6, 23.8))));
+};
 
-/* Your salary. o holds the offer once there are enough answers, and nothing is worked out from the package alone. */
+/* The pieces are laid out on 440 by 452 and scaled to the room there is. */
+const fit = () => {
+  const { clientWidth: w, clientHeight: h } = stage, k = Math.min(w / 440, h / 452);
+  if (k) $('set').style.transform = `translate(${(w - 440 * k) / 2}px,${(h - 452 * k) / 2}px) scale(${k})`;
+};
+new ResizeObserver(fit).observe(stage);
+let frame = 0;
+const stopIntro = () => cancelAnimationFrame(frame);
+const playIntro = step => {
+  stopIntro(); fit();
+  if (still.matches) return draw(REST[step]);
+  let t = STEPS[step], last = performance.now();
+  const tick = now => {
+    t += Math.min(.1, Math.max(0, now - last) / 1000); last = now;   // in a hidden tab it waits
+    if (t >= STEPS[3]) { location.hash = 'ctc'; return; }
+    draw(t); frame = requestAnimationFrame(tick);
+  };
+  draw(t); frame = requestAnimationFrame(tick);
+};
+steps.forEach((e, i) => e.firstElementChild.addEventListener('click', () => playIntro(i)));
+
+
+/* In-hand salary. o holds the offer once there are enough answers, and nothing is worked out from CTC alone. */
 let o = null, example = false;
 const answers = () => {
   const monthly = chosen('unit') === 'month', yearly = id => parseRupees($(id).value) ?? 0;
@@ -1001,15 +1075,15 @@ const answers = () => {
     parts: { bonus: yearly('bonus'), joining: yearly('joining'), stocks: yearly('stocks'), nps: yearly('npsIn'), benefits: yearly('benefits') } };
 };
 const missing = a => {
-  if (!(a.ctc >= 150000 && a.ctc <= 10000000)) return ['ctcIn', 'Enter your yearly package, between ₹1.5 lakh and ₹1 crore.'];
-  if (!a.know) return ['kFixed', 'Choose which pay your letter shows.'];
-  if (!a.amount) return ['payIn', a.know === 'fixed' ? 'Enter the pay that comes every month. Your letter calls it fixed pay.' : 'Enter the main part of your pay. Your letter calls it basic pay.'];
-  if (a.know === 'basic' && !a.none && !Object.values(a.parts).some(Boolean)) return ['bonus', "The main part alone can't tell us your monthly pay. Fill in what else is in your package, or tick that there's nothing else."];
+  if (!(a.ctc >= 150000 && a.ctc <= 10000000)) return ['ctcIn', 'Enter your annual CTC, between ₹1.5 lakh and ₹1 crore.'];
+  if (!a.know) return ['kFixed', 'Select the pay stated in your offer letter.'];
+  if (!a.amount) return ['payIn', `Enter the ${a.know} pay from your offer letter.`];
+  if (a.know === 'basic' && !a.none && !Object.values(a.parts).some(Boolean)) return ['bonus', 'Basic pay alone is not enough to derive monthly pay. Enter the other components, or confirm that there are none.'];
 };
 const WRONG = {
-  fixedTooBig: ['payIn', () => 'Your monthly pay adds up to more than your package. Check both figures, and whether the pay is for a year or a month.'],
-  basicTooBig: ['basicOpt', () => 'The main part is more than all of your pay. Check both figures.'],
-  over: ['bonus', r => `These parts come to ${big(r.over)} more than your package. Check the figures.`],
+  fixedTooBig: ['payIn', () => 'Fixed pay exceeds the CTC. Check both figures, and whether the pay is yearly or monthly.'],
+  basicTooBig: ['basicOpt', () => 'Basic pay exceeds fixed pay. Check both figures.'],
+  over: ['bonus', r => `These components exceed the CTC by ${big(r.over)}. Check the figures.`],
 };
 /* A message about one of the lower boxes is shown beside them, not up by the button. */
 const say = (text = '', id = '') => {
@@ -1020,13 +1094,13 @@ const say = (text = '', id = '') => {
 
 const tell = asked => {
   const a = answers(), gap = missing(a), basicOnly = a.know === 'basic', ready = a.know && a.ctc && a.amount, left = a.ctc - a.amount;
-  show('payBox', a.know); put('payLabel', basicOnly ? 'Basic pay' : 'Fixed pay, base pay or gross salary');
+  show('payBox', a.know); put('payLabel', basicOnly ? 'Basic pay' : 'Fixed pay');
   show('rest', ready); show('more', ready); show('basicBox', !basicOnly); show('noneRow', basicOnly);
   $('hero').classList.toggle('restFirst', basicOnly);   // basic pay needs the rest before there can be an answer
-  put('restHead', basicOnly ? 'What else is in your package?' : left > 0 ? `Where's the other ${big(left)}?` : 'The rest of your package');
-  put('gap', basicOnly ? "That's only the main part of what you're paid each month, so we need the rest. Fill in what your letter shows, for one year."
-    : "It isn't in your monthly pay. Fill in what your letter shows, for one year, to complete the picture.");
-  put('basicLabel', `Basic pay a ${chosen('unit')}`);
+  put('restHead', basicOnly ? 'Other components of your CTC' : left > 0 ? `Remaining CTC: ${big(left)}` : 'Other components of your CTC');
+  put('gap', basicOnly ? 'Basic pay is only one part of monthly pay. Enter the other annual components so that fixed pay can be derived.'
+    : 'This amount is not part of monthly pay. Enter the annual components stated in your offer letter to complete the breakup.');
+  put('basicLabel', `Per ${chosen('unit')}`);
   say(); o = null;
   if (gap) { if (asked) { say(gap[1], gap[0]); $(gap[0]).focus(); } }
   else {
@@ -1045,57 +1119,57 @@ const tell = asked => {
 };
 
 const showOffer = a => {
-  const cuts = [o.pfOwn && 'savings (PF)', o.esiOwn && 'medical cover (ESI)', (o.tax || o.profTax) && 'tax'].filter(Boolean), share = Math.round(o.fixed / o.ctc * 100);
+  const cuts = [o.pfOwn && 'PF', o.esiOwn && 'ESI', (o.tax || o.profTax) && 'tax'].filter(Boolean), share = Math.round(o.fixed / o.ctc * 100);
   const state = $('state').value, mode = chosen('pf');
   put('rHand', inr(o.inHandMonth));
-  put('rFrom', `That's ${month(o.fixed)} a month${cuts.length ? `, minus ${list(cuts)}` : ''}.`);
-  put('rShare', `${share < 70 ? 'Only ' : ''}₹${share} of every ₹100 in your package is paid to you month by month.`);
+  put('rFrom', `Fixed pay of ${month(o.fixed)} a month${cuts.length ? `, less ${list(cuts)}` : ''}.`);
+  put('rShare', `Fixed pay is ${share < 70 ? 'only ' : ''}${share}% of your CTC.`);
   const notes = [
-    a.know === 'basic' && `We worked out all of your monthly pay as ${big(o.fixed)} a year. That's what's left of your package after the other parts.`,
-    o.guessed && `We took the main part (basic pay) as ${big(o.basic)} a year, half of your pay. Add the real figure if your letter shows it.`,
-    o.lowBasic && `The main part (basic pay) is less than half of your pay, so the law counts ${inr(o.wages / 12)} a month for your savings and thank-you money.`,
-    o.pfAssumedInside && "We counted the savings your company adds as part of your monthly pay, because your figures only fit that way.",
-    o.esiOwn && `${month(o.esiOwn)} a month is cut for medical cover (ESI), because your wages are up to ₹21,000 a month. If your company has fewer than 10 people, switch it off in the settings.`,
-    o.legalBonus && 'In a company with 20 or more people, the law also gives you a yearly bonus of at least 8.33% of wages.',
-    o.profTaxMost && `We used the top rate of state tax for ${PROF_TAX[state].name}. Yours may be a little lower.`,
-    state === 'MH' && o.profTax && o.fixed <= 300000 && 'In Maharashtra, women earning up to ₹25,000 a month pay no state tax.',
-    o.taxed - o.payYear > 1 && `${big(o.taxed - o.payYear)} of the savings your company adds is taxed, because it's above the tax-free limits.`,
-    o.unexplained > 1000 && `${big(o.unexplained)} of your package isn't explained yet. Fill it in, or ask HR what it is.`,
+    a.know === 'basic' && `Fixed pay is derived as ${big(o.fixed)} a year: the CTC less all other components.`,
+    o.guessed && `Basic pay is assumed to be ${big(o.basic)} a year, half of fixed pay. Enter the actual figure if your offer letter states it.`,
+    o.lowBasic && `Basic pay is below 50% of total pay, so wages are taken as ${inr(o.wages / 12)} a month for PF and gratuity.`,
+    o.pfAssumedInside && 'Employer PF is treated as part of fixed pay, because the figures reconcile only on that basis.',
+    o.esiOwn && `ESI of ${month(o.esiOwn)} a month is deducted, because wages do not exceed ₹21,000 a month. If your employer has fewer than 10 employees, select "Not covered by ESI" under Advanced settings.`,
+    o.legalBonus && 'Establishments with 20 or more employees must also pay a statutory bonus of at least 8.33% of wages.',
+    o.profTaxMost && `The highest professional tax rate for ${PROF_TAX[state].name} is applied. The actual deduction may be slightly lower.`,
+    state === 'MH' && o.profTax && o.fixed <= 300000 && 'In Maharashtra, women earning up to ₹25,000 a month are exempt from professional tax.',
+    o.taxed - o.payYear > 1 && `${big(o.taxed - o.payYear)} of the employer's PF and NPS contribution is taxable, because it exceeds the exemption limits.`,
+    o.unexplained > 1000 && `${big(o.unexplained)} of your CTC is not accounted for. Enter the missing components, or ask HR for a full breakup.`,
   ].filter(Boolean);
   fillNotes('rNotes', notes);
   put('vBasic', month(o.basic)); put('vAllow', month(o.fixed - o.basic)); put('vPay', month(o.fixed));
   put('vOwn', month(o.pfOwn)); put('vEsi', month(o.esiOwn)); put('vTax', month(o.tax)); put('vPt', month(o.profTax)); put('vHand', inr(o.inHandMonth));
-  put('sOwn', `PF. 12% of ${mode === 'full' ? 'your full basic pay' : o.wages >= 300000 ? 'pay up to ₹25,000 a month' : `your wages of ${month(o.wages)}`}, saved in your own account.`);
-  put('sPt', state === 'MH' || state === 'KA' ? "Professional tax. It's ₹200 a month and ₹300 in February. This is the monthly average." : state === 'TN' || state === 'KL' ? "Professional tax. It's cut twice a year. This is the monthly average." : 'Professional tax.');
-  put('sCo', `Company's PF. ${inr(o.pension)} goes to your pension and ${inr(o.pfCompanySaved)} to your savings.`);
+  put('sOwn', `12% of ${mode === 'full' ? 'full basic pay' : o.wages >= 300000 ? 'wages up to ₹25,000 a month' : `wages of ${month(o.wages)}`}, credited to your PF account.`);
+  put('sPt', state === 'MH' || state === 'KA' ? '₹200 a month and ₹300 in February. The monthly average is shown.' : state === 'TN' || state === 'KL' ? 'Deducted twice a year. The monthly average is shown.' : 'Levied by your state.');
+  put('sCo', `${inr(o.pension)} is allocated to your pension (EPS) and ${inr(o.pfCompanySaved)} to your PF account.`);
   for (const [row, out, v] of [['rowBonus', 'vBonus', o.bonus], ['rowJoin', 'vJoin', o.joining], ['rowStock', 'vStock', o.stocks], ['rowBen', 'vBen', o.benefits], ['rowNps', 'vNps', o.nps], ['rowCo', 'vCo', o.pfCompany], ['rowGr', 'vGr', o.gratuity], ['rowCoEsi', 'vCoEsi', o.esiCompany], ['rowGap', 'vGap', o.unexplained]]) { put(out, inr(v)); show(row, v > 1); }
   show('rowOwn', o.pfOwn); show('rowEsi', o.esiOwn); show('rowPt', o.profTax);
-  const extra = o.bonus + o.joining + o.stocks, names = [o.bonus && 'bonus', o.joining && 'welcome money', o.stocks && 'shares'].filter(Boolean);
+  const extra = o.bonus + o.joining + o.stocks, names = [o.bonus && 'variable pay', o.joining && 'joining bonus', o.stocks && 'stock'].filter(Boolean);
+  const many = names.length > 1, cost = o.taxYear - o.tax;
   show('rExtra', extra);
-const many = names.length > 1 || o.stocks, cost = o.taxYear - o.tax;
-  put('rExtra', `Your ${list(names)} ${many ? 'come' : 'comes'} to ${big(extra)} before tax. ` + (cost < 1 ? `At this pay, you owe no income tax on ${many ? 'them' : 'it'}.`
-    : `${many ? "They're" : "It's"} taxed along with your salary, so about ${big(extra - cost)} is left.`));
+  put('rExtra', `Your ${list(names)} ${many ? 'total' : 'amounts to'} ${big(extra)} before tax. ` + (cost < 1 ? `No income tax is payable on ${many ? 'them' : 'it'} at this level of pay.`
+    : `About ${big(extra - cost)} remains after tax, as ${many ? 'they are' : 'it is'} taxed along with your salary.`));
   drawMap();
 };
 const fillNotes = (id, notes) => $(id).replaceChildren(...notes.map(t => Object.assign(document.createElement('li'), { textContent: t })));
 
-/* The map. Every line's thickness is its share of the CTC, and they are in the order the money reaches you. */
+/* The map. Every line's thickness is its share of the CTC, and they are in the order the money is paid. */
 const drawMap = () => {
   const W = $('mapBox').clientWidth;
   if (!W || !o) return;
   const wide = W > 520, T = wide ? 132 : 84, left = wide ? 28 : 18, top = 30, cut = o.tax + o.profTax + o.esiOwn;
   const flows = [
-    { c: '--m-bank', v: o.inHandYear, name: 'Your bank', when: 'a year', main: true },
-    { c: '--m-tax', v: cut, name: o.tax ? (o.profTax ? 'Taxes' : 'Income tax') : o.esiOwn ? (o.profTax ? 'Medical, state tax' : 'Medical cover') : o.profTax ? 'State tax' : 'Income tax', when: cut ? 'a year' : 'on monthly pay' },
-    { c: '--m-once', v: o.bonus, name: 'Yearly bonus', when: 'once a year' },
-    { c: '--m-once', v: o.joining, name: 'Welcome money', when: 'one time' },
-    { c: '--ink', v: o.stocks, name: 'Company shares', when: 'not cash' },
-    { c: '--soft', v: o.benefits + o.esiCompany, name: o.benefits ? 'Health cover' : 'Medical cover', when: 'spent on you' },
-    { c: '--m-grat', v: o.gratuity, name: 'Thank-you money', when: 'after 5 years' },
-    { c: '--m-pf', v: o.pfOwn + o.pfCompanySaved, name: 'Savings', when: 'for later' },
-    { c: '--m-pen', v: o.pension, name: 'Pension', when: 'from age 58' },
-    { c: '--m-pen', v: o.nps, name: 'Retirement savings', when: 'at 60' },
-    { c: '--soft', v: o.unexplained, name: 'Not explained', when: 'ask HR', empty: true },
+    { c: '--m-bank', v: o.inHandYear, name: 'In-hand salary', when: 'a year', main: true },
+    { c: '--m-tax', v: cut, name: o.tax ? (o.profTax ? 'Taxes' : 'Income tax') : o.esiOwn ? (o.profTax ? 'ESI, state tax' : 'ESI') : o.profTax ? 'Professional tax' : 'Income tax', when: cut ? 'a year' : 'on fixed pay' },
+    { c: '--m-once', v: o.bonus, name: 'Variable pay', when: 'once a year' },
+    { c: '--m-once', v: o.joining, name: 'Joining bonus', when: 'one-time' },
+    { c: '--ink', v: o.stocks, name: 'RSU or ESOP', when: 'not cash' },
+    { c: '--soft', v: o.benefits + o.esiCompany, name: o.benefits ? 'Insurance' : 'Employer ESI', when: 'not cash' },
+    { c: '--m-grat', v: o.gratuity, name: 'Gratuity', when: 'after 5 years' },
+    { c: '--m-pf', v: o.pfOwn + o.pfCompanySaved, name: 'Provident fund', when: 'long-term' },
+    { c: '--m-pen', v: o.pension, name: 'Pension (EPS)', when: 'from age 58' },
+    { c: '--m-pen', v: o.nps, name: 'NPS', when: 'at 60' },
+    { c: '--soft', v: o.unexplained, name: 'Not accounted for', when: 'ask HR', empty: true },
   ].filter((f, i) => f.v > 1 || i === 1);
   let x = left;
   for (const f of flows.slice().reverse()) { f.w = f.v > 1 ? Math.max(3, f.v / o.ctc * T) : 0; f.x = x + f.w / 2; if (f.w) x += f.w + 2; }
@@ -1107,17 +1181,17 @@ const drawMap = () => {
     y = Math.max(y + h / 2, i ? 0 : top + 8 + bend + f.w * 0.36);
     const d = `M${f.x},${top} V${y - bend} L${f.x + bend},${y} H${xs}`;
     if (f.main && f.w > 12) out += line(d, '--shadow', f.w + 3, ' transform="translate(0 3)"') + line(d, '--edge', f.w + 3);
-    // Money nobody has explained is an empty track with a thin dashed line in it.
+    // What is not accounted for is an empty track with a thin dashed line in it.
     if (f.w) out += f.empty ? line(d, '--line', f.w) + line(d, f.c, 1.8, ' stroke-dasharray="6 6"') : line(d, f.c, f.w);
     out += `<rect x="${xs - 10}" y="${y - 10}" width="20" height="20" rx="6" fill="${f.w ? `var(${f.c})` : 'var(--card)'}" stroke="var(--edge)" stroke-width="1.5"/>`
       + `<text x="${xs + 20}" y="${y - 2}" class="n" font-size="${wide ? 18 : 16}">${f.name}</text><text x="${xs + 20}" y="${y + 18}" class="s" font-size="${wide ? 15.5 : 14.5}"><tspan class="n">${big(f.v)}</tspan> ${f.when}</text>`;
     y += h / 2 + 2;
   });
   out += `<rect x="${left - 8}" y="22" width="${end - left + 16}" height="16" rx="7" fill="var(--card)" stroke="var(--edge)" stroke-width="1.5"/>`
-    + `<text x="${end + 20}" y="31" class="s" font-size="14.5">Your package</text><text x="${end + 20}" y="51" class="n" font-size="17">${big(o.ctc)} a year</text>`;
+    + `<text x="${end + 20}" y="31" class="s" font-size="14.5">Annual CTC</text><text x="${end + 20}" y="51" class="n" font-size="17">${big(o.ctc)}</text>`;
   const svg = $('map'), H = y + 14;
   svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.style.height = H + 'px'; svg.innerHTML = out;
-  svg.setAttribute('aria-label', `A package of ${big(o.ctc)} a year goes to: ` + flows.map(f => `${f.name} ${big(f.v)}, ${f.when}`).join('; ') + '.');
+  svg.setAttribute('aria-label', `Breakup of a CTC of ${big(o.ctc)} a year: ` + flows.map(f => `${f.name} ${big(f.v)}, ${f.when}`).join('; ') + '.');
 };
 
 /* Compare offers. Both sides ask for the same figures, all for one year. */
@@ -1125,10 +1199,10 @@ const BOXES = ['Ctc', 'Pay', 'Bonus', 'Join', 'Stock'];
 fillList('offers', [['a', '36,00,000', '14,00,000'], ['b', '22,00,000', '20,00,000']].map(([k, ctc, pay]) => {
   const K = k.toUpperCase(), box = (id, label, word, eg, cls = '') => `<label for="${k + id}"${cls}><span id="${k + id}L">${label}</span><span class="aka" id="${k + id}K">${word}</span><input id="${k + id}" type="text" inputmode="decimal" autocomplete="off" placeholder="${eg}"></label>`;
   return `<fieldset aria-labelledby="${k}Name"><h2 id="${k}Name">Offer ${K}</h2>
-    <div class="pairs">${box('Ctc', 'Yearly package', 'CTC', `e.g. ${ctc}`, ' class="wide"')}${box('Pay', '', '', pay)}${box('Bonus', 'Yearly bonus', 'Variable pay', '0')}${box('Join', 'Welcome money', 'Joining bonus', '0')}${box('Stock', 'Company shares', 'RSU or ESOP, a year', '0')}</div>
-    <label class="tick"><input type="checkbox" id="${k}Basic"><span>This letter shows only the main part<small>Basic pay</small></span></label>${k === 'a' ? '<p class="hint" id="aFrom" style="margin-top:10px" hidden>This came from the Your salary page. You can change it.</p>' : ''}</fieldset>`;
+    <div class="pairs">${box('Ctc', 'Annual CTC', 'Cost to company', `e.g. ${ctc}`, ' class="wide"')}${box('Pay', '', 'Per year', pay)}${box('Bonus', 'Variable pay', 'Per year', '0')}${box('Join', 'Joining bonus', 'One-time', '0')}${box('Stock', 'RSU or ESOP', 'Value per year', '0')}</div>
+    <label class="tick"><input type="checkbox" id="${k}Basic"><span>The offer letter states only basic pay</span></label>${k === 'a' ? '<p class="hint" id="aFrom" style="margin-top:10px" hidden>Carried over from the In-hand salary page. You can edit it.</p>' : ''}</fieldset>`;
 }));
-let carried = null, typedA = false, sample = false;   // carried: offer A as it came from Your salary, with the parts not asked here
+let carried = null, typedA = false, sample = false;   // carried: offer A as it came from the In-hand salary page, with the parts not asked here
 const setSide = (k, know, values) => { $(k + 'Basic').checked = know === 'basic'; BOXES.forEach((id, i) => { $(k + id).value = values[i]; }); };
 const carry = a => {
   if (!o || example || typedA) return;
@@ -1140,17 +1214,17 @@ const carry = a => {
 
 /* One side: the offer worked out, or what is missing. soft means it's only empty so far, so we wait for the button. */
 const weigh = k => {
-  const v = id => parseRupees($(k + id).value) ?? 0, ctc = v('Ctc'), amount = v('Pay'), know = $(k + 'Basic').checked ? 'basic' : 'fixed', who = `offer ${k.toUpperCase()}`, Who = who.replace('o', 'O');
-  put(k + 'PayL', know === 'basic' ? 'Main part of pay' : 'Pay for the year'); put(k + 'PayK', know === 'basic' ? 'Basic pay a year' : 'Fixed pay, 12 months');
+  const v = id => parseRupees($(k + id).value) ?? 0, ctc = v('Ctc'), amount = v('Pay'), know = $(k + 'Basic').checked ? 'basic' : 'fixed', who = `offer ${k.toUpperCase()}`;
+  put(k + 'PayL', know === 'basic' ? 'Basic pay' : 'Fixed pay');
   const ask = (id, text, soft = false) => ({ id: k + id, text, soft });
-  if (!(ctc >= 150000 && ctc <= 10000000)) return ask('Ctc', `Enter ${who}'s package, between ₹1.5 lakh and ₹1 crore a year.`, !ctc);
-  if (!amount) return ask('Pay', `Enter ${who}'s ${know === 'fixed' ? 'monthly pay, added up for the year' : 'basic pay for the year'}.`, true);
-  if (amount <= ctc / (know === 'fixed' ? 12 : 24)) return ask('Pay', `${inr(amount)} looks like one month's pay. Enter ${who}'s pay for the whole year.`);
-  if (know === 'basic' && !['Bonus', 'Join', 'Stock'].some(id => $(k + id).value.trim())) return ask('Bonus', `The main part alone can't tell us the monthly pay. Enter ${who}'s bonus, welcome money or shares too, or 0 if there are none.`, true);
+  if (!(ctc >= 150000 && ctc <= 10000000)) return ask('Ctc', `Enter the annual CTC for ${who}, between ₹1.5 lakh and ₹1 crore.`, !ctc);
+  if (!amount) return ask('Pay', `Enter the annual ${know} pay for ${who}.`, true);
+  if (amount <= ctc / (know === 'fixed' ? 12 : 24)) return ask('Pay', `${inr(amount)} appears to be a monthly figure. Enter the annual ${know} pay for ${who}.`);
+  if (know === 'basic' && !['Bonus', 'Join', 'Stock'].some(id => $(k + id).value.trim())) return ask('Bonus', `Basic pay alone is not enough to derive monthly pay. Enter the variable pay, joining bonus or stock for ${who}, or 0 if there is none.`, true);
   const same = k === 'a' && carried && carried.ctc === ctc && carried.know === know && carried.amount === amount;
   const r = offer({ ctc, know, ...(same ? carried.more : {}), [know]: amount, bonus: v('Bonus'), joining: v('Join'), stocks: v('Stock'), pf: chosen('pf'), noEsi: $('noEsi').checked, state: $('state').value });
-  if (r.problem === 'over') return ask('Bonus', `${Who}'s parts come to ${big(r.over)} more than its package. Check the figures.`);
-  return r.problem ? ask('Pay', `${Who}'s pay for the year is more than its package. Check both figures.`) : { o: r, know };
+  if (r.problem === 'over') return ask('Bonus', `The components of ${who} exceed its CTC by ${big(r.over)}. Check the figures.`);
+  return r.problem ? ask('Pay', `The ${know} pay for ${who} exceeds its CTC. Check both figures.`) : { o: r, know };
 };
 const showCompare = asked => {
   const sides = ['a', 'b'].map(weigh), stop = sides.find(s => !s.o && (asked || !s.soft)), [A, B] = sides.map(s => s.o), both = A && B;
@@ -1159,25 +1233,25 @@ const showCompare = asked => {
   if (!both) return;
   const pair = [['A', A], ['B', B]], d = compareOffers(A, B), gap = Math.round(B.inHandMonth) - Math.round(A.inHandMonth), level = Math.abs(gap) < 50;
   const sign = gap > 0 ? 1 : -1, win = gap > 0 ? 'B' : 'A', lose = gap > 0 ? 'A' : 'B', ctc = d.ctc * sign, year = Math.round(d.firstYear * sign);
-  put('vsSay', level ? 'Both pay the same' : `Offer ${win} pays ${inr(Math.abs(gap))} more`);
-  const [late, behind] = d.firstYear > 0 ? pair[0] : pair[1], unsure = !d.sure && `For the whole first year, it depends on the ${big(behind.unexplained)} of offer ${late} that isn't explained.`;
-  put('vsMore', level ? unsure || (Math.abs(year) < 1000 ? 'They also give the same over the first year.' : `Over the first year, offer ${d.firstYear > 0 ? 'B' : 'A'} gives ${big(Math.abs(year))} more after tax, if every bonus and share comes in full.`)
-    : [ctc < -1000 ? `Its package is ${big(-ctc)} smaller.` : ctc < 1000 ? 'Both packages are the same size.' : '',
-      unsure || (year > 1000 ? `Over the first year it gives ${big(year)} more, after tax.` : year < -1000 ? `But if every bonus and share comes in full, offer ${lose} gives ${big(-year)} more over the first year, after tax.` : '')].filter(Boolean).join(' '));
+  put('vsSay', level ? 'Both offers are equal' : `Offer ${win} pays ${inr(Math.abs(gap))} more`);
+  const [late, behind] = d.firstYear > 0 ? pair[0] : pair[1], unsure = !d.sure && `The first-year value depends on the ${big(behind.unexplained)} of offer ${late} that is not accounted for.`;
+  put('vsMore', level ? unsure || (Math.abs(year) < 1000 ? 'The first-year value is also the same.' : `Over the first year, offer ${d.firstYear > 0 ? 'B' : 'A'} is worth ${big(Math.abs(year))} more after tax, if all bonuses and stock are paid in full.`)
+    : [ctc < -1000 ? `Its CTC is ${big(-ctc)} lower.` : ctc < 1000 ? 'Both offers have the same CTC.' : '',
+      unsure || (year > 1000 ? `Over the first year it is worth ${big(year)} more after tax.` : year < -1000 ? `However, offer ${lose} is worth ${big(-year)} more over the first year after tax, if all bonuses and stock are paid in full.` : '')].filter(Boolean).join(' '));
   const most = Math.max(A.ctc, B.ctc);
   fillList('vsBars', pair.map(([k, x]) => `<div><h3>Offer ${k}<output id="vsMonth${k}">${inr(x.inHandMonth)} a month</output></h3>${bar(x, most)}</div>`));
   legend('vsKey', [A, B]);
   fillList('vsRows', [
-    ['In your bank', x => x.inHandYear], ['Yearly bonus', x => x.bonus], ['Welcome money', x => x.joining], ['Company shares', x => x.stocks],
-    ['Savings and benefits', KEY[3][3]], ['Not explained', x => x.unexplained], ['First year, after tax', x => x.keptYear],
+    ['In-hand salary', x => x.inHandYear], ['Variable pay', x => x.bonus], ['Joining bonus', x => x.joining], ['RSU or ESOP', x => x.stocks],
+    ['PF, gratuity and benefits', KEY[3][3]], ['Not accounted for', x => x.unexplained], ['First-year value after tax', x => x.keptYear],
   ].filter(([, v]) => pair.some(([, x]) => v(x) > 1)).map(([name, v]) => `<tr><th scope="row">${name}</th>${pair.map(([, x]) => `<td${v(x) > 1 ? '' : ' class="no"'}>${v(x) > 1 ? big(v(x)) : '₹0'}</td>`).join('')}</tr>`));
   const has = f => pair.filter(([, x]) => f(x)).map(([k]) => k), joins = has(x => x.joining), gaps = pair.filter(([, x]) => x.unexplained > 1000);
   fillNotes('vsNotes', [
-    ...sides.map((s, i) => s.know === 'basic' && `We worked out offer ${'AB'[i]}'s monthly pay as ${big(s.o.fixed)} a year, from what's left of its package.`),
-    joins.length && (joins.length > 1 ? "Both offers' welcome money is paid once, so it's gone in the second year." : `Offer ${joins[0]}'s welcome money is paid once, so it's gone in the second year.`),
-    has(x => x.bonus).length && 'A bonus usually depends on targets, so you may get less than the full amount.',
-    has(x => x.stocks).length && "Shares aren't cash. Their price can fall, and if you leave, you lose the ones that aren't yours yet.",
-    gaps.length && `${list(gaps.map(([k, x]) => `${big(x.unexplained)} of offer ${k}`))} ${gaps.length > 1 ? "aren't explained, so the first-year figures leave them out. Ask HR what they are." : "isn't explained, so the first-year figure leaves it out. Ask HR what it is."}`,
+    ...sides.map((s, i) => s.know === 'basic' && `Fixed pay for offer ${'AB'[i]} is derived as ${big(s.o.fixed)} a year: its CTC less all other components.`),
+    joins.length && `The joining bonus ${joins.length > 1 ? 'in both offers' : `in offer ${joins[0]}`} is paid once and is not repeated in the second year.`,
+    has(x => x.bonus).length && 'Variable pay is usually linked to performance, so the full amount is not assured.',
+    has(x => x.stocks).length && 'Stock is not cash. Its value can fall, and unvested stock lapses if you leave.',
+    gaps.length && `${list(gaps.map(([k, x]) => `${big(x.unexplained)} of offer ${k}`))} ${gaps.length > 1 ? 'are' : 'is'} not accounted for and excluded from the first-year value. Ask HR for the breakup.`,
   ].filter(Boolean));
 };
 $('versus').addEventListener('submit', e => { e.preventDefault(); showCompare(true); if (!$('vsOut').hidden) $('vsOut').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
@@ -1187,54 +1261,54 @@ $('vsExample').addEventListener('click', () => {
   showCompare(); $('vsOut').scrollIntoView({ block: 'start', behavior: 'smooth' });
 });
 
-/* Money later needs the main part of the pay, and all of it to check the 50% rule. */
+/* PF and gratuity needs basic pay, and fixed pay to check the 50% rule. */
 const showLater = () => {
   const years = +$('years').value, basicMonth = num('basicLater'), payMonth = num('payLater'), nps = o ? o.nps / 12 : 0;
   const wrong = payMonth && basicMonth > payMonth, any = (basicMonth || payMonth) && !wrong;
   put('yearsOut', years); fill($('years')); show('laterOut', any); show('laterWage', any); show('laterAsk', !any);
-  put('laterAsk', wrong ? "The main part can't be more than all of your pay. Check both figures." : 'Type both amounts to see your numbers. They are on your payslip.');
+  put('laterAsk', wrong ? 'Basic pay cannot exceed fixed pay. Check both figures.' : 'Enter both figures to see an estimate.');
   if (!any) return;
   const { wages, pf: m } = wagesOf({ payMonth, basicMonth, npsMonth: nps, pf: chosen('pf') }), p = pfGrowth({ ownMonth: m.own, companyMonth: m.saved, years });
-  put('laterWage', !payMonth ? 'These sums use only the main part of your pay. Add all of your pay too, because the law counts at least half of it.'
-    : wages > basicMonth + 1 ? `The law counts ${inr(wages)} a month as your wages. That's half of your pay${m.company ? ' and the savings your company adds' : ''}. These sums use it.`
-    : "These sums use the main part of your pay, because it's at least half of the total.");
+  put('laterWage', !payMonth ? 'This estimate uses basic pay only. Enter fixed pay as well, because at least 50% of total pay counts as wages.'
+    : wages > basicMonth + 1 ? `Wages are taken as ${inr(wages)} a month, which is 50% of fixed pay${m.company ? ` and employer PF${nps ? ' and NPS' : ''}` : ''}. The estimate uses this figure.`
+    : 'The estimate uses basic pay, because it is at least 50% of total pay.');
   put('pfBig', big(p.total)); show('pfParts', p.total);
   [p.own, p.company, p.interest].forEach((v, i) => { put('k' + (i + 1), inr(v)); $('b' + (i + 1)).style.width = (p.total ? v / p.total * 100 : 0) + '%'; });
   const g = gratuityDue({ wagesMonth: wages, years, fixedTerm: $('fixedTerm').checked });
   put('grBig', big(g));
-  put('grSay', !g ? 'Nothing yet. You need 5 years in one company, or 1 year if your job has an end date.' : years === 1 ? 'For 1 year in the company.' : `If you spend all ${years} years in one company.`);
+  put('grSay', !g ? 'Not yet payable. It requires 5 years with one employer, or 1 year on a fixed-term contract.' : `After ${years} ${years === 1 ? 'year' : 'years'} with one employer.`);
   const pn = m.pension ? pensionMonth({ wagesMonth: wages, years }) : 0;
   put('pnBig', pn ? `${inr(pn)} a month` : '₹0');
-  put('pnSay', pn ? 'From age 58, for life.' : m.pension ? `Nothing yet. You need 10 years of work, so ${10 - years} more.` : "You don't have PF savings, so there's no pension from them.");
+  put('pnSay', pn ? 'Payable for life from age 58.' : m.pension ? `Not yet eligible. It requires 10 years of service, ${10 - years} more than entered.` : 'Not applicable without PF.');
 };
 
-/* Save tax needs the year's pay and basic pay. */
+/* Tax regimes needs the year's pay and basic pay. */
 const showTax = () => {
   const taxed = parseRupees($('payTax').value) ?? 0, ok = taxed > 0 && taxed <= 10000000;
   show('taxOut', ok); show('taxAsk', !ok);
   if (!ok) {
-    put('taxA', 'Do you owe'); put('taxB', 'any income tax?');
-    put('taxSay', 'Tax is worked out on what you are paid in the year, not on your package. Pay up to ₹12.75 lakh is tax-free.');
-    put('taxAsk', taxed ? 'This page covers pay up to ₹1 crore a year.' : 'Type your pay for the year to see your tax.');
+    put('taxA', 'New or old'); put('taxB', 'tax regime?');
+    put('taxSay', 'Income tax is calculated on annual pay, not on CTC. Under the new regime, no tax is payable on salary up to ₹12.75 lakh.');
+    put('taxAsk', taxed ? 'This calculator covers annual pay up to ₹1 crore.' : 'Enter your annual pay to compare both regimes.');
     return;
   }
-  const basicYear = num('basicTax') * 12 || taxed / 2, mine = o && Math.round(o.payYear) === Math.round(taxed);   // still the pay from Your salary
+  const basicYear = num('basicTax') * 12 || taxed / 2, mine = o && Math.round(o.payYear) === Math.round(taxed);   // still the pay from the In-hand salary page
   const pay = { taxed: taxed + (mine ? o.perk : 0), basicYear, nps: mine ? o.nps : 0, profTax: profTax($('state').value, (mine ? o.fixed : taxed) / 12).year,
     pfOwn: mine ? o.pfOwn : wagesOf({ payMonth: taxed / 12, basicMonth: basicYear / 12, pf: chosen('pf') }).pf.own * 12 };
   const r = regimes({ ...pay, rentMonth: num('rent'), bigCity: $('bigCity').checked, save80C: num('save80C'), health: num('health'), parents: num('parents'), allowances: num('allow'), homeLoan: num('homeLoan'), ownNps: num('ownNps') }), t = r.newTax;
-  put('taxA', t ? `On ${big(taxed)} of pay your tax is about` : `On ${big(taxed)} of pay you owe`); put('taxB', t ? `${big(t)} a year` : 'no income tax');
-  put('taxSay', t ? `That's ${(t / taxed * 100).toFixed(1)}% of your pay, in the new tax system. Two things can bring it down: picking the right system, and retirement savings through your company.`
-    : 'In the new tax system, pay up to ₹12.75 lakh a year is tax-free. A policy or scheme bought only to save tax would save you nothing.');
+  put('taxA', t ? `Estimated tax on ${big(taxed)}:` : `On annual pay of ${big(taxed)},`); put('taxB', t ? `${big(t)} a year` : 'no tax is payable');
+  put('taxSay', t ? `This is ${(t / taxed * 100).toFixed(1)}% of annual pay under the new regime. The choice of regime and employer NPS can reduce it.`
+    : 'Under the new regime, no tax is payable on salary up to ₹12.75 lakh. Tax-saving policies and schemes offer no further benefit.');
   put('tNew', inr(t)); put('tOld', inr(r.oldTax));
   const top = Math.max(t, r.oldTax, 1);
   $('barNew').style.width = t / top * 100 + '%'; $('barOld').style.width = r.oldTax / top * 100 + '%';
   $('rowNew').classList.toggle('dim', t > r.oldTax); $('rowOld').classList.toggle('dim', r.oldTax > t);
   const need = breakEven(taxed), n = companyNps(pay);
-  put('verdict', t === r.oldTax ? 'Both come to the same, so stay with the new tax system.' : `The ${r.better} tax system saves you ${inr(r.saving)}.`);
-  put('verdictMore', need === null ? "The new system already costs ₹0 on this pay, so the old one can't beat it."
-    : `The old system wins once your rent, investments and other tax cuts pass about ${big(need)}. Yours add up to ${big(r.deductions)}.`);
+  put('verdict', t === r.oldTax ? 'Both regimes result in the same tax, so the default new regime is sufficient.' : `The ${r.better} regime saves ${inr(r.saving)}.`);
+  put('verdictMore', need === null ? 'No tax is payable under the new regime at this pay, so the old regime offers no advantage.'
+    : `The old regime is better only if deductions and exemptions exceed about ${big(need)}. Yours total ${big(r.deductions)}.`);
   show('nps', t);
-  put('nps', pay.nps ? `Your company puts ${big(pay.nps)} a year into retirement savings (NPS) for you. That's tax-free up to 14% of basic pay in the new system and 10% in the old.` : `If your company moves 14% of your basic pay, ${big(n.amount)} a year, into retirement savings (NPS), your tax in the new system falls by about ${inr(n.saved)}. That money is then locked until you retire.`);
+  put('nps', pay.nps ? `Your employer contributes ${big(pay.nps)} a year to NPS. It is exempt up to 14% of basic pay under the new regime and 10% under the old.` : `If your employer moves 14% of basic pay, ${big(n.amount)} a year, to NPS, tax under the new regime falls by about ${inr(n.saved)}. The amount is locked in until retirement.`);
 };
 
 const showForm = () => {
@@ -1242,7 +1316,7 @@ const showForm = () => {
   for (const k of ['shares', 'foreign', 'bigIncome', 'houses', 'director', 'esopWait', 'losses', 'winnings', 'nri', 'business', 'presumptive']) flags[k] = $('f-' + k).checked;
   show('subRow', flags.business);
   const name = itrForm(flags), f = FORMS[name];
-  put('formName', name); put('formSay', f.say); put('formBy', `File by ${f.by}`);
+  put('formName', name); put('formSay', f.say); put('formBy', `Due by ${f.by}`);
 };
 
 document.addEventListener('input', e => {
@@ -1263,23 +1337,13 @@ document.addEventListener('change', e => {
   if (t.closest('#ask')) tell(); else if (t.closest('#versus')) showCompare(); else { showLater(); showTax(); }
 });
 $('ask').addEventListener('submit', e => { e.preventDefault(); tell(true); if (o) $('answer').scrollIntoView({ block: 'start', behavior: 'smooth' }); });
-const EXAMPLE = exampleOffer({ ctc: 600000, bonus: 30000 });   // the offer in the video
 $('example').addEventListener('click', () => {
   for (const [id, v] of Object.entries({ ctcIn: plain(EXAMPLE.ctc), payIn: plain(EXAMPLE.fixed), basicOpt: '', bonus: plain(EXAMPLE.bonus), joining: '', stocks: '', npsIn: '', benefits: '' })) $(id).value = v;
   $('kFixed').checked = $('uYear').checked = example = true;
   tell(); $('answer').scrollIntoView({ block: 'start', behavior: 'smooth' });
 });
 
-/* The how-to video. The site opens on it. It plays by itself, and when it ends the salary page opens. Watch demo plays it again in a window. Nobody downloads it on the other pages. */
-const intro = $('intro'), how = $('how'), film = $('film'), still = matchMedia('(prefers-reduced-motion:reduce)');
-const fromStart = (v, play = true) => { v.poster = 'how-to.jpg'; v.currentTime = 0; if (play) v.play().catch(() => {}); };   // a phone that refuses shows its own play button
-intro.addEventListener('ended', () => { if (document.fullscreenElement) document.exitFullscreen(); else intro.webkitExitFullscreen?.(); location.hash = 'ctc'; });
-$('watch').addEventListener('click', () => { how.showModal(); fromStart(film); });
-$('howClose').addEventListener('click', () => how.close());
-$('howMine').addEventListener('click', () => { how.close(); $('ctcIn').focus(); });
-how.addEventListener('close', () => film.pause());
-
-/* Menu and pages. The site opens on the video. The word after # in the address picks the page, and what was typed carries over. Links to the nine older pages still work. */
+/* Menu and pages. The site opens on the intro. The word after # in the address picks the page, and what was typed carries over. Links to the nine older pages still work. */
 const OLD = { companies: 'compare', work: 'later', form: 'itr', file: 'itr', dates: 'itr' };
 const head = $('head'), setMenu = on => { head.classList.toggle('open', on); $('menuBtn').setAttribute('aria-expanded', on); };
 $('menuBtn').addEventListener('click', () => setMenu(!head.classList.contains('open')));
@@ -1291,8 +1355,8 @@ const showPage = e => {
   const want = location.hash.slice(1), page = pages.find(p => p.dataset.page === (OLD[want] ?? want)) || pages[0];
   for (const p of pages) p.hidden = p !== page;
   for (const a of links) if (a.hash === '#' + page.dataset.page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
-  setMenu(false); how.close();   // going back with the window open must not leave the page locked
-  if (page.dataset.page === 'start') fromStart(intro, !still.matches); else intro.pause();
+  setMenu(false);
+  if (page.dataset.page === 'start') playIntro(0); else stopIntro();
   if (!e) return;
   scrollTo(0, 0);
   const h = page.querySelector('h1'); h.tabIndex = -1; h.focus({ preventScroll: true });
@@ -1304,7 +1368,7 @@ showPage();
 let lastW = 0;
 const ro = new ResizeObserver(() => { const w = $('mapBox').clientWidth; if (w !== lastW) { lastW = w; drawMap(); } });
 ro.observe($('mapBox'));
-$('state').insertAdjacentHTML('beforeend', Object.entries(PROF_TAX).map(([key, s]) => `<option value="${key}">${key === 'XX' ? 'Another state that takes it' : s.name}</option>`).join(''));
+$('state').insertAdjacentHTML('beforeend', Object.entries(PROF_TAX).map(([key, s]) => `<option value="${key}">${key === 'XX' ? 'Another state that levies it' : s.name}</option>`).join(''));
 tell(); showForm(); showParts();
 }
 </script>
